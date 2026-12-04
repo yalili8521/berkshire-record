@@ -1,0 +1,54 @@
+{
+ "month": "December 2026",
+ "updated": "2026-12-03",
+ "questions": [
+  {
+   "q": "Stocks just had their worst November since 2008 and people say the AI bubble is bursting. How do you tell a bubble from an ordinary correction?",
+   "why": "The AI sell-off was the most discussed market thread of the month.",
+   "src": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=50401029"
+  },
+  {
+   "q": "My index fund is falling. Should a long-term holder sell, wait, or keep buying?",
+   "why": "The question every advice column answered in November.",
+   "src": "The Motley Fool",
+   "url": "https://www.fool.com/investing/2026/11/12/if-an-ai-bubble-triggers-a-bear-market-history-say/"
+  },
+  {
+   "q": "A handful of AI companies now make up a large share of the S&P 500. Is an index fund still diversified enough for a know-nothing investor?",
+   "why": "One common mix of index funds holds about 31% in five companies.",
+   "src": "Forbes",
+   "url": "https://www.forbes.com/sites/investor-hub/article/what-happens-to-index-funds-if-ai-stocks-fall/"
+  },
+  {
+   "q": "Interest rates look set to rise. When does it make sense to hold cash or Treasury bills instead of stocks?",
+   "why": "Futures put the odds of a December rate rise near 80%.",
+   "src": "CBS News",
+   "url": "https://www.cbsnews.com/news/why-stocks-are-falling-ai-fears/"
+  },
+  {
+   "q": "Berkshire is holding hundreds of billions of dollars in cash. What is a cash pile for, and when should it be spent?",
+   "why": "Berkshire's cash ran between $360 and $397 billion in 2026.",
+   "src": "The Motley Fool",
+   "url": "https://www.fool.com/investing/2026/08/11/berkshires-360-billion-cash-pile-fell-abel/"
+  },
+  {
+   "q": "A famous AI company just went public above its expected price. Should an ordinary investor buy a hot IPO?",
+   "why": "Anthropic priced its shares at $83, above the range.",
+   "src": "The Guardian",
+   "url": "https://www.theguardian.com/technology/2026/nov/18/anthropic-share-price-stock-market-ipo"
+  },
+  {
+   "q": "Companies are borrowing heavily to build AI data centres. What do you make of a business that needs enormous capital and debt to grow?",
+   "why": "Debt-financed AI spending is at the centre of the worry.",
+   "src": "Forbes",
+   "url": "https://www.forbes.com/sites/jimosman/2026/11/29/the-fed-has-exposed-a-3-trillion-risk-in-ai-stocks/"
+  },
+  {
+   "q": "Most investors are pessimistic right now. Is that a reason to be greedy?",
+   "why": "Bearish sentiment has been above average for 41 weeks.",
+   "src": "AAII",
+   "url": "https://www.aaii.com/latest/article/571354-aaii-sentiment-survey-pessimism-backtracks"
+  }
+ ]
+}
