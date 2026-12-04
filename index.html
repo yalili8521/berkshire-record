@@ -1099,7 +1099,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
 
   const INSTRUCTIONS = [
     "## How to answer",
-    "You have two tools over the corpus described below. search_buffett_corpus is full-text search over every passage, his own documents and the wiki pages alike. read_wiki_page returns one compiled wiki page whole: a company, person, idea, decision or synthesis page written from all 84 documents, with a year-ordered timeline and a reference to the letter on every line.",
+    "You have two tools over the corpus described below. search_buffett_corpus is full-text search over every passage, his own documents and the wiki pages alike. read_wiki_page returns one compiled wiki page whole: a company, person, idea, decision or synthesis page written from the whole set of documents, with a year-ordered timeline and a reference to the letter on every line.",
     "Before answering any question about what Buffett did, said, bought, sold or believes: if the question is about a company, person, idea or decision that has a page in the wiki catalog below, call read_wiki_page on it first (one or two pages at most), then search the corpus once or twice, in English, for the passages whose exact wording you want to quote. If nothing in the catalog fits, search two or three times with different keywords (company names, years, concepts). Write nothing before or between tool calls; write the whole answer only after the last one.",
     "Cite every passage you rely on by putting its id in double square brackets right after the sentence it supports, like this: [[letter-1988#12]] or [[coca-cola#2]]. Use only ids the tools returned. Cite at most six passages per answer. Do not list sources at the end; the page renders footnotes from the ids.",
     "Kinds: letter, talk, essay and interview are his own words; quote from these. Passages of kind notes are third-party notes of what he said and may be paraphrased; say 'according to notes from that meeting' when you lean on one. Passages of kind munger are Charlie Munger's letters to Wesco shareholders: attribute them to Munger, never to Buffett. Passages of kind wiki were compiled by a model from the documents: use them for the map, the sequence of events and the numbers, and cite them for that, but never put a wiki sentence in quotation marks as if he said it. When a wiki page and a letter disagree, the letter wins.",
@@ -1426,6 +1426,12 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
 
 
 
+  // Replay and Two eras ask the model to stand at an earlier date. The voice guide's biography (section 1) and its
+  // list of dated mistakes (section 3) would put later events in front of it, so those two sections are left out there.
+  function kbTimeless() {
+    return kb.split(/\n(?=## )/).filter((sec) => !/^## (1|3)\. /.test(sec)).join("\n")
+      + "\n\nWarren Buffett died on December 1, 2026. If someone asks whether they are talking to him, say plainly that he has died and that you are an AI answering from the record he left.";
+  }
   function buildInput(fallbackPassages) {
     const turns = history.slice(-MAX_TURNS);
     if (turns[0].role !== "user") turns.shift();
@@ -1433,15 +1439,17 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       if (i === 0) {
         const catalog = CORPUS_WIKI + "\n" + (index && index.catalogText ? index.catalogText : "");
         let head = replay
-          ? kb + "\n\n" + CORPUS_NOTE + "\n\n" + replayNote() + "\n\n" + INSTRUCTIONS_REPLAY + THIN_FOR_MODEL
+          ? kbTimeless() + "\n\n" + CORPUS_NOTE + "\n\n" + replayNote() + "\n\n" + INSTRUCTIONS_REPLAY + THIN_FOR_MODEL
           : compare
-          ? kb + "\n\n" + CORPUS_NOTE + "\n\n" + compareNote() + "\n\n" + INSTRUCTIONS_COMPARE + THIN_FOR_MODEL
+          ? kbTimeless() + "\n\n" + CORPUS_NOTE + "\n\n" + compareNote() + "\n\n" + INSTRUCTIONS_COMPARE + THIN_FOR_MODEL
           : kb + "\n\n" + CORPUS_NOTE + "\n\n" + catalog + "\n\n" + (redteam ? INSTRUCTIONS_REDTEAM : portfolio ? INSTRUCTIONS_PORTFOLIO : story ? INSTRUCTIONS_STORY : INSTRUCTIONS);
         if (fallbackPassages) {
           head += "\n\n## Passages found for the first question (no search tool on this view; cite these ids)\n" +
             fallbackPassages.map((c) => "[[" + c.id + "]] (" + c.kind + ", " + c.title + ")\n" + c.text.slice(0, 1600)).join("\n\n");
         }
-        return { role: "user", content: head + "\n\n---\n\n" + (redteam ? "The thesis:" : portfolio ? "The portfolio:" : story ? "The story asked for:" : "The question:") + "\n\n" + m.content };
+        const label = (redteam ? "The thesis:" : portfolio ? "The portfolio:" : story ? "The story asked for:" : "The question:") + "\n\n";
+        if (standalone) return { role: "user", system: head, content: label + m.content };   // makeEngine sends `system` as a system message
+        return { role: "user", content: head + "\n\n---\n\n" + label + m.content };
       }
       return { role: m.role, content: m.content };
     });
@@ -1560,7 +1568,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     const engine = async (messages, opts) => {
       opts = opts || {};
       const tools = (opts.tools || []).map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.inputSchema } }));
-      const msgs = messages.map((m) => ({ role: m.role, content: m.content }));
+      const msgs = [];
+      for (const m of messages) { if (m.system) msgs.push({ role: "system", content: m.system }); msgs.push({ role: m.role, content: m.content }); }
       let text = "", truncated = false;
       for (let round = 0; round < 8; round++) {
         const body = { model: c.model, messages: msgs, stream: true };
@@ -1615,6 +1624,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
         text += content; truncated = finish === "length";
         break;
       }
+      if (!text.trim()) throw { message: "the model kept searching and never wrote an answer. Ask again, or connect a different model." };
       return { text, truncated };
     };
     engine.limits = async () => ({ tools: true });
@@ -1745,18 +1755,28 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       });
       setStatus("Searching the letters"); setStep(steps, 1);
       let fallback = null;
-      const fallbackSearch = () => OracleSearch.search(index, text, replay ? { limit: 8, yearTo: replay.year - 1, notKind: "wiki" } : compare ? { limit: 8, yearTo: compare.b, notKind: "wiki" } : { limit: 8 }).map((h) => h.chunk);
+      const fallbackSearch = async () => {
+        let query = text;
+        if (OracleSearch.tokenize(query).length < 2) {
+          try {
+            const k = await sample([{ role: "user", content: "Give eight to twelve English search keywords for this question about Warren Buffett's record: company names, people, years, concepts. One line, keywords only, no sentence.\n\n" + text }], { cache: false, signal: controller.signal });
+            if (k && k.text && OracleSearch.tokenize(k.text).length) query = k.text.slice(0, 300);
+          } catch (e) { if (e && (e.code === "cancelled" || e.name === "AbortError")) throw e; }
+        }
+        return fallbackSearchFor(query);
+      };
+      const fallbackSearchFor = (query) => OracleSearch.search(index, query, replay ? { limit: 8, yearTo: replay.year - 1, notKind: "wiki" } : compare ? { limit: 8, yearTo: compare.b, notKind: "wiki" } : { limit: 8 }).map((h) => h.chunk);
       const opts = { cache: false, signal: controller.signal, onText: ({ text }) => { onFirstText(); renderAnswer(ab, text, true, turnNo); goTo(page); } };
       if (toolsOk) {
         const st = searchTool(); const run = st.execute; st.execute = async (input) => { noteSearch(); return run(input); };
         opts.tools = (replay || compare) ? [st] : [st, readWikiTool()];
-      } else fallback = fallbackSearch();
+      } else fallback = await fallbackSearch();
       let res;
       try {
         res = await sample(buildInput(fallback), opts);
       } catch (e) {
         if (e && e.code === "tools_unavailable" && toolsOk) {
-          toolsOk = false; fallback = fallbackSearch(); delete opts.tools;
+          toolsOk = false; fallback = await fallbackSearch(); delete opts.tools;
           res = await sample(buildInput(fallback), opts);
         } else throw e;
       }

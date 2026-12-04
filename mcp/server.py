@@ -26,7 +26,7 @@ STOP = set(("a an and are as at be but by for from has have he her his i if in i
             "just also more most such only own same too").split())
 
 def stem(w):
-    if len(w) <= 4:
+    if len(w) <= 4 or w.endswith("ss"):   # kept in step with search.js
         return w
     m = re.search(r"(ingly|edly|ies|ing|ed|ly|es|s)$", w)
     if not m:

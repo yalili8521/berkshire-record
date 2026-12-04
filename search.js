@@ -6,7 +6,7 @@
   const STOP = new Set(("a an and are as at be but by for from has have he her his i if in into is it its of on or our she so that the their them they this to was we were what when which who will with would you your not no do does did can could should about than then there these those been being am over under up down out very just also more most such only own same too").split(" "));
 
   function stem(w) {
-    if (w.length <= 4) return w;
+    if (w.length <= 4 || w.endsWith("ss")) return w;   // "business" must not become "busines" while "businesses" becomes "business"
     return w.replace(/(ingly|edly|ies|ing|ed|ly|es|s)$/, (m) => (m === "ies" ? "y" : ""));
   }
   function tokenize(text) {
