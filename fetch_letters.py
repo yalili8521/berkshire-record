@@ -40,8 +40,12 @@ class NeedsPdf(Exception):
     pass
 
 
-def readings(url):
+def readings(url, seen=None):
     """Every way of reading one letter, best guess first: the caller keeps the reading that matches the index."""
+    seen = set() if seen is None else seen
+    if url in seen:                       # two pages that point at each other must not send us round for ever
+        return
+    seen.add(url)
     data = download(url).read_bytes()
     if data[:5] == b"%PDF-":
         try:
@@ -52,7 +56,8 @@ def readings(url):
         yield "\n".join((pg.extract_text() or "") for pg in pages)
         yield "\n".join((pg.extract_text(extraction_mode="layout") or "") for pg in pages)   # some years space out letters otherwise
         return
-    raw = data.decode("utf-8") if b"charset=utf-8" in data[:2000].lower() else data.decode("cp1252", "replace")
+    utf8 = data[:3] == b"\xef\xbb\xbf" or re.search(rb"charset\s*=\s*[\"']?utf-?8", data[:4000], re.I)
+    raw = data.decode("utf-8", "replace") if utf8 else data.decode("cp1252", "replace")
     body = re.sub(r"(?is)<!--.*?-->|<(script|style)\b.*?</\1>", " ", raw)
     body = re.sub(r"(?i)<(br|/p|/div|/tr|/h\d|/pre|/title)[^>]*>", "\n", body)
     yield html.unescape(re.sub(r"<[^>]+>", "", body))
@@ -60,8 +65,8 @@ def readings(url):
         links = re.findall(r'(?i)href="([^"#?]+\.(?:html?|pdf))"', raw)
         for link in sorted(set(links), key=lambda l: l.lower().endswith(".pdf")):
             target = urllib.parse.urljoin(url, link)
-            if target.startswith(HOSTS) and target != url:      # never leave Berkshire's own site
-                yield from readings(target)
+            if target.startswith(HOSTS):                        # never leave Berkshire's own site
+                yield from readings(target, seen)
 
 
 def squash(text):

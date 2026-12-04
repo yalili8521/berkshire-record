@@ -4,15 +4,15 @@ A Buffett encyclopedia you can question, in the form of a book. Ask about a comp
 
 **Read it here: https://yalili8521.github.io/berkshire-record/**
 
-This is not Warren Buffett, and nothing in it is personal investment advice. It is an independent reading aid, not affiliated with Berkshire Hathaway.
+Warren Buffett died on December 1, 2026. This is an AI reading aid built on the record he left. It is not him, it does not speak for him, his family or Berkshire Hathaway, and nothing in it is personal investment advice.
 
 ## What this copy holds, and what it does not
 
-- **About 300 wiki pages** on companies, people, ideas and decisions, compiled by a model from the wider record. These are here whole. They are cited for sequence and figures and never quoted as his words.
-- **An index of the shareholder letters**, 1971 to 2024, and the Thanksgiving letter of November 2025: 1,643 passages. For each passage this copy holds the counts of its words (so search finds it by its full wording), its opening sentence or two, and a link to the original. **It does not hold the letters.** They are copyright Warren E. Buffett, and they are free to read at [berkshirehathaway.com](https://www.berkshirehathaway.com/letters/letters.html).
+- **About 300 wiki pages** on companies, people, ideas and decisions, compiled by a model from the wider record. These are here whole. They are summaries that quote their sources briefly; they are cited for sequence and figures and never quoted as his words.
+- **An index of the shareholder letters**, 1971 to 2024, and the Thanksgiving letter of November 2025: 1,643 passages. For each passage this copy holds the counts of its words (so search finds it by its full wording), its opening sentence or two, and a link to the original. **It does not hold the full text of the letters.** They are copyright Warren E. Buffett, and they are free to read at [berkshirehathaway.com](https://www.berkshirehathaway.com/letters/letters.html).
 - **An index of Charlie Munger's Wesco letters**, 1983 to 1990, on the same terms, always attributed to Munger.
 
-In all, about one word in ten of the letters appears here, as openings of passages.
+About one word in ten of the letters appears here as the openings of passages. Quotations inside the wiki pages repeat about another 7%, none of them longer than about 80 words.
 
 ## Ways to read
 
@@ -28,13 +28,15 @@ In all, about one word in ten of the letters appears here, as openings of passag
 
 Reading needs no AI at all: the contents, the years, the stories and their audio all open without one.
 
+Replay and Two eras leave the wiki pages closed on purpose, so that hindsight cannot leak in. In this copy, where the letters are openings only, that leaves them little to read and their answers will be thin. They work properly once you have fetched the letters (see below).
+
 ## Connect your AI
 
 Answers are composed by a model you bring. Press **Connect your AI** on the cover, pick a provider, paste a key and press Test.
 
-Listed providers: Anthropic (Claude), OpenAI, DeepSeek, Alibaba Qwen (DashScope), Moonshot (Kimi), Zhipu GLM, Doubao (Volcengine Ark), SiliconFlow, OpenRouter, Google Gemini, and Ollama or LM Studio on your own computer. "Other" takes any address that speaks the OpenAI chat-completions format.
+None of the providers below has been tested with a real key yet; the connection was tested against a local stand-in that speaks the same format. Listed: Anthropic (Claude), OpenAI, DeepSeek, Alibaba Qwen (DashScope), Moonshot (Kimi), Zhipu GLM, Doubao (Volcengine Ark), SiliconFlow, OpenRouter, Google Gemini, and Ollama or LM Studio on your own computer. "Other" takes any address that speaks the OpenAI chat-completions format.
 
-- Your key stays in your browser's local storage and is sent only to the address shown in the dialog.
+- Your key is sent only to the address shown in the dialog. You can keep it for the current tab only. If you save it, it stays in your browser's local storage, which any other page on the same address (yalili8521.github.io) could read, so use a key with a spending limit.
 - Your questions, and the passages found for them, go to the service you chose.
 - Some services refuse requests that come straight from a web page. The Test button says so plainly. OpenRouter is the route most likely to work. For a model on your own computer, Ollama needs `OLLAMA_ORIGINS` set to this site's address, LM Studio has a CORS switch in its server settings, and your browser may ask you to let this site reach your local network.
 
@@ -64,4 +66,4 @@ Claude Desktop, Cursor and Cherry Studio take the same command in their MCP sett
 
 ## Rights
 
-The shareholder letters are copyright Warren E. Buffett. This repository does not reproduce them: it holds an index, the opening of each passage, and links to the originals. The Wesco letters are Charlie Munger's and are handled the same way. The wiki pages, the stories and the code are this project's own work; the wiki pages quote sources briefly and name them. If you hold rights in something here and want it changed or removed, open an issue and it will be dealt with promptly.
+The shareholder letters are copyright Warren E. Buffett. This repository does not reproduce them: it holds an index, the opening of each passage, and links to the originals. The Wesco letters are Charlie Munger's and are handled the same way. The wiki pages were compiled by an AI model as summaries that quote their sources briefly and name them. The stories and the code were written for this project. If you hold rights in something here and want it changed or removed, open an issue and it will be dealt with promptly.

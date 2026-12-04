@@ -863,7 +863,8 @@
   <label for="ai-base">Address</label><input id="ai-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://.../v1">
   <div class="pair"><div><label for="ai-model">Model</label><input id="ai-model" list="ai-models" autocomplete="off" spellcheck="false" placeholder="model name"><datalist id="ai-models"></datalist></div><button type="button" id="ai-list">Find models</button></div>
   <label for="ai-key">API key</label><input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="kept in this browser only">
-  <p style="margin-top:12px">The key is stored in this browser and sent only to the address above. Use a key with a spending limit. The questions you ask and the passages found for them are sent to that service.</p>
+  <p style="margin-top:12px"><label for="ai-tab" style="display:inline;text-transform:none;letter-spacing:0;font:inherit;color:inherit;cursor:pointer"><input id="ai-tab" type="checkbox" style="display:inline;width:auto;margin:0 8px 0 0;vertical-align:middle">Keep the key for this tab only</label></p>
+  <p style="margin-top:8px">The key is sent only to the address above. Saved, it stays in this browser, where any other page served from <span id="ai-host">this site's address</span> could read it; kept for this tab only, it is gone when the tab closes. Use a key with a spending limit. The questions you ask and the passages found for them are sent to that service.</p>
   <div class="row"><button type="button" id="ai-test">Test</button><button type="button" id="ai-save">Save and use</button><button type="button" id="ai-forget">Forget</button><button type="button" id="ai-close">Close</button></div>
   <div class="status" id="ai-status" role="status"></div>
 </div>
@@ -1002,6 +1003,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   // Kinds listed in EDITION.excerpts ship without their text: each passage is a search entry, the opening
   // sentence or two, and a link to the original. The page never claims to hold more than that.
   const isExcerptKind = (k) => !!(EDITION && EDITION.excerpts && EDITION.excerpts.includes(k));
+  const THIN_FOR_MODEL = isExcerptKind("letter") ? "\n\nIn this mode the wiki pages are closed to you, and this copy holds only the opening sentence or two of each letter passage. Answer only from what those excerpts actually say. When they are not enough, say so plainly, tell the reader that the letters can be filled in on their own machine with fetch_letters.py, and do not fill the gap from memory." : "";
   const KIND_LIST = ["letter", "talk", "essay", "interview", "notes", "munger", "wiki"].filter(inEdition);
   const listOf = (a) => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a.join("");
   if (EDITION) {
@@ -1429,9 +1431,9 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       if (i === 0) {
         const catalog = CORPUS_WIKI + "\n" + (index && index.catalogText ? index.catalogText : "");
         let head = replay
-          ? kb + "\n\n" + CORPUS_NOTE + "\n\n" + replayNote() + "\n\n" + INSTRUCTIONS_REPLAY
+          ? kb + "\n\n" + CORPUS_NOTE + "\n\n" + replayNote() + "\n\n" + INSTRUCTIONS_REPLAY + THIN_FOR_MODEL
           : compare
-          ? kb + "\n\n" + CORPUS_NOTE + "\n\n" + compareNote() + "\n\n" + INSTRUCTIONS_COMPARE
+          ? kb + "\n\n" + CORPUS_NOTE + "\n\n" + compareNote() + "\n\n" + INSTRUCTIONS_COMPARE + THIN_FOR_MODEL
           : kb + "\n\n" + CORPUS_NOTE + "\n\n" + catalog + "\n\n" + (redteam ? INSTRUCTIONS_REDTEAM : portfolio ? INSTRUCTIONS_PORTFOLIO : story ? INSTRUCTIONS_STORY : INSTRUCTIONS);
         if (fallbackPassages) {
           head += "\n\n## Passages found for the first question (no search tool on this view; cite these ids)\n" +
@@ -1521,8 +1523,22 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     { id: "custom", name: "Other (OpenAI-compatible)", base: "", model: "" }
   ];
   const AI_STORE = "berkshire-record.ai";
-  function loadAi() { try { const c = JSON.parse(localStorage.getItem(AI_STORE) || "null"); return c && c.base && c.model ? c : null; } catch (e) { return null; } }
-  function saveAi(c) { try { if (c) localStorage.setItem(AI_STORE, JSON.stringify(c)); else localStorage.removeItem(AI_STORE); return true; } catch (e) { return false; } }
+  // A saved connection lives in localStorage, which every page on this address shares; "this tab only" keeps it
+  // in sessionStorage instead. Either store may be refused by the browser, so each is touched inside a try.
+  let aiTabOnly = false;
+  function aiStore(tab) { try { return tab ? window.sessionStorage : window.localStorage; } catch (e) { return null; } }
+  function loadAi() {
+    for (const tab of [true, false]) {
+      try { const st = aiStore(tab); const c = st && JSON.parse(st.getItem(AI_STORE) || "null"); if (c && c.base && c.model) { aiTabOnly = tab; return c; } } catch (e) {}
+    }
+    return null;
+  }
+  function saveAi(c, tabOnly) {
+    let ok = true;
+    for (const tab of [true, false]) { try { const st = aiStore(tab); if (st) st.removeItem(AI_STORE); } catch (e) {} }
+    if (c) { try { aiStore(!!tabOnly).setItem(AI_STORE, JSON.stringify(c)); aiTabOnly = !!tabOnly; } catch (e) { ok = false; } }
+    return ok;
+  }
   function aiHeaders(c) {
     const h = { "Content-Type": "application/json" };
     if (c.key) h.Authorization = "Bearer " + c.key;
@@ -1624,7 +1640,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     const sel = aiEl("provider");
     if (!sel.options.length) for (const pv of PROVIDERS) { const o = document.createElement("option"); o.value = pv.id; o.textContent = pv.name; sel.append(o); }
     sel.value = cur.id || "custom"; aiEl("base").value = cur.base || ""; aiEl("model").value = cur.model || ""; aiEl("key").value = cur.key || "";
-    aiSay(loadAi() ? "Connected: " + cur.model + "." : "");
+    aiSay(loadAi() ? "Connected: " + cur.model + (aiTabOnly ? ", for this tab only." : ".") : "");
+    aiEl("tab").checked = !!loadAi() && aiTabOnly; $("ai-host").textContent = location.host || "this site's address";
     aiOpener = document.activeElement;
     $("ai-backdrop").hidden = false; $("ai-dialog").hidden = false; sel.focus();
   }
@@ -1653,7 +1670,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   });
   aiEl("save").addEventListener("click", () => {
     const c = aiForm(); const problem = aiCheck(c); if (problem) { aiSay(problem, true); return; }
-    if (!saveAi(c)) aiSay("This browser would not store the settings; they will last until the page is closed.");
+    if (!saveAi(c, aiEl("tab").checked)) aiSay("This browser would not store the settings; they will last until the page is closed.");
     useAi(c); closeAiDialog();
   });
   aiEl("forget").addEventListener("click", () => {
@@ -1877,10 +1894,13 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     newContext("Cutoff " + (d.year - 1) + " · " + d.title); headMode(); setBusy(false); showThread();
     q2.focus();
   }
+  const THIN = "This copy holds only the opening of each letter passage, and this mode leaves the wiki pages closed on purpose, so answers here will be thin. To use it properly, fill in the letters on your own machine with fetch_letters.py (see the README).";
+  const thinMode = () => isExcerptKind("letter");
   function replayIndex() {
     const el = document.createElement("div"); el.className = "sec"; el.dataset.name = "replay";
     const h = document.createElement("h2"); h.textContent = "Replay a decision"; el.append(h);
     const p = document.createElement("p"); p.className = "intro"; p.textContent = "Choose a decision. Only documents written before it are consulted; what followed stays closed until you ask to reveal it."; el.append(p);
+    if (thinMode()) { const w = document.createElement("p"); w.className = "intro"; w.textContent = THIN; el.append(w); }
     const list = document.createElement("div"); list.className = "list";
     for (const d of DECISIONS) { const b = document.createElement("button"); b.type = "button"; const y = document.createElement("span"); y.className = "mono"; y.textContent = String(d.year); b.append(y, document.createTextNode(d.title)); if (replay && replay.slug === d.slug) b.classList.add("active"); b.addEventListener("click", () => startReplay(d)); list.append(b); }
     el.append(list); return el;
@@ -2017,6 +2037,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     if (a > b) { const t = a; a = b; b = t; eraA.value = String(a); eraB.value = String(b); }
     compare = { a, b }; replay = null; redteam = false; portfolio = false; story = false; $("era-ui").hidden = true;
     newContext("Two eras · through " + a + " and through " + b); headMode(); setBusy(false); showThread();
+    if (thinMode()) setStatus(THIN);
     q2.focus();
   });
 
