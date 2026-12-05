@@ -148,6 +148,14 @@
   .sources summary:hover .t { color: var(--ink); }
   .sources .kind { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--note); white-space: nowrap; }
   .sources .kind.verbatim { color: var(--ink); }
+  .sources blockquote.wiki { white-space: normal; }
+  .sources blockquote.wiki p { margin: 0 0 8px; }
+  .sources blockquote.wiki p:last-child { margin-bottom: 0; }
+  .sources blockquote.wiki p.li { padding-left: 1em; text-indent: -1em; }
+  .sources blockquote.wiki h5 { margin: 12px 0 5px; font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-ink); }
+  .sources blockquote.wiki h5:first-child { margin-top: 2px; }
+  .sources blockquote.wiki b { font-weight: 600; color: var(--ink); }
+  .sources blockquote.wiki .wl { color: var(--brass-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; }
   .sources blockquote { margin: 2px 0 10px 1.8em; padding: 0 0 0 10px; border-left: 1px solid var(--rule); font-size: 14.5px; line-height: 1.45; color: var(--note); white-space: pre-wrap; }
   .sources .src { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px 1.8em; display: inline-block; color: var(--brass-ink); border-bottom: 1px solid var(--brass); text-decoration: none; }
   .sources .src:hover { color: var(--ink); border-bottom-color: var(--ink); }
@@ -1354,7 +1362,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       }
       d.append(s);
       if (c) {
-        const bq = document.createElement("blockquote"); bq.textContent = fixPunct(isWiki ? c.text.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, a, b) => b || a) : c.text); d.append(bq);
+        const bq = document.createElement("blockquote"); if (isWiki) { bq.className = "wiki"; renderWiki(bq, fixPunct(c.text), "h5"); } else bq.textContent = fixPunct(c.text); d.append(bq);
         if (isWiki) {
           const b = document.createElement("button"); b.type = "button"; b.className = "src"; b.textContent = "Read the whole page"; b.addEventListener("click", () => openReader(c.doc)); d.append(b);
         } else if (c.url && c.url.startsWith("https://")) {
@@ -1940,13 +1948,25 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
         const slug = m[1].trim(), label = (m[2] || m[1]).trim();
         const target = index && index.byDoc.get(slug);
         if (target && target[0].kind === "wiki") {
-          const b = document.createElement("button"); b.type = "button"; b.className = "wl"; b.textContent = label; b.addEventListener("click", () => openReader(slug)); el.append(b);
+          const b = document.createElement("button"); b.type = "button"; b.className = "wl"; b.textContent = !m[2] && ["company", "person", "decision"].includes(target[0].page) && target[0].title ? target[0].title : label; b.addEventListener("click", () => openReader(slug)); el.append(b);
         } else if (target && target[0].url && target[0].url.startsWith("https://")) {
           const a = document.createElement("a"); a.className = "wl"; a.href = target[0].url; a.target = "_blank"; a.rel = "noopener"; a.textContent = label; el.append(a);
         } else el.append(document.createTextNode(label));
       } else if ((m = part.match(/^\*\*([^*]+)\*\*$/))) {
         const b = document.createElement("b"); b.textContent = m[1]; el.append(b);
       } else el.append(document.createTextNode(part));
+    }
+  }
+  function renderWiki(body, text, heading) {   // the page's own title line is left out: the place it is shown already names the page
+    for (const para of text.split(/\n\n+/)) {
+      const p = para.trim(); if (!p) continue;
+      if (/^#{1,6} /.test(p)) {
+        if (/^# /.test(p)) continue;
+        const h = document.createElement(heading); h.textContent = p.replace(/^#+ /, "").replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, a, b) => b || a); body.append(h); continue;
+      }
+      const el = document.createElement("p");
+      if (/^- /.test(p)) { el.className = "li"; renderInline(el, p.replace(/^- /, "\u2022 ")); } else renderInline(el, p);
+      body.append(el);
     }
   }
   function openReader(slug) {
@@ -1957,16 +1977,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     $("reader-title").textContent = c0.title;
     $("reader-span").textContent = (c0.span ? "Compiled from letters " + c0.span + ". " : "") + "Compiled by a model from the documents; not his own words.";
     const body = $("reader-body"); body.replaceChildren();
-    for (const c of cs) for (const para of c.text.split(/\n\n+/)) {
-      const p = para.trim(); if (!p) continue;
-      if (/^#{1,6} /.test(p)) {
-        if (/^# /.test(p)) continue;
-        const h = document.createElement("h4"); h.textContent = p.replace(/^#+ /, "").replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, a, b) => b || a); body.append(h); continue;
-      }
-      const el = document.createElement("p");
-      if (/^- /.test(p)) { el.className = "li"; renderInline(el, p.replace(/^- /, "• ")); } else renderInline(el, p);
-      body.append(el);
-    }
+    for (const c of cs) renderWiki(body, c.text, "h4");
     if (reader.hidden) readerOpener = document.activeElement;
     reader.hidden = false; readerBackdrop.hidden = false; reader.scrollTop = 0;
     $("reader-close").focus();
