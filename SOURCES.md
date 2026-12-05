@@ -69,14 +69,14 @@ The Buffett Partnership letters of 1957 to 1970 are cited by some wiki pages. Th
 
 | Year | Document | Passages | Fetched by |
 |---|---|---|---|
-| 1983 | [Charlie Munger's letter to Wesco Financial shareholders for 1983](https://www.gurufocus.com/news/2136124/charlie-mungers-1983-letter-to-wesco-shareholders) | 10 | `fetch_sources.py` |
-| 1984 | [Charlie Munger's letter to Wesco Financial shareholders for 1984](https://www.gurufocus.com/news/2136212/charlie-mungers-1984-letter-to-wesco-shareholders) | 16 | `fetch_sources.py` |
-| 1985 | [Charlie Munger's letter to Wesco Financial shareholders for 1985](https://www.gurufocus.com/news/2136293/charlie-mungers-1985-letter-to-wesco-shareholders) | 15 | `fetch_sources.py` |
-| 1986 | [Charlie Munger's letter to Wesco Financial shareholders for 1986](https://www.gurufocus.com/news/2137536/charlie-mungers-1986-letter-to-wesco-shareholders) | 12 | `fetch_sources.py` |
-| 1987 | [Charlie Munger's letter to Wesco Financial shareholders for 1987](https://www.gurufocus.com/news/2138111/charlie-mungers-1987-letter-to-wesco-shareholders) | 13 | `fetch_sources.py` |
-| 1988 | [Charlie Munger's letter to Wesco Financial shareholders for 1988](https://www.gurufocus.com/news/2137419/charlie-mungers-1988-letter-to-wesco-shareholders) | 27 | `fetch_sources.py` |
-| 1989 | [Charlie Munger's letter to Wesco Financial shareholders for 1989](https://www.gurufocus.com/news/2137397/charlie-mungers-1989-letter-to-wesco-shareholders) | 21 | `fetch_sources.py` |
-| 1990 | [Charlie Munger's letter to Wesco Financial shareholders for 1990](https://www.gurufocus.com/news/2137407/charlie-mungers-1990-letter-to-wesco-shareholders) | 31 | `fetch_sources.py` |
+| 1983 | [Charlie Munger's letter to Wesco Financial shareholders for 1983 (third-party copy)](https://www.gurufocus.com/news/2136124/charlie-mungers-1983-letter-to-wesco-shareholders) | 10 | `fetch_sources.py` |
+| 1984 | [Charlie Munger's letter to Wesco Financial shareholders for 1984 (third-party copy)](https://www.gurufocus.com/news/2136212/charlie-mungers-1984-letter-to-wesco-shareholders) | 16 | `fetch_sources.py` |
+| 1985 | [Charlie Munger's letter to Wesco Financial shareholders for 1985 (third-party copy)](https://www.gurufocus.com/news/2136293/charlie-mungers-1985-letter-to-wesco-shareholders) | 15 | `fetch_sources.py` |
+| 1986 | [Charlie Munger's letter to Wesco Financial shareholders for 1986 (third-party copy)](https://www.gurufocus.com/news/2137536/charlie-mungers-1986-letter-to-wesco-shareholders) | 12 | `fetch_sources.py` |
+| 1987 | [Charlie Munger's letter to Wesco Financial shareholders for 1987 (third-party copy)](https://www.gurufocus.com/news/2138111/charlie-mungers-1987-letter-to-wesco-shareholders) | 13 | `fetch_sources.py` |
+| 1988 | [Charlie Munger's letter to Wesco Financial shareholders for 1988 (third-party copy)](https://www.gurufocus.com/news/2137419/charlie-mungers-1988-letter-to-wesco-shareholders) | 27 | `fetch_sources.py` |
+| 1989 | [Charlie Munger's letter to Wesco Financial shareholders for 1989 (third-party copy)](https://www.gurufocus.com/news/2137397/charlie-mungers-1989-letter-to-wesco-shareholders) | 21 | `fetch_sources.py` |
+| 1990 | [Charlie Munger's letter to Wesco Financial shareholders for 1990 (third-party copy)](https://www.gurufocus.com/news/2137407/charlie-mungers-1990-letter-to-wesco-shareholders) | 31 | `fetch_sources.py` |
 
 ## Essays and the Owner's Manual
 
