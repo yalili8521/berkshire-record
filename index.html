@@ -651,8 +651,8 @@
   /* Fore-edge tabs: the four ways to use the book, cut like index tabs. Each starts under the page edge,
      crosses the board and stands a little proud of it; the lettering runs down the tab like the ribbon's. */
   .edge-tabs { position: absolute; left: calc(100% - 1px); top: 74px; display: flex; flex-direction: column; gap: 6px; }
-  .edge-tabs button { width: 31px; height: 84px; padding: 0 0 0 5px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; background: linear-gradient(90deg, #e9e2d0 0%, var(--page) 34%); border: 1px solid var(--card-edge); border-left: 0; border-radius: 0 8px 8px 0; box-shadow: 3px 3px 6px rgba(28,27,24,0.16), inset 7px 0 7px -7px rgba(28,27,24,0.3); font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--note); transition: width 0.18s, color 0.18s, background-color 0.18s; }
-  .edge-tabs .tabs-note { writing-mode: vertical-rl; margin-top: 4px; padding: 9px 0 0 10px; border-top: 1px solid var(--card-edge); width: 31px; box-sizing: border-box; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--note); }
+  .edge-tabs button { width: 31px; height: 84px; padding: 0 0 0 5px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; background: linear-gradient(90deg, #e9e2d0 0%, var(--page) 34%); border: 1px solid var(--card-edge); border-left: 0; border-radius: 0 8px 8px 0; box-shadow: 3px 3px 6px rgba(28,27,24,0.16), inset 7px 0 7px -7px rgba(28,27,24,0.3); font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--note); transition: width 0.18s, color 0.18s, background-color 0.18s; }
+  .edge-tabs .tabs-note { writing-mode: vertical-rl; margin-top: 4px; padding: 9px 0 0 10px; border-top: 1px solid var(--card-edge); width: 31px; box-sizing: border-box; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--note); }
   .hold-nav { display: flex; align-items: baseline; gap: 14px; margin: 10px 0 8px; }
   .hold-nav select { font-family: var(--mono); font-size: 12px; padding: 3px 6px; background: transparent; color: var(--ink); border: 1px solid var(--card-edge); border-radius: 2px; }
   .hold-nav .reveal { margin-top: 0; }
@@ -666,9 +666,11 @@
   .ways .needs-ai { margin-top: 14px; color: var(--note); font-family: var(--serif); font-style: italic; font-size: 13.5px; letter-spacing: 0; text-transform: none; }
   .sec > .mono + .intro { margin-top: 6px; }
   .sec .intro .reveal { margin-top: 0; }
-  .sec .try-k { margin: 14px 0 0; color: var(--note); }
-  .list.try button { font-size: 15.5px; line-height: 1.34; padding: 8px 0; }
-  .list.try button .mono { display: block; margin: 2px 0 0; font-size: 10px; color: var(--note); }
+  .sec .try-k { break-before: column; margin: 0 0 4px; padding-right: 3.4em; color: var(--note); font-family: var(--serif); font-style: italic; font-size: 14px; line-height: 1.4; letter-spacing: 0; text-transform: none; }
+  .list.try button { font-size: 15.5px; line-height: 1.34; padding: 8px 0 8px 1.3em; text-indent: -1.3em; }
+  .list.try button::before { content: "\2192\00a0"; color: var(--brass-ink); }
+  .list.try button .mono { display: block; margin: 2px 0 0; font-size: 10px; color: var(--note); text-indent: 0; }
+  .sec .intro-note { margin: 16px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13.5px; }
   .era-pick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 10px; margin: 2px 0 6px; font-size: 15px; }
   .era-pick select { font-family: var(--mono); font-size: 12px; padding: 3px 6px; background: transparent; color: var(--ink); border: 1px solid var(--card-edge); border-radius: 2px; }
   .era-pick .reveal { margin-top: 0; }
@@ -811,6 +813,7 @@
     .edge-tabs { display: none; }
     .ideas, .ways, .colophon, .year-detail { break-before: auto; margin-top: 26px; }
     .ideas ol li:nth-child(7) { break-before: auto; }
+    .sec .try-k { break-before: auto; margin-top: 20px; padding-right: 0; }
     .list.stories button:nth-child(7) { break-before: auto; }
     .list.market .mq:nth-child(5) { break-before: auto; }
   }
@@ -2000,7 +2003,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     $("era-toggle").classList.toggle("active", !!compare); $("era-toggle").setAttribute("aria-pressed", String(!!compare));
     $("ribbon").classList.toggle("active", !!replay); $("ribbon").setAttribute("aria-pressed", String(!!replay));
     if (q2.dataset.locked !== "1") {
-      q2.placeholder = story ? "A story, or a lesson: why patience pays." : redteam ? "State a thesis: what you would buy, why, at what price, and what others miss." : portfolio ? "List what you own and roughly how much: 60% S&P 500 index fund, 20% Apple, 10% cash, 10% bitcoin." : replay ? "Ask what the record so far points to, or whether he should do it." : compare ? "Ask one question. It is answered as of each era, then what changed." : "Why did Buffett buy Coca-Cola and never sell?";
+      q2.placeholder = story ? "A story, or a lesson: why patience pays." : redteam ? "What would you buy, why, and at what price?" : portfolio ? "60% index fund, 20% Apple, 10% cash, 10% bitcoin" : replay ? "What did he know by then?" : compare ? "One question, for both dates." : "Why did Buffett buy Coca-Cola and never sell?";
       const noAi = !sample && standalone;
       $("slip").querySelector(".lead").textContent = noAi && needsAi()
         ? (story ? "A new story" : redteam ? "State an idea" : portfolio ? "List what you own" : replay ? "Replay" : "Two eras") + " \u00b7 needs AI"
@@ -2021,7 +2024,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       : "Put a question to the record " + where + ", or open Contents to browse the record.";
     const mark = thread.lastElementChild;   // a marker with nothing after it carries the same line, so a fresh mode page is never just a label
     if (mark && mark.classList.contains("divider")) mark.dataset.hint = thread.dataset.empty;
-    q.placeholder = story ? "A story, or a lesson: why patience pays." : redteam ? "State a thesis: what you would buy, why, at what price, and what others miss." : portfolio ? "List what you own and roughly how much: 60% S&P 500 index fund, 20% Apple, 10% cash, 10% bitcoin." : replay ? "Ask what the record so far points to, or whether he should do it." : compare ? "Ask one question. It is answered as of each era, then what changed." : "Why did Buffett buy Coca-Cola and never sell?";
+    q.placeholder = story ? "A story, or a lesson: why patience pays." : redteam ? "What would you buy, why, and at what price?" : portfolio ? "60% index fund, 20% Apple, 10% cash, 10% bitcoin" : replay ? "What did he know by then?" : compare ? "One question, for both dates." : "Why did Buffett buy Coca-Cola and never sell?";
   }
   function exitModes() { if (controller) return; const had = replay || compare || redteam || portfolio || story; stopAudio(); replay = null; compare = null; redteam = false; portfolio = false; story = false; $("era-ui").hidden = true; if (had) newContext("Standard edition"); headMode(); setBusy(false); showThread(); }
   $("mode-exit").addEventListener("click", exitModes);
@@ -2059,20 +2062,19 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     for (const it of items) { const b = document.createElement("button"); b.type = "button"; b.textContent = it.t; if (it.m) { const m = document.createElement("span"); m.className = "mono"; m.textContent = it.m; b.append(m); } b.addEventListener("click", () => pick(it)); list.append(b); }
     el.append(list);
   }
-  function introFoot(el, thin) {
-    if (!sample && standalone) {
-      const p = document.createElement("p"); p.className = "intro"; p.style.margin = "-10px 0 14px"; p.append(document.createTextNode("Needs an AI, and none is connected. "));
-      const b = document.createElement("button"); b.type = "button"; b.className = "reveal"; b.textContent = "Connect your AI"; b.addEventListener("click", openAiDialog);
-      p.append(b); el.querySelector(".intro").after(p);
-    }
-    if (thin && thinMode()) { const w = document.createElement("p"); w.className = "intro"; w.style.margin = "14px 0 0"; w.textContent = "In this copy the answers will be thin: it holds only the opening of each letter passage. Build your own copy to use this fully (see the README)."; el.append(w); }
+  function introFoot(el, thin) {   // one quiet note at the foot of the left page: what is missing for this mode to work fully
+    const noAi = !sample && standalone, isThin = thin && thinMode();
+    if (!noAi && !isThin) return;
+    const p = document.createElement("p"); p.className = "intro intro-note";
+    if (noAi) { const b = document.createElement("button"); b.type = "button"; b.className = "reveal"; b.textContent = "Connect your AI"; b.addEventListener("click", openAiDialog); p.append("Needs an AI, and none is connected. ", b, " "); }
+    if (isThin) p.append("In this copy the answers will be thin: it holds only the opening of each letter passage. Build your own copy to use this fully (see the README).");
+    el.querySelector(".try-k").before(p);
   }
-  const slipWhere = () => window.matchMedia("(max-width: 700px)").matches ? "the slip below" : "the slip on the right-hand page";
   function replayBrief() {
     const d = replay, before = d.year - 1;
     const el = introHead("replay-brief", d.title, "Replay \u00b7 you stand at the end of " + before,
       "This decision is dated " + d.year + ". The book is now closed from " + d.year + " on: answers use only what he had written up to " + before + ", so you can weigh the decision as it looked then, without knowing how it turned out. After an answer, a button opens the record of what happened.");
-    tryList(el, "Choose a question, or write your own on " + slipWhere(), [
+    tryList(el, "Choose a question, or write your own on the slip below.", [
       { t: "What had he written by " + before + " about businesses like this one?" },
       { t: "From what he had written so far, what argued for this decision and what argued against it?" },
       { t: "By the rules he had stated by " + before + ", what would he have wanted to know before deciding?" }
@@ -2101,13 +2103,13 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     const use = (a, b, text) => { if (controller || !setCompare(a, b)) return; showSection(erasIntro()); if (text) toSlip(text); else q2.focus(); };
     const set = document.createElement("button"); set.type = "button"; set.className = "reveal"; set.textContent = "Use these years"; set.addEventListener("click", () => use(Number(sa.value), Number(sb.value)));
     const row = document.createElement("div"); row.className = "era-pick"; row.append("Through", sa, "and through", sb, set); el.append(row);
-    tryList(el, "Then write your question on " + slipWhere() + ", or choose one (it sets the years too)", ERA_TRIES.map((x) => ({ t: x.t, m: "through " + x.a + " and through " + x.b, a: x.a, b: x.b })), (it) => use(it.a, it.b, it.t));
+    tryList(el, "Write your question on the slip below, or choose one, which sets the years too.", ERA_TRIES.map((x) => ({ t: x.t, m: "through " + x.a + " and through " + x.b, a: x.a, b: x.b })), (it) => use(it.a, it.b, it.t));
     introFoot(el, true); return el;
   }
   function challengeIntro() {
     const el = introHead("intro-redteam", "Challenge an idea", "Your idea, argued against from the record",
       "State an investment idea in a sentence or two: what you would buy, why, and at what price. The book argues against it from the record, weakest point first, and shows the passages it rests on. It tests the reasoning. It does not tell you what to buy.");
-    tryList(el, "Choose one to see how it works, or write your own on " + slipWhere(), [
+    tryList(el, "Choose one to see how it works, or write your own on the slip below.", [
       { t: "I would buy an airline with new planes and low fares at 6 times earnings, because air travel keeps growing." },
       { t: "I would buy the fastest growing chip maker at 40 times earnings, because demand will keep doubling." },
       { t: "I would buy a retailer whose shares have fallen 60%, because it now sells below book value." },
@@ -2323,8 +2325,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       const from = document.createElement("div"); from.className = "from"; from.textContent = c.title; fr.append(from);
       const first = (c.text.replace(/\s+/g, " ").match(/^.*?[.?!](\s|$)/) || [c.text.slice(0, 160)])[0].trim();
       const what = c.kind === "letter" ? "letter" : c.kind === "talk" ? "talk" : "essay";
-      const b = document.createElement("button"); b.type = "button"; b.className = "inquire"; b.textContent = "Inquire about this passage"; b.disabled = !sample;
-      b.addEventListener("click", () => { if (!sample) return; exitModes(); send("In his " + c.year + " " + what + " Buffett wrote: \"" + first + "\" What did he mean by it, and did he hold to it in later years? (passage " + c.id + ")"); });
+      const b = document.createElement("button"); b.type = "button"; b.className = "inquire"; const toLetter = !sample && standalone && !!c.url; b.textContent = toLetter ? "Read it in the letter" : "Inquire about this passage"; b.disabled = !sample && !toLetter;
+      b.addEventListener("click", () => { if (!sample) { if (toLetter) window.open(sourceLink(c), "_blank", "noopener"); return; } exitModes(); send("In his " + c.year + " " + what + " Buffett wrote: \"" + first + "\" What did he mean by it, and did he hold to it in later years? (passage " + c.id + ")"); });
       fr.append(b);
     }
     const ways = document.createElement("div"); ways.className = "ways";
