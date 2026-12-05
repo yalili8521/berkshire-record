@@ -652,6 +652,15 @@
   .edge-tabs { position: absolute; left: calc(100% - 1px); top: 74px; display: flex; flex-direction: column; gap: 6px; }
   .edge-tabs button { width: 31px; height: 84px; padding: 0 0 0 5px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; background: linear-gradient(90deg, #e9e2d0 0%, var(--page) 34%); border: 1px solid var(--card-edge); border-left: 0; border-radius: 0 8px 8px 0; box-shadow: 3px 3px 6px rgba(28,27,24,0.16), inset 7px 0 7px -7px rgba(28,27,24,0.3); font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--note); transition: width 0.18s, color 0.18s, background-color 0.18s; }
   .edge-tabs .tabs-note { writing-mode: vertical-rl; margin-top: 4px; padding: 9px 0 0 10px; border-top: 1px solid var(--card-edge); width: 31px; box-sizing: border-box; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--note); }
+  .hold-nav { display: flex; align-items: baseline; gap: 14px; margin: 10px 0 8px; }
+  .hold-nav select { font-family: var(--mono); font-size: 12px; padding: 3px 6px; background: transparent; color: var(--ink); border: 1px solid var(--card-edge); border-radius: 2px; }
+  .hold-nav .reveal { margin-top: 0; }
+  .hold-nav .reveal:disabled { visibility: hidden; }
+  .hold { display: grid; grid-template-columns: minmax(0, 1fr) 3.6em 5em; gap: 3px 10px; align-items: baseline; padding: 6px 0 7px; border-bottom: 1px solid var(--rule); break-inside: avoid; font-size: 15px; line-height: 1.3; }
+  .hold .pc, .hold .mv { font-family: var(--mono); font-size: 11px; text-align: right; color: var(--note); font-variant-numeric: tabular-nums; }
+  .hold .pc { color: var(--ink); }
+  .hold .bar { grid-column: 1 / -1; height: 3px; background: var(--rule); }
+  .hold .bar i { display: block; height: 100%; background: var(--brass); }
   .edge-tabs .tabs-note i { font-style: normal; text-orientation: upright; }   /* the arrow stays upright, so it points down at the tabs it covers */
   .ways .needs-ai { margin-top: 12px; color: var(--note); }
   .edge-tabs button:hover { width: 35px; color: var(--brass); }
@@ -813,8 +822,8 @@
         <span id="status"></span>
         <span id="era-ui" hidden><label>Through <select id="era-a" aria-label="Earlier cutoff year"></select></label><label>and <select id="era-b" aria-label="Later cutoff year"></select></label><button type="button" class="link" id="compare-start">Set</button></span>
         <button type="button" class="link" id="story-toggle">Story</button>
-        <button type="button" class="link" id="era-toggle">Two eras</button>
         <button type="button" class="link" id="portfolio-toggle">Portfolio</button>
+        <button type="button" class="link" id="era-toggle">Two eras</button>
         <button type="button" class="link" id="redteam-toggle">Challenge</button>
         <button type="button" class="link" id="mode-exit" hidden>Exit</button>
       </div>
@@ -835,10 +844,10 @@
       <div class="edge-tabs" id="edge-tabs" role="group" aria-label="Ways to read">
         <button type="button" id="tab-ask" aria-pressed="true" class="active">Ask</button>
         <button type="button" id="tab-story" aria-pressed="false">Story</button>
+        <button type="button" id="tab-portfolio" aria-pressed="false">Portfolio</button>
         <span class="tabs-note" id="tabs-note" hidden>needs AI <i>&darr;</i></span>
         <button type="button" id="tab-replay" aria-pressed="false" data-ai="1">Replay</button>
         <button type="button" id="tab-eras" aria-pressed="false" data-ai="1">Two eras</button>
-        <button type="button" id="tab-portfolio" aria-pressed="false" data-ai="1">Portfolio</button>
         <button type="button" id="tab-redteam" aria-pressed="false" data-ai="1">Challenge</button>
       </div>
     </div>
@@ -2008,11 +2017,62 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     if (on) q2.focus();
   });
 
+  // What he held: the year-end common stock table from each letter, 1977 to 2021 (corpus/holdings.json, built by
+  // build_holdings.py and checked against each letter's own total). No model is involved.
+  let holdingsData = null;
+  async function loadHoldings() {
+    if (holdingsData) return true;
+    try { const r = await fetch("./corpus/holdings.json"); if (!r.ok) throw new Error(r.status); const d = await r.json(); holdingsData = d && d.years ? d.years : null; return !!holdingsData; }
+    catch (e) { holdingsData = null; return false; }
+  }
+  const money = (v, unit) => { const m = unit === "thousands" ? v / 1000 : v; return m >= 1000 ? "$" + (m / 1000).toFixed(m >= 10000 ? 0 : 1) + " bn" : "$" + (m >= 100 ? m.toFixed(0) : m.toFixed(1)) + " m"; };
+  function holdingsIndex(year) {
+    const years = Object.keys(holdingsData).map(Number).sort((a, b) => a - b);
+    if (!holdingsData[year]) year = years[years.length - 1];
+    const t = holdingsData[year], listed = t.holdings.reduce((a, h) => a + h.market, 0), base = t.total ? t.total.market : listed;
+    const el = document.createElement("div"); el.className = "sec"; el.dataset.name = "holdings";
+    const h = document.createElement("h2"); h.textContent = "What he held"; el.append(h);
+    const k = document.createElement("div"); k.className = "mono"; k.textContent = "Berkshire's common stocks at the end of " + year; el.append(k);
+    const nav = document.createElement("div"); nav.className = "hold-nav";
+    const at = years.indexOf(year);
+    const step = (label, y) => { const b = document.createElement("button"); b.type = "button"; b.className = "reveal"; b.textContent = label; b.disabled = y === undefined; if (y !== undefined) b.addEventListener("click", () => showSection(holdingsIndex(y))); return b; };
+    const sel = document.createElement("select"); sel.setAttribute("aria-label", "Year");
+    for (const y of years) { const o = document.createElement("option"); o.value = String(y); o.textContent = String(y); if (y === year) o.selected = true; sel.append(o); }
+    sel.addEventListener("change", () => showSection(holdingsIndex(Number(sel.value))));
+    nav.append(step("\u2190 " + (years[at - 1] || ""), years[at - 1]), sel, step((years[at + 1] || "") + " \u2192", years[at + 1])); el.append(nav);
+    const list = document.createElement("div"); list.className = "list holds";
+    const rows = t.holdings.slice().sort((a, b) => b.market - a.market).map((x) => [x.company, x.market]);
+    if (t.others) rows.push(["Smaller holdings, together", t.others.market]);
+    const top = Math.max(...rows.map((x) => x[1]));
+    for (const [name, mv] of rows) {
+      const row = document.createElement("div"); row.className = "hold";
+      const nm = document.createElement("span"); nm.textContent = name;
+      const pc = document.createElement("span"); pc.className = "pc"; pc.textContent = (100 * mv / base).toFixed(1) + "%";
+      const val = document.createElement("span"); val.className = "mv"; val.textContent = money(mv, t.unit);
+      const bar = document.createElement("div"); bar.className = "bar"; const fill = document.createElement("i"); fill.style.width = (100 * mv / top).toFixed(1) + "%"; bar.append(fill);
+      row.append(nm, pc, val, bar); list.append(row);
+    }
+    el.append(list);
+    const note = document.createElement("p"); note.className = "intro";
+    note.textContent = (t.total ? "Percentages are shares of all the common stocks Berkshire held, " + money(base, t.unit) + " at market. "
+      : "The letter for " + year + " lists only its largest holdings and prints no total, so percentages are shares of those listed, " + money(base, t.unit) + " at market. ")
+      + "Businesses Berkshire owned outright, bonds and cash are not in this table. The letters stop printing it after 2021.";
+    el.append(note);
+    const more = document.createElement("button"); more.type = "button"; more.className = "reveal"; more.textContent = "Show the passage in the letter";
+    more.addEventListener("click", async () => {
+      more.disabled = true; more.textContent = "Loading the corpus";
+      try { await loadIndex(() => {}); const box = renderSources([t.passage], ++turnCounter); box.querySelector(".label").textContent = "The table is in this passage"; const d = box.querySelector("details"); if (d) d.open = true; more.replaceWith(box); goTo(page); }
+      catch (e) { more.disabled = false; more.textContent = "Show the passage in the letter"; setStatus("The corpus did not load"); }
+    });
+    el.append(more);
+    return el;
+  }
   $("portfolio-toggle").addEventListener("click", () => {
     if (controller) return;
-    const on = !portfolio; replay = null; compare = null; redteam = false; story = false; $("era-ui").hidden = true; portfolio = on;
-    newContext(on ? "Portfolio" : "Standard edition"); headMode(); setBusy(false); showThread();
-    if (on) q2.focus();
+    const showing = !section.hidden && section.firstChild && section.firstChild.dataset.name === "holdings";
+    if (portfolio && showing) { showThread(); q2.focus(); return; }     // a second press goes to the page where your own list is read
+    if (!portfolio) { replay = null; compare = null; redteam = false; story = false; $("era-ui").hidden = true; portfolio = true; newContext("Portfolio"); headMode(); setBusy(false); }
+    loadHoldings().then((ok) => { if (ok) showSection(holdingsIndex()); else { showThread(); q2.focus(); } });
   });
 
   // The story shelf: a page of his own parables. Choosing one asks for it; the slip takes a story or a lesson by name.
@@ -2121,7 +2181,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     const showing = !section.hidden && section.firstChild && section.firstChild.dataset ? section.firstChild.dataset.name : "";
     const on = showing === "replay" || (!replay && $("ribbon").classList.contains("active")) ? "tab-replay"
       : !$("era-ui").hidden ? "tab-eras"
-      : showing === "stories" ? "tab-story"
+      : showing === "stories" ? "tab-story" : showing === "holdings" ? "tab-portfolio"
       : replay ? "tab-replay" : compare ? "tab-eras" : redteam ? "tab-redteam" : portfolio ? "tab-portfolio" : story ? "tab-story" : "tab-ask";
     for (const id of ["tab-ask", "tab-story", "tab-replay", "tab-eras", "tab-portfolio", "tab-redteam"]) { $(id).classList.toggle("active", id === on); $(id).setAttribute("aria-pressed", String(id === on)); }
   }
@@ -2172,8 +2232,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     const ways = document.createElement("div"); ways.className = "ways";
     const ch = document.createElement("h2"); ch.textContent = "Contents";
     const wk = document.createElement("div"); wk.className = "mono"; wk.textContent = "Ways to read"; ways.append(ch, wk);
-    const items = [["Ask", "Put a question to the record, from the slip below.", () => { exitModes(); q2.focus(); }], ["Story", "One of his own stories, told for a child.", () => { if (!story) setStory(true); storiesReady.then(() => showSection(storyIndex())); }], ["Current market", "Questions investors are arguing about now.", () => showMarket()], ["Replay", "Stand in the year before a decision.", () => showSection(replayIndex())], ["Two eras", "One question, answered as of two dates.", () => { showThread(); $("era-ui").hidden = false; setBusy(false); eraA.focus(); }], ["Portfolio", "List what you own and have it read by his principles.", () => { if (!portfolio) $("portfolio-toggle").click(); else showThread(); }], ["Challenge", "Have an investment idea tested against the record.", () => $("redteam-toggle").click()]];
-    for (const [n, [t, d, fn]] of items.entries()) { if (n === 3 && !sample && standalone) { const cap = document.createElement("div"); cap.className = "mono needs-ai"; cap.textContent = "These four need an AI connected"; ways.append(cap); } const b = document.createElement("button"); b.type = "button"; const m = document.createElement("span"); m.className = "mono"; m.textContent = t; b.append(m, document.createTextNode(d)); b.addEventListener("click", fn); ways.append(b); }
+    const items = [["Ask", "Put a question to the record, from the slip below.", () => { exitModes(); q2.focus(); }], ["Story", "One of his own stories, told for a child.", () => { if (!story) setStory(true); storiesReady.then(() => showSection(storyIndex())); }], ["Portfolio", "What he held, year by year. List what you own to have it read.", () => $("portfolio-toggle").click()], ["Current market", "Questions investors are arguing about now.", () => showMarket()], ["Replay", "Stand in the year before a decision.", () => showSection(replayIndex())], ["Two eras", "One question, answered as of two dates.", () => { showThread(); $("era-ui").hidden = false; setBusy(false); eraA.focus(); }], ["Challenge", "Have an investment idea tested against the record.", () => $("redteam-toggle").click()]];
+    for (const [n, [t, d, fn]] of items.entries()) { if (n === 4 && !sample && standalone) { const cap = document.createElement("div"); cap.className = "mono needs-ai"; cap.textContent = "These three need an AI connected"; ways.append(cap); } const b = document.createElement("button"); b.type = "button"; const m = document.createElement("span"); m.className = "mono"; m.textContent = t; b.append(m, document.createTextNode(d)); b.addEventListener("click", fn); ways.append(b); }
     const yk = document.createElement("div"); yk.className = "mono"; yk.style.marginTop = "14px"; yk.textContent = "Read the record by year"; ways.append(yk, decadeRow());
     fr.append(ways);
     const addRow = (ul, k, v) => { const li = document.createElement("li"); const m = document.createElement("span"); m.className = "mono"; m.textContent = k; const s = document.createElement("span"); s.textContent = v; li.append(m, s); ul.append(li); };
@@ -2290,7 +2350,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   }
 
   // Small debug surface for the static preview, where asking is off.
-  window.OracleDebug = { findPassages, edition: () => EDITION, corpusNote: () => CORPUS_NOTE, openAiDialog, makeEngine, standalone, showStory, storiesReady, stories: () => storiesData, showMarket, storyIndex, turnTo, page: () => page, loadIndex, openReader, openBook, showSection, showThread, contents, replayIndex, decadeIndex, startReplay, exitModes, renderAnswer, addTurn, goTo, pageCount, land, startLeafing, makeSteps, setStep, buildInput, index: () => index, replay: () => replay, compare: () => compare, redteam: () => redteam };
+  window.OracleDebug = { holdingsIndex, loadHoldings, findPassages, edition: () => EDITION, corpusNote: () => CORPUS_NOTE, openAiDialog, makeEngine, standalone, showStory, storiesReady, stories: () => storiesData, showMarket, storyIndex, turnTo, page: () => page, loadIndex, openReader, openBook, showSection, showThread, contents, replayIndex, decadeIndex, startReplay, exitModes, renderAnswer, addTurn, goTo, pageCount, land, startLeafing, makeSteps, setStep, buildInput, index: () => index, replay: () => replay, compare: () => compare, redteam: () => redteam };
 
   const inlineKb = (document.getElementById("kb-inline") || {}).textContent || "";
   const kbReady = fetch("./buffett-distilled.md").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(() => { if (!inlineKb.trim()) throw new Error("no kb"); return inlineKb; });
