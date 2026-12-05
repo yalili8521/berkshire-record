@@ -26,7 +26,7 @@ About one word in ten of the letters appears here as the openings of passages. Q
 | Story | Twelve of his own stories retold for a child of eight to ten, with narration |
 | Current market | Questions investors are asking this month, put to the record |
 
-Reading needs no AI at all: the contents, the years, the stories and their audio all open without one.
+Reading and searching need no AI at all. Type a question in English keywords and the page searches the record in your browser and lists what it finds: the compiled pages first, which can be read whole, then the passages of the letters. That is a list of passages, not a written answer; for an answer, connect an AI. The contents, the years, the stories and their audio also open without one.
 
 Replay and Two eras leave the wiki pages closed on purpose, so that hindsight cannot leak in. In this copy, where the letters are openings only, that leaves them little to read and their answers will be thin. They work properly once you have fetched the letters (see below).
 

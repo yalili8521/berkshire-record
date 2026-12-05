@@ -674,6 +674,7 @@
   .list button.active { color: var(--brass); }
   .sec[data-name="stories"] .intro { margin-bottom: 8px; }
   .list.stories button { padding: 6px 0 7px; break-inside: avoid; }
+  .answer .body p.no-ai, p.no-ai { font-size: 14.5px; line-height: 1.45; color: var(--note); font-style: italic; margin: 0 0 10px; }
   .excerpt-note { margin: 6px 0 2px; font-size: 13px; line-height: 1.4; color: var(--note); font-style: italic; }
   .colophon p.rights { font-size: 12.5px; line-height: 1.45; color: var(--note); }
   .story-audio { display: flex; align-items: baseline; gap: 14px; margin: 0 0 12px; }
@@ -1507,13 +1508,22 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       fadeTimer = setTimeout(rest, LAND_MS + 40);
     }, wait);
   }
+  // A copy outside claude.ai with no AI connected is not locked: plain questions are searched in the browser and the
+  // passages are shown (findPassages). The modes that reason (Replay, Two eras, Red-team, Portfolio, Story) still need a model.
+  const needsAi = () => !!(replay || compare || redteam || portfolio || story);
+  function searchOnlyState() {
+    q2.dataset.locked = ""; q2.disabled = false;
+    $("cover-hint").textContent = "No AI is connected. Press Enter to search the record and see the passages, or connect your AI for a written answer.";
+    $("cover-form").querySelector(".lead").textContent = "Search the record";
+    headMode(); setBusy(false);
+  }
   function setBusy(busy) {
     const can = !!sample && !!kb && !busy && !(compare === null && $("era-ui").hidden === false);
     ask.disabled = !can; q.disabled = busy;
     if (busy) { ask2.textContent = "Stop"; ask2.disabled = false; } else { ask2.textContent = "Inquire"; ask2.disabled = !can; }
     q2.disabled = busy || q2.dataset.locked === "1";
     // A copy outside claude.ai with no AI connected yet: both buttons offer to connect one.
-    if (!busy && !sample && standalone) { ask.textContent = ask2.textContent = "Connect"; ask.disabled = ask2.disabled = false; } else if (!busy) ask.textContent = "Inquire";
+    if (!busy && !sample && standalone) { ask.textContent = "Search"; ask2.textContent = needsAi() ? "Connect" : "Search"; ask.disabled = ask2.disabled = false; } else if (!busy) ask.textContent = "Inquire";
   }
 
   // ---- Bring your own AI. Outside claude.ai the page has no model, so the reader connects one: any service
@@ -1636,6 +1646,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   function useAi(c) {
     sample = makeEngine(c); toolsOk = true;
     q2.dataset.locked = ""; q2.disabled = false; headMode(); setBusy(false);
+    $("cover-form").querySelector(".lead").textContent = "Ask the record";
     $("cover-hint").textContent = "Press Enter to inquire. Answers are composed by " + c.model + ", through your own key.";
     $("connect-ai").textContent = "Change the AI";
   }
@@ -1689,9 +1700,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     useAi(c); closeAiDialog();
   });
   aiEl("forget").addEventListener("click", () => {
-    saveAi(null); sample = null; q2.dataset.locked = "1"; q2.disabled = true; setBusy(false);
+    saveAi(null); sample = null; searchOnlyState();
     aiEl("key").value = ""; $("connect-ai").textContent = "Connect your AI";
-    $("cover-hint").textContent = "Connect your own AI to ask questions, or open the book to read.";
     aiSay("Forgotten. Nothing is stored in this browser now.");
   });
   aiEl("close").addEventListener("click", closeAiDialog);
@@ -1822,7 +1832,41 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       goTo(page);
     }
   }
-  $("cover-form").addEventListener("submit", (ev) => { ev.preventDefault(); if (sample) send(q.value); else if (standalone && kb) openAiDialog(); else { openBook(); showSection(contents()); } });
+  // No AI connected: search the record in the browser and show what was found. Nothing is sent anywhere.
+  async function findPassages(text) {
+    text = text.trim();
+    if (!text || controller) return;
+    if (!open) openBook();
+    showThread();
+    const turnNo = ++turnCounter; questionCount++;
+    const qb = addTurn("q", "Search"); qb.append(document.createTextNode(text));
+    const ab = addTurn("a", "From the record");
+    q.value = ""; q2.value = ""; autosize(); autosizeSlip();
+    setStatus("Loading the corpus"); setHint("");
+    const note = document.createElement("p"); note.className = "no-ai";
+    try {
+      await loadIndex(() => {});
+      // Compiled pages first, because they can be read whole here; then his own documents, which may be openings only.
+      const hits = OracleSearch.search(index, text, { limit: 4, kind: "wiki" }).concat(OracleSearch.search(index, text, { limit: 5, notKind: "wiki" }));
+      if (!hits.length) {
+        note.textContent = OracleSearch.tokenize(text).length ? "Nothing in the record matches those words. Try a company, a person, a year or an idea." : "Without an AI the search needs English words: a company, a person, a year or an idea.";
+        ab.append(note);
+      } else {
+        note.textContent = "No AI is connected, so this is what the search found, not a written answer. Open a passage to read it.";
+        const box = renderSources(hits.map((h) => h.chunk.id), turnNo);
+        box.querySelector(".label").textContent = "Passages found";
+        const first = box.querySelector("details"); if (first) first.open = true;
+        ab.append(note, box);
+      }
+      const cb = document.createElement("button"); cb.type = "button"; cb.className = "reveal"; cb.textContent = "Connect your AI for a written answer"; cb.addEventListener("click", openAiDialog);
+      ab.append(cb);
+      setStatus("");
+    } catch (e) {
+      note.textContent = "The corpus did not load. Check the connection and try again."; ab.append(note); setStatus("");
+    }
+    goTo(Math.floor(qb.closest(".turn").offsetLeft / spreadStep()));
+  }
+  $("cover-form").addEventListener("submit", (ev) => { ev.preventDefault(); if (sample) send(q.value); else if (standalone && kb) { if (q.value.trim()) findPassages(q.value); else { openBook(); showSection(contents()); } } else { openBook(); showSection(contents()); } });
   q.addEventListener("keydown", (ev) => { if (ev.isComposing || ev.keyCode === 229) return; if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); $("cover-form").requestSubmit(); } });
   q2.addEventListener("keydown", (ev) => {
     if (ev.isComposing || ev.keyCode === 229) { ev.stopPropagation(); return; }
@@ -1831,7 +1875,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       $("slip").requestSubmit();
     }
   });
-  $("slip").addEventListener("submit", (ev) => { ev.preventDefault(); if (controller) { controller.abort(); return; } if (!sample && standalone) { openAiDialog(); return; } send(q2.value); });
+  $("slip").addEventListener("submit", (ev) => { ev.preventDefault(); if (controller) { controller.abort(); return; } if (!sample && standalone) { if (needsAi() || !q2.value.trim()) openAiDialog(); else findPassages(q2.value); return; } send(q2.value); });
   $("open-it").addEventListener("click", () => { openBook(); showSection(contents()); });
 
   // Wiki page reader
@@ -1902,7 +1946,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     $("ribbon").classList.toggle("active", !!replay); $("ribbon").setAttribute("aria-pressed", String(!!replay));
     if (q2.dataset.locked !== "1") {
       q2.placeholder = story ? "A story, or a lesson: why patience pays." : redteam ? "State a thesis: what you would buy, why, at what price, and what others miss." : portfolio ? "List what you own and roughly how much: 60% S&P 500 index fund, 20% Apple, 10% cash, 10% bitcoin." : replay ? "Ask what the record so far points to, or whether he should do it." : compare ? "Ask one question. It is answered as of each era, then what changed." : "Why did Buffett buy Coca-Cola and never sell?";
-      $("slip").querySelector(".lead").textContent = story ? "Ask for a story \u00b7 told for a child" : redteam ? "State a thesis" : portfolio ? "List what you own \u00b7 his principles, not advice" : "Ask the record";
+      $("slip").querySelector(".lead").textContent = story ? "Ask for a story \u00b7 told for a child" : redteam ? "State a thesis" : portfolio ? "List what you own \u00b7 his principles, not advice" : (!sample && standalone ? "Search the record" : "Ask the record");
+      if (!sample && standalone && !controller) ask2.textContent = needsAi() ? "Connect" : "Search";
     }
     q2.setAttribute("aria-label", story ? "The story you want" : redteam ? "Your thesis" : portfolio ? "Your holdings" : "Your question");
     // On the two-page spread the slip is at the foot of the right-hand page, not under this line; on a phone it is below.
@@ -2132,7 +2177,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     col2.append(h2, c2, l2); if (!EDITION) col2.append(c3);
     if (standalone) {
       const cur = loadAi();
-      const c4 = document.createElement("p"); c4.append(document.createTextNode(cur ? "On this copy the answers are composed by " + cur.model + ", through your own key. " : "This copy has no AI of its own. "));
+      const c4 = document.createElement("p"); c4.append(document.createTextNode(cur ? "On this copy the answers are composed by " + cur.model + ", through your own key. " : "This copy has no AI of its own: the slip searches the record and shows the passages it finds. For a written answer, "));
       const cb = document.createElement("button"); cb.type = "button"; cb.className = "reveal"; cb.style.marginTop = "0"; cb.textContent = cur ? "Change the AI" : "Connect your AI"; cb.addEventListener("click", openAiDialog);
       c4.append(cb); col2.append(c4);
     }
@@ -2217,7 +2262,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   }
 
   // Small debug surface for the static preview, where asking is off.
-  window.OracleDebug = { edition: () => EDITION, corpusNote: () => CORPUS_NOTE, openAiDialog, makeEngine, standalone, showStory, storiesReady, stories: () => storiesData, showMarket, storyIndex, turnTo, page: () => page, loadIndex, openReader, openBook, showSection, showThread, contents, replayIndex, decadeIndex, startReplay, exitModes, renderAnswer, addTurn, goTo, pageCount, land, startLeafing, makeSteps, setStep, buildInput, index: () => index, replay: () => replay, compare: () => compare, redteam: () => redteam };
+  window.OracleDebug = { findPassages, edition: () => EDITION, corpusNote: () => CORPUS_NOTE, openAiDialog, makeEngine, standalone, showStory, storiesReady, stories: () => storiesData, showMarket, storyIndex, turnTo, page: () => page, loadIndex, openReader, openBook, showSection, showThread, contents, replayIndex, decadeIndex, startReplay, exitModes, renderAnswer, addTurn, goTo, pageCount, land, startLeafing, makeSteps, setStep, buildInput, index: () => index, replay: () => replay, compare: () => compare, redteam: () => redteam };
 
   const inlineKb = (document.getElementById("kb-inline") || {}).textContent || "";
   const kbReady = fetch("./buffett-distilled.md").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(() => { if (!inlineKb.trim()) throw new Error("no kb"); return inlineKb; });
@@ -2232,9 +2277,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       $("connect-ai").hidden = false;
       const saved = loadAi();
       if (saved) { useAi(saved); q.focus(); return; }
-      q2.dataset.locked = "1"; q2.disabled = true; setBusy(false);
-      $("cover-hint").textContent = "Connect your own AI to ask questions, or open the book to read.";
-      $("slip").querySelector(".lead").textContent = "Connect an AI to ask";
+      searchOnlyState();
       return;
     }
     if (!sample) { q2.dataset.locked = "1"; q2.disabled = true; q2.placeholder = ""; $("cover-hint").textContent = "Inquiries are answered on claude.ai only. This copy opens to its contents: press Enter or Open the book."; $("slip").querySelector(".lead").textContent = "Inquiries are unavailable in this copy"; return; }
