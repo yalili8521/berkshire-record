@@ -648,6 +648,7 @@
   .tab-contents:hover, .tab-contents.active { color: var(--brass-ink); }
   .ribbon { position: absolute; top: -12px; left: calc(50% + 12px); width: 22px; height: 84px; background: var(--brass); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); color: var(--foil); font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; writing-mode: vertical-rl; padding-top: 14px; text-align: left; }
   .ribbon:hover, .ribbon.active { filter: brightness(1.12); }
+  @media (min-width: 701px) { .ribbon { color: transparent; pointer-events: none; } .ribbon.active { filter: none; } }
   /* Fore-edge tabs: the four ways to use the book, cut like index tabs. Each starts under the page edge,
      crosses the board and stands a little proud of it; the lettering runs down the tab like the ribbon's. */
   .edge-tabs { position: absolute; left: calc(100% - 1px); top: 74px; display: flex; flex-direction: column; gap: 6px; }
@@ -2282,6 +2283,9 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   // Fore-edge tabs: each one presses the control that already does the work; an observer keeps them in step.
   $("tab-ask").addEventListener("click", () => { if (controller) return; $("era-ui").hidden = true; exitModes(); q2.focus(); });
   $("tab-replay").addEventListener("click", () => $("ribbon").click());
+  const wide = window.matchMedia("(min-width: 701px)");   // the plain ribbon is out of the tab order and unseen by screen readers; the Replay tab does its work
+  const plainRibbon = () => { $("ribbon").tabIndex = wide.matches ? -1 : 0; $("ribbon").setAttribute("aria-hidden", String(wide.matches)); };
+  plainRibbon(); wide.addEventListener("change", plainRibbon);
   $("tab-eras").addEventListener("click", () => $("era-toggle").click());
   $("tab-redteam").addEventListener("click", () => $("redteam-toggle").click());
   $("tab-portfolio").addEventListener("click", () => $("portfolio-toggle").click());
