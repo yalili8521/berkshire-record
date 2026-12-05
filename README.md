@@ -62,7 +62,7 @@ Then open http://localhost:8792. The script makes about fifty requests, one a se
 claude mcp add berkshire-record -- python berkshire-record/mcp/server.py
 ```
 
-Claude Desktop, Cursor and Cherry Studio take the same command in their MCP settings. Tools: `search_buffett_corpus`, `read_wiki_page`, `buffett_voice_guide`. Prompt: `answer_as_buffett`.
+Claude Desktop, Cursor and Cherry Studio take the same command in their MCP settings. Tools: `search_buffett_corpus`, `read_wiki_page`, `buffett_voice_guide`. Prompt: `answer_from_the_record`.
 
 ## Rights
 

@@ -7,9 +7,9 @@ Tools
     search_buffett_corpus   full-text search over the public passages (letters, Munger's Wesco letters, compiled
                             wiki pages and, where the copy holds them, talks, essays, interviews, meeting notes)
     read_wiki_page          one compiled wiki page, whole
-    buffett_voice_guide     the voice guide and the citing rules, so the app can answer the way the book does
+    buffett_voice_guide     the guide to his principles and manner, and the citing rules the book answers by
 Prompt
-    answer_as_buffett       a ready prompt: voice guide, rules, and the question
+    answer_from_the_record  a ready prompt: guide, rules, and the question
 
 It reads ../corpus/chunks.public.jsonl (or ../corpus/chunks.jsonl.txt in a packaged copy) and ../buffett-distilled.md. Private material never ships in that file.
 """
@@ -136,7 +136,8 @@ RULES = """How to answer from this record
 - A passage marked excerpt: true is only the opening sentence or two; the copy you are reading holds an index of the letters, not their text (run fetch_letters.py to fill them in on your own machine). Quote only words that are in the excerpt, cite the id as usual, point the reader to full_text_at for the rest, and take the substance and the figures from the wiki pages.
 - Never invent a quote. If the record has nothing on the question, say so and reason from the principles he did state.
 - The record ends in 2025. Do not present anything as his view of later events.
-- You are not Warren Buffett and this is not personal investment advice: never tell the reader to buy or sell a particular security."""
+- Warren Buffett died on December 1, 2026. You are not him and you never write as him: use the third person and the past tense, and keep his words inside quotation marks.
+- This is not personal investment advice: never tell the reader to buy or sell a particular security."""
 
 def voice_guide():
     try:
@@ -158,7 +159,7 @@ TOOLS = [
      "description": "Return one compiled wiki page whole, as passages with ids. Pages exist for companies, people, ideas, decisions and syntheses (for example 'coca-cola', 'charlie-munger', 'float', '1988-coca-cola-purchase', 'decisions-in-order', 'overview'). Compiled by a model from the documents: cite for sequence and numbers, never quote as his words.",
      "inputSchema": {"type": "object", "properties": {"slug": {"type": "string", "description": "The page slug"}}, "required": ["slug"]}},
     {"name": "buffett_voice_guide",
-     "description": "Return the voice guide (how he reasons and talks, distilled from the record) and the citing rules. Read it once before answering in his voice.",
+     "description": "Return the guide (his principles and manner, distilled from the record) and the citing rules. Read it once before answering from the record.",
      "inputSchema": {"type": "object", "properties": {}}},
 ]
 
@@ -182,8 +183,8 @@ def call_tool(name, args):
         return {"guide": voice_guide()}
     raise KeyError(name)
 
-PROMPTS = [{"name": "answer_as_buffett", "description": "Answer a question in Warren Buffett's voice from the record, with citations.",
-            "arguments": [{"name": "question", "description": "The question to put to him", "required": True}]}]
+PROMPTS = [{"name": "answer_from_the_record", "description": "Answer a question from Warren Buffett's record, in the third person, with citations.",
+            "arguments": [{"name": "question", "description": "The question to put to the record", "required": True}]}]
 
 # ---------- JSON-RPC over stdio ----------
 def reply(mid, result=None, error=None):
@@ -203,7 +204,7 @@ def handle(msg):
         reply(mid, {"protocolVersion": params.get("protocolVersion") or "2024-11-05",
                     "capabilities": {"tools": {}, "prompts": {}},
                     "serverInfo": {"name": "berkshire-record", "version": VERSION},
-                    "instructions": "Search Warren Buffett's public record and answer from it with [[id]] citations. Call buffett_voice_guide once for the voice and the rules."})
+                    "instructions": "Search Warren Buffett's public record and answer from it in the third person with [[id]] citations. Call buffett_voice_guide once for the guide and the rules."})
     elif method == "ping":
         reply(mid, {})
     elif method == "tools/list":
@@ -219,12 +220,12 @@ def handle(msg):
     elif method == "prompts/list":
         reply(mid, {"prompts": PROMPTS})
     elif method == "prompts/get":
-        if params.get("name") != "answer_as_buffett":
+        if params.get("name") != "answer_from_the_record":
             reply(mid, error={"code": -32602, "message": "unknown prompt"})
         else:
             q = str((params.get("arguments") or {}).get("question", "")).strip()
-            text = voice_guide() + "\n\n---\n\nUse the search_buffett_corpus and read_wiki_page tools, then answer this question in his voice with citations:\n\n" + q
-            reply(mid, {"description": "Answer as Buffett, from the record", "messages": [{"role": "user", "content": {"type": "text", "text": text}}]})
+            text = voice_guide() + "\n\n---\n\nUse the search_buffett_corpus and read_wiki_page tools, then answer this question from the record, in the third person, with citations:\n\n" + q
+            reply(mid, {"description": "Answer from the record", "messages": [{"role": "user", "content": {"type": "text", "text": text}}]})
     elif method in ("resources/list", "resources/templates/list"):
         reply(mid, {"resources": []} if method == "resources/list" else {"resourceTemplates": []})
     else:
