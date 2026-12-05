@@ -23,6 +23,7 @@
     --ink: #1c1b18;
     --note: #5c584f;
     --brass: #9a6b2f;
+    --brass-ink: #82561d;   /* brass for small text: 5.5 to 1 on the paper */
     --rule: #ddd6c7;
     --card-edge: #c8bfa8;
     --serif: "Newsreader", Charter, Georgia, serif;
@@ -74,7 +75,7 @@
   .card textarea::placeholder { color: #767166; }
   .card .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
   .card .hint { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--note); line-height: 1.5; }
-  .inquire { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass); border-bottom: 1px solid var(--brass); padding: 6px 0 2px; white-space: nowrap; }
+  .inquire { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-ink); border-bottom: 1px solid var(--brass); padding: 6px 0 2px; white-space: nowrap; }
   .inquire:hover:not([disabled]) { color: var(--ink); border-bottom-color: var(--ink); }
   .inquire[disabled] { opacity: 0.4; cursor: not-allowed; }
   .cover .imprint { margin-top: auto; margin-bottom: 40px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(234,227,210,0.55); line-height: 1.7; }
@@ -93,7 +94,7 @@
   .head.left > span:first-child { flex-shrink: 0; }
   #head-mode { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .head.right { right: var(--margin); left: calc(50% + var(--margin)); justify-content: flex-end; overflow: hidden; }
-  .head .link { color: var(--brass); border-bottom: 1px solid var(--brass); padding: 6px 0 2px; }
+  .head .link { color: var(--brass-ink); border-bottom: 1px solid var(--brass); padding: 6px 0 2px; }
   .head .link:hover { color: var(--ink); }
   .head .link.active { color: var(--ink); border-bottom: 2px solid var(--brass); padding-bottom: 1px; }
   .head select { font: inherit; font-family: var(--mono); font-size: 12px; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); padding: 0 2px; cursor: pointer; }
@@ -106,7 +107,7 @@
   .folio { position: absolute; bottom: 12px; min-height: 34px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--note); display: flex; gap: 14px; align-items: center; }
   .folio.left { left: var(--margin); }
   .folio.right { right: var(--margin); }
-  .folio button { color: var(--brass); padding: 8px 4px; }
+  .folio button { color: var(--brass-ink); padding: 8px 4px; }
   .folio button:hover:not([disabled]) { color: var(--ink); }
   .folio button[disabled] { color: var(--rule); cursor: default; }
 
@@ -115,40 +116,40 @@
   .turn { margin-bottom: 30px; }
   .divider:last-child { border-bottom: 0; }
   .divider:last-child::after { content: attr(data-hint); display: block; margin-top: 14px; padding-left: 14px; border-left: 2px solid var(--rule); font-family: "Newsreader", Georgia, serif; font-size: 19px; line-height: 1.45; letter-spacing: 0; text-transform: none; font-style: italic; color: var(--note); }
-  .divider { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); margin: 6px 0 26px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); break-after: avoid; }
+  .divider { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass-ink); margin: 6px 0 26px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); break-after: avoid; }
   .epigraph { font-style: italic; font-size: 19px; line-height: 1.4; color: var(--ink); margin: 0 0 18px; padding-left: 14px; border-left: 2px solid var(--brass); white-space: pre-wrap; overflow-wrap: anywhere; }
   .epigraph .who { display: block; font-family: var(--mono); font-style: normal; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--note); margin-bottom: 4px; }
   .steps { list-style: none; margin: 0 0 12px; padding: 0; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--note); line-height: 2; }
   .steps li::before { content: "·"; display: inline-block; width: 1.2em; }
-  .steps li.now { color: var(--brass); }
+  .steps li.now { color: var(--brass-ink); }
   .steps li.now::before { content: "›"; }
   .steps li.done { color: var(--note); opacity: 0.7; }
   .steps li.done::before { content: "✓"; }
   .answer .body > p:first-of-type { font-size: 1.1em; font-weight: 500; }
   .answer .body ul { margin: 0 0 0.9em; padding-left: 1.2em; }
-  .answer .body .cursor::after { content: "▍"; color: var(--brass); animation: blink 1s steps(2) infinite; }
+  .answer .body .cursor::after { content: "▍"; color: var(--brass-ink); animation: blink 1s steps(2) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   .answer .body.err { font-family: var(--mono); font-size: 12.5px; color: var(--note); }
   .status { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--note); margin: 0 0 10px; }
-  .reveal { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); border-bottom: 1px solid var(--brass); padding: 4px 0 2px; margin-top: 14px; }
+  .reveal { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-ink); border-bottom: 1px solid var(--brass); padding: 4px 0 2px; margin-top: 14px; }
   .reveal:hover { color: var(--ink); border-bottom-color: var(--ink); }
-  .era-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass); margin: 20px 0 8px; padding-top: 8px; border-top: 1px solid var(--rule); break-after: avoid; }
+  .era-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-ink); margin: 20px 0 8px; padding-top: 8px; border-top: 1px solid var(--rule); break-after: avoid; }
   .era-label:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
   sup.cite { font-family: var(--mono); font-size: 11px; font-weight: 500; vertical-align: super; line-height: 0; margin-left: 1px; }
-  sup.cite a { color: var(--brass); text-decoration: none; }
+  sup.cite a { color: var(--brass-ink); text-decoration: none; }
   .sources { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14.5px; line-height: 1.45; color: var(--note); }
   .sources .label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
   .sources details { break-inside: avoid; border-bottom: 1px solid var(--rule); }
   .sources details:last-child { border-bottom: 0; }
   .sources summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 1.8em minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 7px 0; }
   .sources summary::-webkit-details-marker { display: none; }
-  .sources .n { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--brass); }
+  .sources .n { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--brass-ink); }
   .sources .t { color: var(--note); }
   .sources summary:hover .t { color: var(--ink); }
   .sources .kind { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--note); white-space: nowrap; }
   .sources .kind.verbatim { color: var(--ink); }
   .sources blockquote { margin: 2px 0 10px 1.8em; padding: 0 0 0 10px; border-left: 1px solid var(--rule); font-size: 14.5px; line-height: 1.45; color: var(--note); white-space: pre-wrap; }
-  .sources .src { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px 1.8em; display: inline-block; color: var(--brass); border-bottom: 1px solid var(--brass); text-decoration: none; }
+  .sources .src { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px 1.8em; display: inline-block; color: var(--brass-ink); border-bottom: 1px solid var(--brass); text-decoration: none; }
   .sources .src:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
   /* The slip: a tipped-in card at the foot of the right page, present in every open state */
@@ -644,7 +645,7 @@
 
   /* Furniture: contents tab and the bookmark ribbon */
   .tab-contents { position: absolute; top: -1px; left: 36px; transform: translateY(-100%); background: var(--page); border: 1px solid var(--rule); border-bottom: 0; padding: 8px 14px 7px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--note); }
-  .tab-contents:hover, .tab-contents.active { color: var(--brass); }
+  .tab-contents:hover, .tab-contents.active { color: var(--brass-ink); }
   .ribbon { position: absolute; top: -12px; left: calc(50% + 12px); width: 22px; height: 84px; background: var(--brass); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); color: var(--foil); font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; writing-mode: vertical-rl; padding-top: 14px; text-align: left; }
   .ribbon:hover, .ribbon.active { filter: brightness(1.12); }
   /* Fore-edge tabs: the four ways to use the book, cut like index tabs. Each starts under the page edge,
@@ -662,8 +663,16 @@
   .hold .bar { grid-column: 1 / -1; height: 3px; background: var(--rule); }
   .hold .bar i { display: block; height: 100%; background: var(--brass); }
   .edge-tabs .tabs-note i { font-style: normal; text-orientation: upright; }   /* the arrow stays upright, so it points down at the tabs it covers */
-  .ways .needs-ai { margin-top: 12px; color: var(--note); }
-  .edge-tabs button:hover { width: 35px; color: var(--brass); }
+  .ways .needs-ai { margin-top: 14px; color: var(--note); font-family: var(--serif); font-style: italic; font-size: 13.5px; letter-spacing: 0; text-transform: none; }
+  .sec > .mono + .intro { margin-top: 6px; }
+  .sec .intro .reveal { margin-top: 0; }
+  .sec .try-k { margin: 14px 0 0; color: var(--note); }
+  .list.try button { font-size: 15.5px; line-height: 1.34; padding: 8px 0; }
+  .list.try button .mono { display: block; margin: 2px 0 0; font-size: 10px; color: var(--note); }
+  .era-pick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 10px; margin: 2px 0 6px; font-size: 15px; }
+  .era-pick select { font-family: var(--mono); font-size: 12px; padding: 3px 6px; background: transparent; color: var(--ink); border: 1px solid var(--card-edge); border-radius: 2px; }
+  .era-pick .reveal { margin-top: 0; }
+  .edge-tabs button:hover { width: 35px; color: var(--brass-ink); }
   .edge-tabs button.active { width: 38px; background: linear-gradient(90deg, #7d5524 0%, var(--brass) 34%); border-color: #7d5524; color: var(--foil); }
   @media (min-width: 701px) { #era-toggle, #redteam-toggle, #portfolio-toggle, #story-toggle { display: none; } }
 
@@ -672,7 +681,7 @@
   .sec .intro { color: var(--note); font-size: 14.5px; margin: 0 0 18px; line-height: 1.4; }
   .sec ol { list-style: none; margin: 0; padding: 0; }
   .sec ol li { margin: 0 0 14px; break-inside: avoid; line-height: 1.3; }
-  .sec ol .rn { font-family: var(--mono); font-size: 11px; color: var(--brass); margin-right: 8px; }
+  .sec ol .rn { font-family: var(--mono); font-size: 11px; color: var(--brass-ink); margin-right: 8px; }
   .sec ol b { font-weight: 500; font-size: 18px; }
   .sec ol .d { display: block; color: var(--note); font-size: 14.5px; line-height: 1.36; margin-top: 1px; }
   .ideas { break-before: column; }
@@ -683,14 +692,14 @@
   .year-detail { break-before: column; }
   .ways { break-before: column; }
   .ways button, .list button { display: block; width: 100%; text-align: left; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 16.5px; }
-  .ways button:hover, .list button:hover { color: var(--brass); }
+  .ways button:hover, .list button:hover { color: var(--brass-ink); }
   .ways button .mono, .list button .mono { margin-right: 10px; }
-  .list button.active { color: var(--brass); }
+  .list button.active { color: var(--brass-ink); }
   .sec[data-name="stories"] .intro { margin-bottom: 8px; }
   .list.stories button { padding: 6px 0 7px; break-inside: avoid; }
   .answer .body p.no-ai, p.no-ai { font-size: 14.5px; line-height: 1.45; color: var(--note); font-style: italic; margin: 0 0 10px; }
   .excerpt-note { margin: 6px 0 2px; font-size: 13px; line-height: 1.4; color: var(--note); font-style: italic; }
-  .colophon p.rights { font-size: 12.5px; line-height: 1.45; color: var(--note); }
+  .ideas p.rights { font-size: 12.5px; line-height: 1.45; color: var(--note); margin: 20px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); break-inside: avoid; }
   .story-audio { display: flex; align-items: baseline; gap: 14px; margin: 0 0 12px; }
   .story-audio .reveal { margin-top: 0; }
   .story-audio .t { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--note); font-variant-numeric: tabular-nums; }
@@ -704,7 +713,7 @@
   .list.market button { border-bottom: 0; padding: 0; font-size: 16.5px; line-height: 1.34; }
   .list.market button[disabled] { cursor: default; color: var(--ink); }
   .list.market .why { color: var(--note); font-size: 13.5px; line-height: 1.36; margin-top: 3px; }
-  .list.market .why a { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); text-decoration: none; border-bottom: 1px solid var(--brass); white-space: nowrap; }
+  .list.market .why a { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-ink); text-decoration: none; border-bottom: 1px solid var(--brass); white-space: nowrap; }
   .list.market .why a:hover { color: var(--ink); border-bottom-color: var(--ink); }
   .list.stories .st { display: block; font-weight: 500; font-size: 16.5px; line-height: 1.3; }
   .list.stories .d { display: block; color: var(--note); font-size: 13.5px; line-height: 1.34; margin: 0 0 2px; }
@@ -714,25 +723,24 @@
   .list.stories button[disabled]:hover { color: var(--ink); }
   .decades { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
   .decades button { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--note); border: 1px solid var(--rule); padding: 9px 12px; min-height: 36px; }
-  .decades button:hover, .decades button.active { color: var(--brass); border-color: var(--brass); }
-  .ways .decades button { display: inline-flex; align-items: center; width: auto; padding: 9px 12px; font-size: 11px; border: 1px solid var(--rule); }
-  .ways .decades button:hover { border-color: var(--brass); }
+  .decades button:hover, .decades button.active { color: var(--brass-ink); border-color: var(--brass); }
   .decades.years { margin-top: 14px; }
   .decades.years button { font-family: var(--serif); font-size: 15px; letter-spacing: 0; text-transform: none; padding: 7px 11px; font-variant-numeric: tabular-nums; }
   .colophon { break-before: column; font-size: 16px; line-height: 1.52; color: var(--ink); }
-  .colophon h2 { margin-bottom: 10px; }
-  .colophon p { margin: 0 0 12px; color: var(--note); }
+  .colophon h2 { margin-bottom: 10px; break-after: avoid; }
+  .colophon + .colophon { break-before: auto; margin-top: 30px; }
+  .colophon p { margin: 0 0 12px; color: var(--note); break-inside: avoid; }
   .colophon .col-list { list-style: none; margin: 12px 0 14px; padding: 0; border-top: 1px solid var(--rule); }
   .colophon .col-list li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 8px 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 1.42; break-inside: avoid; }
-  .colophon .col-list .mono { color: var(--brass); }
-  .colophon a { color: var(--brass); text-underline-offset: 3px; }
+  .colophon .col-list .mono { color: var(--brass-ink); }
+  .colophon a { color: var(--brass-ink); text-underline-offset: 3px; }
   .colophon a:hover { color: var(--ink); }
   .list.docs details { break-inside: avoid; border-bottom: 1px solid var(--rule); font-size: 15px; }
   .list.docs summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 8px 0; }
-  .list.docs summary:hover { color: var(--brass); }
+  .list.docs summary:hover { color: var(--brass-ink); }
   .list.docs summary::-webkit-details-marker { display: none; }
   .list.docs blockquote { margin: 2px 0 10px; padding-left: 10px; border-left: 1px solid var(--rule); font-size: 14.5px; line-height: 1.45; color: var(--note); }
-  .list.docs .src { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); border-bottom: 1px solid var(--brass); text-decoration: none; display: inline-block; margin-bottom: 10px; }
+  .list.docs .src { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-ink); border-bottom: 1px solid var(--brass); text-decoration: none; display: inline-block; margin-bottom: 10px; }
   .list.docs .src:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
   /* Room furniture: the hint is used only for errors and the read-only note */
@@ -746,13 +754,13 @@
   .reader-head h3 { font-weight: 500; font-size: 26px; letter-spacing: -0.01em; line-height: 1.15; margin: 6px 0; }
   .reader-span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--note); line-height: 1.5; }
   .reader-body { padding: 10px 28px 56px; font-size: 16.5px; line-height: 1.55; color: var(--ink); }
-  .reader-body h4 { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass); margin: 26px 0 8px; }
+  .reader-body h4 { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-ink); margin: 26px 0 8px; }
   .reader-body p { margin: 0 0 12px; }
   .reader-body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 8px; }
-  .reader-body .wl { color: var(--brass); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; }
+  .reader-body .wl { color: var(--brass-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; }
   .reader-body .wl:hover { color: var(--ink); }
   .reader-body b { font-weight: 500; }
-  #reader-close { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass); border-bottom: 1px solid var(--brass); padding: 8px 0; }
+  #reader-close { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-ink); border-bottom: 1px solid var(--brass); padding: 8px 0; }
   #reader-close:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
   /* Connect your own AI: a dialog for copies of the book that run outside claude.ai */
@@ -762,9 +770,11 @@
   .ai-dialog p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.45; color: var(--note); }
   .ai-dialog label { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--note); margin: 12px 0 0; }
   .ai-dialog input, .ai-dialog select { display: block; width: 100%; margin-top: 4px; padding: 9px 10px; border: 1px solid var(--rule); background: #fffdf8; color: var(--ink); font-family: var(--mono); font-size: 13px; letter-spacing: 0; text-transform: none; border-radius: 0; }
+  .ai-dialog h3 { font-weight: 500; font-size: 18px; margin: 22px 0 6px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  .ai-dialog textarea { display: block; width: 100%; height: 150px; padding: 9px 10px; border: 1px solid var(--rule); background: #fffdf8; color: var(--ink); font-family: var(--mono); font-size: 12px; line-height: 1.45; resize: vertical; border-radius: 0; }
   .ai-dialog .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
   .ai-dialog .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 18px; }
-  .ai-dialog .row button, .ai-dialog .pair button { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass); border-bottom: 1px solid var(--brass); padding: 8px 0 2px; white-space: nowrap; }
+  .ai-dialog .row button, .ai-dialog .pair button { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-ink); border-bottom: 1px solid var(--brass); padding: 8px 0 2px; white-space: nowrap; }
   .ai-dialog .row button:hover, .ai-dialog .pair button:hover { color: var(--ink); border-bottom-color: var(--ink); }
   .ai-dialog .row button[disabled] { opacity: 0.4; cursor: default; }
   .ai-dialog .status { margin-top: 12px; min-height: 20px; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
@@ -874,7 +884,7 @@
 <div class="ai-backdrop" id="ai-backdrop" hidden></div>
 <div class="ai-dialog" id="ai-dialog" role="dialog" aria-modal="true" aria-labelledby="ai-title" hidden>
   <h2 id="ai-title">Connect your own AI</h2>
-  <p>This copy of the book has no AI of its own. Point it at a model you already pay for, or one running on this computer, and it will compose the answers from the passages it finds here. Any service that speaks the OpenAI chat format works.</p>
+  <p>This copy of the book has no AI of its own. Point it at a model you already pay for, or one running on this computer, and it will compose the answers from the passages it finds here. Any service that speaks the OpenAI chat format works. <button type="button" class="reveal" id="ai-agent-jump" style="margin-top:0">No API key? Use your own agent</button></p>
   <label for="ai-provider">Provider</label><select id="ai-provider"></select>
   <label for="ai-base">Address</label><input id="ai-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://.../v1">
   <div class="pair"><div><label for="ai-model">Model</label><input id="ai-model" list="ai-models" autocomplete="off" spellcheck="false" placeholder="model name"><datalist id="ai-models"></datalist></div><button type="button" id="ai-list">Find models</button></div>
@@ -883,6 +893,10 @@
   <p style="margin-top:8px">The key is sent only to the address above. Saved, it stays in this browser, where any other page served from <span id="ai-host">this site's address</span> could read it; kept for this tab only, it is gone when the tab closes. Use a key with a spending limit. The questions you ask and the passages found for them are sent to that service.</p>
   <div class="row"><button type="button" id="ai-test">Test</button><button type="button" id="ai-save">Save and use</button><button type="button" id="ai-forget">Forget</button><button type="button" id="ai-close">Close</button></div>
   <div class="status" id="ai-status" role="status"></div>
+  <h3 id="ai-agent-head">No API key? Hand it to your own agent</h3>
+  <p>If you use an AI agent that can run commands on your computer (Claude Code, Codex, Cursor and the like), paste it the text below. It downloads this book's index and searches it for itself. You then ask your questions there, in your agent's own window: the answers do not appear in this book. A chat window that cannot run commands cannot do this.</p>
+  <textarea id="ai-agent-prompt" readonly spellcheck="false" aria-label="Text to paste to your agent"></textarea>
+  <div class="row" style="margin-top:10px"><button type="button" id="ai-agent-copy">Copy the text</button></div>
 </div>
 <div class="reader-backdrop" id="reader-backdrop" hidden></div>
 <aside class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="reader-title">
@@ -1722,6 +1736,26 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     aiSay("Forgotten. Nothing is stored in this browser now.");
   });
   aiEl("close").addEventListener("click", closeAiDialog);
+  // The other way in: no key, no connection from this page. The reader's own agent clones the repository and searches it.
+  const REPO = "https://github.com/yalili8521/berkshire-record";
+  $("ai-agent-prompt").value = [
+    "Set up The Berkshire Record so that you can answer my questions about Warren Buffett from his own record.",
+    "1. Clone " + REPO + " into a folder (call it DIR). It needs Python 3.9 or later and nothing else.",
+    "2. Read the rules once: python DIR/mcp/server.py --guide",
+    "3. For each question I ask, search in English keywords, two or three times with different words: python DIR/mcp/server.py --search \"coca-cola moat\" (add --kind letter for his exact words, or --year-to 1990 for a cutoff). Read a whole wiki page with: python DIR/mcp/server.py --page coca-cola (a page's name is the part of a wiki passage id before the #). The output is JSON: each passage has an id, a kind and its text.",
+    "4. The search always returns its nearest matches, so check that a passage is really about the question before you use it.",
+    "5. Answer only from what those commands return. Put the passage id in double square brackets after each claim, using only ids the commands returned (a reference such as letter-1991 \u00a79 inside a wiki page means passage letter-1991#9), quote only words that appear in a passage, never give Charlie Munger's words to Buffett, and say so plainly when the record has nothing. Write about Buffett in the third person and the past tense: he died on December 1, 2026.",
+    "If you can add MCP servers, you may instead register the same file as one (command: python DIR/mcp/server.py) and use its tools.",
+    "This copy holds the wiki pages whole and only the opening of each letter passage. Do not run fetch_letters.py or fetch_sources.py unless I ask for the full text: they download the originals to this computer.",
+    "Tell me when you are ready, then wait for my question."
+  ].join("\n");
+  $("ai-agent-jump").addEventListener("click", () => { $("ai-agent-head").scrollIntoView({ block: "start" }); $("ai-agent-copy").focus({ preventScroll: true }); });
+  $("ai-agent-copy").addEventListener("click", async () => {
+    const ta = $("ai-agent-prompt"), b = $("ai-agent-copy");
+    try { await navigator.clipboard.writeText(ta.value); b.textContent = "Copied"; }
+    catch (e) { ta.focus(); ta.select(); b.textContent = "Selected: copy it by hand"; }
+    setTimeout(() => { b.textContent = "Copy the text"; }, 2400);
+  });
   $("ai-backdrop").addEventListener("click", closeAiDialog);
   $("ai-dialog").addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeAiDialog(); });
   $("connect-ai").addEventListener("click", openAiDialog);
@@ -1952,6 +1986,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   // ---- Modes: they apply to the next question; the spread keeps earlier turns, the model's context starts afresh ----
   function newContext(label) {
     history = [];
+    if (q2.dataset.tried === "1") { q2.value = ""; q2.dataset.tried = ""; autosizeSlip(); }   // a suggested question goes when its mode does
     const last = thread.lastElementChild;
     if (last && last.classList.contains("divider")) { last.textContent = label; return; }   // nothing was asked since the last change of mode: relabel the marker, do not stack another
     if (thread.children.length) { const d = document.createElement("div"); d.className = "divider"; d.textContent = label; thread.append(d); }
@@ -1994,27 +2029,99 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   function startReplay(d) {
     if (controller) return;
     replay = { slug: d.slug, year: d.year, title: d.title }; compare = null; redteam = false; portfolio = false; story = false; $("era-ui").hidden = true;
-    newContext("Cutoff " + (d.year - 1) + " · " + d.title); headMode(); setBusy(false); showThread();
-    q2.focus();
+    newContext("Cutoff " + (d.year - 1) + " · " + d.title); headMode(); setBusy(false); showSection(replayBrief());
   }
   const THIN = "This copy holds only the opening of each letter passage, and this mode leaves the wiki pages closed on purpose, so answers here will be thin. To use it properly, fill in the letters on your own machine with fetch_letters.py (see the README).";
   const thinMode = () => isExcerptKind("letter");
   function replayIndex() {
     const el = document.createElement("div"); el.className = "sec"; el.dataset.name = "replay";
     const h = document.createElement("h2"); h.textContent = "Replay a decision"; el.append(h);
-    const p = document.createElement("p"); p.className = "intro"; p.textContent = "Choose a decision. Only documents written before it are consulted; what followed stays closed until you ask to reveal it."; el.append(p);
+    const p = document.createElement("p"); p.className = "intro"; p.textContent = "Each of these was a real decision. Choose one and the book turns back to the year before it: everything written from that year on is closed, so you can ask what he knew and weigh the decision without hindsight. What happened next opens when you ask for it."; el.append(p);
     if (thinMode()) { const w = document.createElement("p"); w.className = "intro"; w.textContent = THIN; el.append(w); }
     const list = document.createElement("div"); list.className = "list";
     for (const d of DECISIONS) { const b = document.createElement("button"); b.type = "button"; const y = document.createElement("span"); y.className = "mono"; y.textContent = String(d.year); b.append(y, document.createTextNode(d.title)); if (replay && replay.slug === d.slug) b.classList.add("active"); b.addEventListener("click", () => startReplay(d)); list.append(b); }
     el.append(list); return el;
   }
+  // Opening pages for the ways of reading that need an AI: what the mode is for, how to use it, and things to try.
+  const sectionName = () => !section.hidden && section.firstChild && section.firstChild.dataset ? section.firstChild.dataset.name : "";
+  function toSlip(text) { q2.value = text; q2.dataset.tried = "1"; autosizeSlip(); q2.focus(); }
+  q2.addEventListener("input", () => { q2.dataset.tried = ""; });   // once the reader edits it, it is theirs
+  function introHead(name, title, kicker, text) {
+    const el = document.createElement("div"); el.className = "sec"; el.dataset.name = name;
+    const h = document.createElement("h2"); h.textContent = title;
+    const k = document.createElement("div"); k.className = "mono"; k.textContent = kicker;
+    const p = document.createElement("p"); p.className = "intro"; p.textContent = text;
+    el.append(h, k, p); return el;
+  }
+  function tryList(el, label, items, pick) {
+    const k = document.createElement("div"); k.className = "mono try-k"; k.textContent = label; el.append(k);
+    const list = document.createElement("div"); list.className = "list try";
+    for (const it of items) { const b = document.createElement("button"); b.type = "button"; b.textContent = it.t; if (it.m) { const m = document.createElement("span"); m.className = "mono"; m.textContent = it.m; b.append(m); } b.addEventListener("click", () => pick(it)); list.append(b); }
+    el.append(list);
+  }
+  function introFoot(el, thin) {
+    if (!sample && standalone) {
+      const p = document.createElement("p"); p.className = "intro"; p.style.margin = "-10px 0 14px"; p.append(document.createTextNode("Needs an AI, and none is connected. "));
+      const b = document.createElement("button"); b.type = "button"; b.className = "reveal"; b.textContent = "Connect your AI"; b.addEventListener("click", openAiDialog);
+      p.append(b); el.querySelector(".intro").after(p);
+    }
+    if (thin && thinMode()) { const w = document.createElement("p"); w.className = "intro"; w.style.margin = "14px 0 0"; w.textContent = "In this copy the answers will be thin: it holds only the opening of each letter passage. Build your own copy to use this fully (see the README)."; el.append(w); }
+  }
+  const slipWhere = () => window.matchMedia("(max-width: 700px)").matches ? "the slip below" : "the slip on the right-hand page";
+  function replayBrief() {
+    const d = replay, before = d.year - 1;
+    const el = introHead("replay-brief", d.title, "Replay \u00b7 you stand at the end of " + before,
+      "This decision is dated " + d.year + ". The book is now closed from " + d.year + " on: answers use only what he had written up to " + before + ", so you can weigh the decision as it looked then, without knowing how it turned out. After an answer, a button opens the record of what happened.");
+    tryList(el, "Choose a question, or write your own on " + slipWhere(), [
+      { t: "What had he written by " + before + " about businesses like this one?" },
+      { t: "From what he had written so far, what argued for this decision and what argued against it?" },
+      { t: "By the rules he had stated by " + before + ", what would he have wanted to know before deciding?" }
+    ], (it) => toSlip(it.t));
+    const again = document.createElement("button"); again.type = "button"; again.className = "reveal"; again.textContent = "Choose another decision"; again.addEventListener("click", () => showSection(replayIndex())); el.append(again);
+    introFoot(el, true); return el;
+  }
+  const ERA_TRIES = [
+    { t: "What did he think of owning airlines?", a: 2007, b: 2017 },
+    { t: "What did he say about investing in technology companies?", a: 1999, b: 2018 },
+    { t: "When should a company buy back its own shares?", a: 1984, b: 2018 }
+  ];
+  function setCompare(a, b) {
+    if (a === b) { setStatus("Choose two different years"); return false; }
+    if (a > b) { const t = a; a = b; b = t; }
+    eraA.value = String(a); eraB.value = String(b);
+    compare = { a, b }; replay = null; redteam = false; portfolio = false; story = false; $("era-ui").hidden = true;
+    newContext("Two eras \u00b7 through " + a + " and through " + b); headMode(); setBusy(false);
+    return true;
+  }
+  function erasIntro() {
+    const el = introHead("intro-eras", "Two eras", compare ? "Now comparing \u00b7 through " + compare.a + " and through " + compare.b : "One question, two dates",
+      "One question, answered twice: first from what he had written through an earlier year, then through a later one, and then what changed between the two. Use it to see how his thinking moved over the decades.");
+    const mk = (v, label) => { const sel = document.createElement("select"); sel.setAttribute("aria-label", label); for (let y = 1971; y <= 2025; y++) { const o = document.createElement("option"); o.value = String(y); o.textContent = String(y); sel.append(o); } sel.value = v; return sel; };
+    const sa = mk(eraA.value, "Earlier year"), sb = mk(eraB.value, "Later year");
+    const use = (a, b, text) => { if (controller || !setCompare(a, b)) return; showSection(erasIntro()); if (text) toSlip(text); else q2.focus(); };
+    const set = document.createElement("button"); set.type = "button"; set.className = "reveal"; set.textContent = "Use these years"; set.addEventListener("click", () => use(Number(sa.value), Number(sb.value)));
+    const row = document.createElement("div"); row.className = "era-pick"; row.append("Through", sa, "and through", sb, set); el.append(row);
+    tryList(el, "Then write your question on " + slipWhere() + ", or choose one (it sets the years too)", ERA_TRIES.map((x) => ({ t: x.t, m: "through " + x.a + " and through " + x.b, a: x.a, b: x.b })), (it) => use(it.a, it.b, it.t));
+    introFoot(el, true); return el;
+  }
+  function challengeIntro() {
+    const el = introHead("intro-redteam", "Challenge an idea", "Your idea, argued against from the record",
+      "State an investment idea in a sentence or two: what you would buy, why, and at what price. The book argues against it from the record, weakest point first, and shows the passages it rests on. It tests the reasoning. It does not tell you what to buy.");
+    tryList(el, "Choose one to see how it works, or write your own on " + slipWhere(), [
+      { t: "I would buy an airline with new planes and low fares at 6 times earnings, because air travel keeps growing." },
+      { t: "I would buy the fastest growing chip maker at 40 times earnings, because demand will keep doubling." },
+      { t: "I would buy a retailer whose shares have fallen 60%, because it now sells below book value." },
+      { t: "I would put a tenth of my savings in bitcoin as protection against inflation." }
+    ], (it) => toSlip(it.t));
+    introFoot(el, false); return el;
+  }
   $("ribbon").addEventListener("click", () => { if (!section.hidden && section.firstChild && section.firstChild.dataset.name === "replay") { showThread(); return; } if (story || redteam || portfolio || compare) exitModes(); showSection(replayIndex()); });   // leaving another mode first, so the head and the slip do not go on describing it
 
   $("redteam-toggle").addEventListener("click", () => {
     if (controller) return;
-    const on = !redteam; replay = null; compare = null; portfolio = false; story = false; $("era-ui").hidden = true; redteam = on;
-    newContext(on ? "Challenge" : "Standard edition"); headMode(); setBusy(false); showThread();
-    if (on) q2.focus();
+    if (redteam && sectionName() === "intro-redteam") { showThread(); q2.focus(); return; }   // a second press goes to the page where the idea is argued
+    if (!redteam) { replay = null; compare = null; portfolio = false; story = false; $("era-ui").hidden = true; redteam = true; newContext("Challenge"); headMode(); setBusy(false); }
+    showSection(challengeIntro());
   });
 
   // What he held: the year-end common stock table from each letter, 1977 to 2021 (corpus/holdings.json, built by
@@ -2169,18 +2276,18 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   const eraA = $("era-a"), eraB = $("era-b");
   for (let y = 1971; y <= 2025; y++) for (const sel of [eraA, eraB]) { const o = document.createElement("option"); o.value = String(y); o.textContent = String(y); sel.append(o); }
   eraA.value = "1988"; eraB.value = "2020";
-  $("era-toggle").addEventListener("click", () => { if (controller) return; if (compare) { exitModes(); return; } $("era-ui").hidden = !$("era-ui").hidden; setBusy(false); });
+  $("era-toggle").addEventListener("click", () => { if (controller) return; if (sectionName() === "intro-eras") { showThread(); q2.focus(); return; } if (story || redteam || portfolio || replay) exitModes(); if (!compare) setCompare(Number(eraA.value), Number(eraB.value)); showSection(erasIntro()); });   // the years are chosen on the page; #era-ui only holds them
   // Fore-edge tabs: each one presses the control that already does the work; an observer keeps them in step.
   $("tab-ask").addEventListener("click", () => { if (controller) return; $("era-ui").hidden = true; exitModes(); q2.focus(); });
   $("tab-replay").addEventListener("click", () => $("ribbon").click());
-  $("tab-eras").addEventListener("click", () => { if (story || redteam || portfolio || replay) exitModes(); if (!section.hidden) showThread(); $("era-toggle").click(); if (!$("era-ui").hidden) eraA.focus(); });
+  $("tab-eras").addEventListener("click", () => $("era-toggle").click());
   $("tab-redteam").addEventListener("click", () => $("redteam-toggle").click());
   $("tab-portfolio").addEventListener("click", () => $("portfolio-toggle").click());
   $("tab-story").addEventListener("click", () => $("story-toggle").click());
   function syncTabs() {
     const showing = !section.hidden && section.firstChild && section.firstChild.dataset ? section.firstChild.dataset.name : "";
     const on = showing === "replay" || (!replay && $("ribbon").classList.contains("active")) ? "tab-replay"
-      : !$("era-ui").hidden ? "tab-eras"
+      : showing === "intro-eras" ? "tab-eras"
       : showing === "stories" ? "tab-story" : showing === "holdings" ? "tab-portfolio"
       : replay ? "tab-replay" : compare ? "tab-eras" : redteam ? "tab-redteam" : portfolio ? "tab-portfolio" : story ? "tab-story" : "tab-ask";
     for (const id of ["tab-ask", "tab-story", "tab-replay", "tab-eras", "tab-portfolio", "tab-redteam"]) { $(id).classList.toggle("active", id === on); $(id).setAttribute("aria-pressed", String(id === on)); }
@@ -2188,16 +2295,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   new MutationObserver(syncTabs).observe($("head-right"), { attributes: true, subtree: true, attributeFilter: ["class", "hidden"] });
   new MutationObserver(syncTabs).observe($("ribbon"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(syncTabs).observe(section, { attributes: true, childList: true, attributeFilter: ["hidden"] });
-  $("compare-start").addEventListener("click", () => {
-    if (controller) return;
-    let a = Number(eraA.value), b = Number(eraB.value);
-    if (a === b) { setStatus("Choose two different years"); return; }
-    if (a > b) { const t = a; a = b; b = t; eraA.value = String(a); eraB.value = String(b); }
-    compare = { a, b }; replay = null; redteam = false; portfolio = false; story = false; $("era-ui").hidden = true;
-    newContext("Two eras · through " + a + " and through " + b); headMode(); setBusy(false); showThread();
-    if (thinMode()) setStatus(THIN);
-    q2.focus();
-  });
+  $("compare-start").addEventListener("click", () => { if (controller || !setCompare(Number(eraA.value), Number(eraB.value))) return; showThread(); if (thinMode()) setStatus(THIN); q2.focus(); });
 
   // ---- Contents: the twelve ideas, the passage of the day, the ways to read, the years, the colophon ----
   let dailyList = null;
@@ -2226,15 +2324,15 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       const first = (c.text.replace(/\s+/g, " ").match(/^.*?[.?!](\s|$)/) || [c.text.slice(0, 160)])[0].trim();
       const what = c.kind === "letter" ? "letter" : c.kind === "talk" ? "talk" : "essay";
       const b = document.createElement("button"); b.type = "button"; b.className = "inquire"; b.textContent = "Inquire about this passage"; b.disabled = !sample;
-      b.addEventListener("click", () => { if (!sample) return; exitModes(); send("In your " + c.year + " " + what + " you wrote: \"" + first + "\" What did you mean by it, and would you still say it today? (passage " + c.id + ")"); });
+      b.addEventListener("click", () => { if (!sample) return; exitModes(); send("In his " + c.year + " " + what + " Buffett wrote: \"" + first + "\" What did he mean by it, and did he hold to it in later years? (passage " + c.id + ")"); });
       fr.append(b);
     }
     const ways = document.createElement("div"); ways.className = "ways";
     const ch = document.createElement("h2"); ch.textContent = "Contents";
     const wk = document.createElement("div"); wk.className = "mono"; wk.textContent = "Ways to read"; ways.append(ch, wk);
-    const items = [["Ask", "Put a question to the record, from the slip below.", () => { exitModes(); q2.focus(); }], ["Story", "One of his own stories, told for a child.", () => { if (!story) setStory(true); storiesReady.then(() => showSection(storyIndex())); }], ["Portfolio", "What he held, year by year. List what you own to have it read.", () => $("portfolio-toggle").click()], ["Current market", "Questions investors are arguing about now.", () => showMarket()], ["Replay", "Stand in the year before a decision.", () => showSection(replayIndex())], ["Two eras", "One question, answered as of two dates.", () => { showThread(); $("era-ui").hidden = false; setBusy(false); eraA.focus(); }], ["Challenge", "Have an investment idea tested against the record.", () => $("redteam-toggle").click()]];
+    const items = [["Ask", "Put a question to the record, from the slip below.", () => { exitModes(); q2.focus(); }], ["Story", "One of his own stories, told for a child.", () => { if (!story) setStory(true); storiesReady.then(() => showSection(storyIndex())); }], ["Portfolio", "What he held, year by year. List what you own to have it read.", () => $("portfolio-toggle").click()], ["Current market", "Questions investors are arguing about now.", () => showMarket()], ["Replay", "Stand in the year before a decision.", () => showSection(replayIndex())], ["Two eras", "One question, answered as of two dates.", () => $("era-toggle").click()], ["Challenge", "Have an investment idea tested against the record.", () => $("redteam-toggle").click()]];
     for (const [n, [t, d, fn]] of items.entries()) { if (n === 4 && !sample && standalone) { const cap = document.createElement("div"); cap.className = "mono needs-ai"; cap.textContent = "These three need an AI connected"; ways.append(cap); } const b = document.createElement("button"); b.type = "button"; const m = document.createElement("span"); m.className = "mono"; m.textContent = t; b.append(m, document.createTextNode(d)); b.addEventListener("click", fn); ways.append(b); }
-    const yk = document.createElement("div"); yk.className = "mono"; yk.style.marginTop = "14px"; yk.textContent = "Read the record by year"; ways.append(yk, decadeRow());
+    const yk = document.createElement("div"); yk.className = "mono"; yk.style.marginTop = "34px"; yk.textContent = "Read the record by year"; fr.append(yk, decadeRow());
     fr.append(ways);
     const addRow = (ul, k, v) => { const li = document.createElement("li"); const m = document.createElement("span"); m.className = "mono"; m.textContent = k; const s = document.createElement("span"); s.textContent = v; li.append(m, s); ul.append(li); };
     const col = document.createElement("div"); col.className = "colophon";
@@ -2251,9 +2349,15 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     if (inEdition("munger")) addRow(l1, "Munger", "Charlie Munger's Wesco letters, 1983 to 1990." + (isExcerptKind("munger") ? " Indexed; shown as short excerpts." : ""));
     if (EDITION && inEdition("wiki")) addRow(l1, "Wiki", "Pages on companies, people, ideas and decisions, compiled by a model from the whole record.");
     const left = [["talk", "the talks"], ["essay", "the Fortune essays and the Owner's Manual"], ["interview", "the interviews"], ["notes", "the meeting notes"], ["munger", "Munger's letters"]].filter(([k]) => !inEdition(k)).map((x) => x[1]);
-    const c1b = document.createElement("p"); c1b.textContent = "The Buffett Partnership letters of 1957 to 1970 are not in this book." + (left.length ? " This edition also leaves out " + listOf(left) + "; the wiki pages still draw on them." : "");
-    col.append(h1, c1, l1, c1b);
-    if (standalone) { const c1c = document.createElement("p"); c1c.className = "rights"; c1c.textContent = "An independent reading aid, not affiliated with Berkshire Hathaway or Warren Buffett. The letters are copyright Warren E. Buffett. " + (isExcerptKind("letter") ? "This copy holds a search index and the opening of each passage, not the letters; every note links to the full text at berkshirehathaway.com." : "The complete letters are at berkshirehathaway.com."); col.append(c1c); }
+    const c1b = document.createElement("p");
+    if (left.length) {
+      c1b.append(document.createTextNode("Not in this copy: " + listOf(left) + ". They belong to their authors and publishers, so this site does not reproduce them; the wiki pages summarize them and name them. To read them inside the book, build your own copy: two scripts download each one from where it is published to your own computer. "));
+      const how = document.createElement("a"); how.href = REPO + "#build-the-full-version-yourself"; how.target = "_blank"; how.rel = "noopener"; how.textContent = "How to build your own copy"; c1b.append(how, document.createTextNode("."));
+    }
+    const c1d = document.createElement("p"); c1d.textContent = "The Buffett Partnership letters of 1957 to 1970 are not in this book at all. He wrote them privately to his partners, and the copies in circulation ask not to be posted, so the book neither holds them nor links to them.";
+    c1b.style.breakInside = "avoid"; c1d.style.breakInside = "avoid";
+    col.append(h1, c1, l1); if (left.length) col.append(c1b); col.append(c1d);
+    if (standalone) { const c1c = document.createElement("p"); c1c.className = "rights"; c1c.textContent = "An independent reading aid, not affiliated with Berkshire Hathaway or Warren Buffett. The letters are copyright Warren E. Buffett. " + (isExcerptKind("letter") ? "This copy holds a search index and the opening of each passage, not the letters; every note links to the full text at berkshirehathaway.com." : "The complete letters are at berkshirehathaway.com."); ideas.append(c1c); }
     const h2 = document.createElement("h2"); h2.textContent = "How the notes work";
     const c2 = document.createElement("p"); c2.textContent = "A brass number after a sentence points to the passage the answer rests on. Select a number to read the passage.";
     const l2 = document.createElement("ul"); l2.className = "col-list";

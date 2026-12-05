@@ -231,7 +231,30 @@ def handle(msg):
     else:
         reply(mid, error={"code": -32601, "message": "method not found: " + str(method)})
 
+def cli(argv):
+    """Plain command-line use, for an agent that can run a command but cannot add an MCP server."""
+    import argparse
+    ap = argparse.ArgumentParser(description="Search The Berkshire Record from the command line. With no arguments this file runs as an MCP server.")
+    ap.add_argument("--search", metavar="KEYWORDS", help="English keywords; prints the best passages as JSON")
+    ap.add_argument("--kind", help="with --search: letter, munger or wiki (and talk, essay, interview, notes where the copy holds them)")
+    ap.add_argument("--year-from", type=int, help="with --search: only passages from this year on")
+    ap.add_argument("--year-to", type=int, help="with --search: only passages up to this year")
+    ap.add_argument("--page", metavar="SLUG", help="print one wiki page whole, for example coca-cola")
+    ap.add_argument("--guide", action="store_true", help="print the guide and the rules for answering")
+    a = ap.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")
+    if a.guide:
+        print(voice_guide())
+    elif a.page:
+        print(json.dumps(call_tool("read_wiki_page", {"slug": a.page}), ensure_ascii=False, indent=1))
+    elif a.search:
+        print(json.dumps(call_tool("search_buffett_corpus", {"query": a.search, "kind": a.kind, "year_from": a.year_from, "year_to": a.year_to}), ensure_ascii=False, indent=1))
+    else:
+        ap.print_help()
+
 def main():
+    if len(sys.argv) > 1:
+        return cli(sys.argv[1:])
     sys.stdin.reconfigure(encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     for line in sys.stdin:

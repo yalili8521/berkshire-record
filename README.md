@@ -27,6 +27,8 @@ About one word in ten of the letters appears here as the openings of passages. Q
 | Two eras | One question, answered as of two dates | yes |
 | Challenge | State an investment idea and have it tested against the record | yes |
 
+Replay, Two eras and Challenge each open on a page that says what the mode is for and offers questions to try.
+
 Reading and searching need no AI at all. Type a question in English keywords and the page searches the record in your browser and lists what it finds: the compiled pages first, which can be read whole, then the passages of the letters. That is a list of passages, not a written answer; for an answer, connect an AI. The contents, the years, the stories and their audio also open without one.
 
 Replay and Two eras leave the wiki pages closed on purpose, so that hindsight cannot leak in. In this copy, where the letters are openings only, that leaves them little to read and their answers will be thin. They work properly once you have fetched the letters (see below).
@@ -40,6 +42,20 @@ None of the providers below has been tested with a real key yet; the connection 
 - Your key is sent only to the address shown in the dialog. You can keep it for the current tab only. If you save it, it stays in your browser's local storage, which any other page on the same address (yalili8521.github.io) could read, so use a key with a spending limit.
 - Your questions, and the passages found for them, go to the service you chose.
 - Some services refuse requests that come straight from a web page. The Test button says so plainly. OpenRouter is the route most likely to work. For a model on your own computer, Ollama needs `OLLAMA_ORIGINS` set to this site's address, LM Studio has a CORS switch in its server settings, and your browser may ask you to let this site reach your local network.
+
+## No API key: hand it to your own agent
+
+If you use an AI agent that can run commands on your computer (Claude Code, Codex, Cursor and the like), you need no key at all. Open **Connect your AI**, press **No API key? Use your own agent**, copy the text and paste it to your agent. It clones this repository and searches it from the command line:
+
+```
+python mcp/server.py --guide
+python mcp/server.py --search "coca-cola moat" --kind letter --year-to 1990
+python mcp/server.py --page coca-cola
+```
+
+You then ask your questions in your agent's own window: the answers do not appear in the book. A chat window that cannot run commands cannot do this.
+
+Tried once, on 2026-12-04, with a Claude agent that was given only that text and a local copy of this repository: every command ran first time, it answered from the record with passage ids, and it said plainly when the record had nothing. Other agents have not been tried.
 
 ## Two ways to use it
 
