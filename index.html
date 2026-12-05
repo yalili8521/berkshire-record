@@ -859,7 +859,7 @@
         <button type="button" class="link" id="redteam-toggle">Challenge</button>
         <button type="button" class="link" id="mode-exit" hidden>Exit</button>
       </div>
-      <div class="viewport" id="viewport"><div class="flow" id="flow"><div id="thread" data-empty="Put a question to the record on the slip at the foot of the page, or open Contents to browse the record."></div><div id="section" hidden></div></div></div>
+      <div class="viewport" id="viewport"><div class="flow" id="flow"><div id="thread" data-empty="Put a question to the record on the slip at the foot of the page, or open the Homepage to browse the record."></div><div id="section" hidden></div></div></div>
       <div class="folio left" id="folio-left"></div>
       <div class="folio right" id="folio-right"><button type="button" id="prev">Prev</button><span id="folio-count"></span><button type="button" id="next">Next</button></div>
       <form class="slip" id="slip"><div class="lead">Ask the record</div><textarea id="q2" rows="1" placeholder="Why did Buffett buy Coca-Cola and never sell?" aria-label="Your question"></textarea><button type="submit" class="inquire" id="ask2" disabled>Inquire</button></form>
@@ -871,7 +871,7 @@
         <div class="leaf leaf-3"></div>
       </div>
       <div class="leaves flipper" id="flipper" hidden aria-hidden="true"></div>
-      <button type="button" class="tab-contents" id="tab-contents" aria-pressed="false">Contents</button>
+      <button type="button" class="tab-contents" id="tab-contents" aria-pressed="false">Homepage</button>
       <div class="ribbon" aria-hidden="true"></div>
       <div class="edge-tabs" id="edge-tabs" role="group" aria-label="Ways to read">
         <button type="button" id="tab-ask" aria-pressed="true" class="active">Ask</button>
@@ -2008,8 +2008,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       : portfolio ? "List what you own " + where + ", with rough weights. The list is read by his principles, with questions back to you. This is not advice." + aiNote
       : redteam ? "State an investment idea " + where + ": what you would buy, why, and at what price. It is tested against the record, weakest point first." + aiNote
       : compare ? "Ask one question " + where + ". It is answered as of each of the two years, then what changed." + aiNote
-      : noAiNow ? "Type a few keywords " + where + " to search the record, or open Contents to browse it."
-      : "Put a question to the record " + where + ", or open Contents to browse the record.";
+      : noAiNow ? "Type a few keywords " + where + " to search the record, or open the Homepage to browse it."
+      : "Put a question to the record " + where + ", or open the Homepage to browse the record.";
     const mark = thread.lastElementChild;   // a marker with nothing after it carries the same line, so a fresh mode page is never just a label
     if (mark && mark.classList.contains("divider")) mark.dataset.hint = thread.dataset.empty;
     q.placeholder = story ? "A story, or a lesson: why patience pays." : redteam ? "What would you buy, why, and at what price?" : portfolio ? "60% index fund, 20% Apple, 10% cash, 10% bitcoin" : compare ? "One question, for both dates." : "Why did Buffett buy Coca-Cola and never sell?";
@@ -2111,7 +2111,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     const at = years.indexOf(year);
     const step = (label, y) => { const b = document.createElement("button"); b.type = "button"; b.className = "reveal"; b.textContent = label; b.disabled = y === undefined; if (y !== undefined) b.addEventListener("click", () => showSection(holdingsIndex(y))); return b; };
     const sel = document.createElement("select"); sel.setAttribute("aria-label", "Year");
-    for (const y of years) { const o = document.createElement("option"); o.value = String(y); o.textContent = holdingsData[y].short || String(y); if (y === year) o.selected = true; sel.append(o); }
+    for (const y of years.slice().reverse()) { const o = document.createElement("option"); o.value = String(y); o.textContent = holdingsData[y].short || String(y); if (y === year) o.selected = true; sel.append(o); }
     sel.addEventListener("change", () => showSection(holdingsIndex(Number(sel.value))));
     const lab = (y) => y === undefined ? "" : holdingsData[y].short || String(y);
     nav.append(step("\u2190 " + lab(years[at - 1]), years[at - 1]), sel, step(lab(years[at + 1]) + " \u2192", years[at + 1])); el.append(nav);
