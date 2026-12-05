@@ -11,7 +11,8 @@ reading and do not republish it.
 
 Letters from 2000 on are PDF files and need one package:  pip install pypdf
 Downloads are kept in .letters-cache/ so a second run is quick. Passages that cannot be matched with confidence
-stay as excerpts; so do the 1971 to 1976 letters and Munger's Wesco letters, which Berkshire does not host.
+stay as excerpts; so do the 1971 to 1976 letters and Munger's Wesco letters, which Berkshire does not host
+(fetch_sources.py tries those, and the talks, essays, interviews and meeting notes, from third-party copies).
 """
 import html, json, pathlib, re, sys, time, urllib.parse, urllib.request
 
@@ -23,12 +24,11 @@ CHUNKS = HERE / "corpus" / "chunks.jsonl.txt"
 PAGE = HERE / "index.html"
 CACHE = HERE / ".letters-cache"
 HOSTS = ("https://www.berkshirehathaway.com/", "https://berkshirehathaway.com/")
-DRY = "--dry-run" in sys.argv
 
 
 def download(url):
     CACHE.mkdir(exist_ok=True)
-    path = CACHE / re.sub(r"[^A-Za-z0-9._-]", "_", url.split("//", 1)[1])
+    path = CACHE / re.sub(r"[^A-Za-z0-9._-]", "_", url.split("//", 1)[1])[:180]
     if not path.exists():
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (personal reading copy)"})
         path.write_bytes(urllib.request.urlopen(req, timeout=60).read())
@@ -41,7 +41,7 @@ class NeedsPdf(Exception):
 
 
 def readings(url, seen=None):
-    """Every way of reading one letter, best guess first: the caller keeps the reading that matches the index."""
+    """Every way of reading one document, best guess first: the caller keeps the reading that matches the index."""
     seen = set() if seen is None else seen
     if url in seen:                       # two pages that point at each other must not send us round for ever
         return
@@ -61,7 +61,7 @@ def readings(url, seen=None):
     body = re.sub(r"(?is)<!--.*?-->|<(script|style)\b.*?</\1>", " ", raw)
     body = re.sub(r"(?i)<(br|/p|/div|/tr|/h\d|/pre|/title)[^>]*>", "\n", body)
     yield html.unescape(re.sub(r"<[^>]+>", "", body))
-    if len(raw) < 6000:                   # 1998 to 2003: a short note that points to the letter as a web page and as a PDF
+    if len(raw) < 6000 and url.startswith(HOSTS):   # 1998 to 2003: a short note that points to the letter as a web page and as a PDF
         links = re.findall(r'(?i)href="([^"#?]+\.(?:html?|pdf))"', raw)
         for link in sorted(set(links), key=lambda l: l.lower().endswith(".pdf")):
             target = urllib.parse.urljoin(url, link)
@@ -97,15 +97,6 @@ def same_words(a, b):
     return common / max(1, max(sum(a.values()), sum(b.values())))
 
 
-with open(CHUNKS, encoding="utf-8", newline="\n") as f:
-    rows = [json.loads(l) for l in f if l.strip()]
-by_doc = {}
-for r in rows:
-    if r.get("excerpt") and str(r.get("url", "")).startswith(HOSTS):
-        by_doc.setdefault(r["doc"], []).append(r)
-if not by_doc:
-    sys.exit("Nothing to fill: no excerpt passages that link to berkshirehathaway.com.")
-
 def match(text, ps):
     """Cut one reading of a letter into the passages the index describes. Returns {position in ps: full text}."""
     flat, pos = squash(text)
@@ -123,8 +114,12 @@ def match(text, ps):
             at = hit + 1
     got = {}
     for i, r in enumerate(ps):
-        nxt = starts[i + 1] if i + 1 < len(ps) else len(flat)
-        if starts[i] < 0 or nxt < 0 or nxt <= starts[i]:
+        if starts[i] < 0:
+            continue
+        nxt = starts[i + 1] if i + 1 < len(ps) else -1
+        if nxt <= starts[i]:              # no next passage to stop at: use this passage's own length if the index gives it
+            nxt = starts[i] + r["n"] if r.get("n") else (len(flat) if i + 1 == len(ps) else -1)
+        if nxt <= starts[i]:
             continue
         end = pos[nxt] if nxt < len(pos) else len(text)
         body = tidy(text[pos[starts[i]]:end])
@@ -133,51 +128,88 @@ def match(text, ps):
     return got
 
 
-filled = left = 0
-need_pdf = []
-for doc, ps in by_doc.items():
-    best = {}
+def best_reading(url, ps, matcher):
+    """Try each reading of the document and keep the one that yields most passages. Returns (filled, problem)."""
+    best, problem = {}, None
     try:
-        for text in readings(ps[0]["url"]):
-            got = match(text, ps)
+        for text in readings(url):
+            got = matcher(text, ps)
             if len(got) > len(best):
                 best = got
             if len(best) == len(ps):
                 break
     except NeedsPdf:
         if not best:
-            need_pdf.append(doc)
-    except Exception as e:                # report and carry on with the other letters
-        print("%-20s could not read: %s" % (doc, e))
-    if not DRY:
-        for i, body in best.items():
-            ps[i]["text"] = body
-            for k in ("excerpt", "tf", "len"):
-                ps[i].pop(k, None)
-    filled += len(best); left += len(ps) - len(best)
-    print("%-20s %3d of %3d passages" % (doc, len(best), len(ps)))
+            problem = "pdf"
+    except Exception as e:                # report and carry on with the other documents
+        problem = str(e)
+    return best, problem
 
-if need_pdf:
-    print("\n%d letters are PDF files and were skipped. Run:  pip install pypdf   then run this again." % len(need_pdf))
-print("\n%s %d passages; %d stay as excerpts." % ("Would fill" if DRY else "Filled", filled, left))
-if DRY or not filled:
-    sys.exit(0)
 
-with open(CHUNKS, "w", encoding="utf-8", newline="\n") as f:
-    for r in rows:
-        f.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
-
-# tell the page: a kind whose passages are now mostly whole is no longer described as excerpts
-page = PAGE.read_text(encoding="utf-8")
-m = re.search(r"const EDITION = (\{.*?\});", page)
-if m:
+def set_excerpt_kinds(rows):
+    """Tell the page which kinds this copy now holds, and which of them are still mostly excerpts."""
+    page = PAGE.read_text(encoding="utf-8")
+    m = re.search(r"const EDITION = (\{.*?\});", page)
+    if not m:
+        return
     ed = json.loads(m.group(1))
+    order = ["letter", "talk", "essay", "interview", "notes", "munger", "wiki"]
+    have = {r["kind"] for r in rows}
+    ed["kinds"] = [k for k in order if k in have]
     still = []
-    for k in ed.get("excerpts", []):
+    for k in ed["kinds"]:
         of_kind = [r for r in rows if r["kind"] == k]
         if sum(1 for r in of_kind if r.get("excerpt")) > 0.1 * len(of_kind):
             still.append(k)
     ed["excerpts"] = still
     PAGE.write_text(page[:m.start(1)] + json.dumps(ed) + page[m.end(1):], encoding="utf-8", newline="\n")
-print("Your local copy now holds the text. Serve it with:  python -m http.server 8792")
-print("This copy is for your own reading. Please do not publish it.")
+
+
+def load_rows():
+    with open(CHUNKS, encoding="utf-8", newline="\n") as f:
+        return [json.loads(l) for l in f if l.strip()]
+
+
+def save_rows(rows):
+    with open(CHUNKS, "w", encoding="utf-8", newline="\n") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
+def main():
+    dry = "--dry-run" in sys.argv
+    rows = load_rows()
+    by_doc = {}
+    for r in rows:
+        if r.get("excerpt") and str(r.get("url", "")).startswith(HOSTS):
+            by_doc.setdefault(r["doc"], []).append(r)
+    if not by_doc:
+        sys.exit("Nothing to fill: no excerpt passages that link to berkshirehathaway.com.")
+    filled = left = 0
+    need_pdf = []
+    for doc, ps in by_doc.items():
+        best, problem = best_reading(ps[0]["url"], ps, match)
+        if problem == "pdf":
+            need_pdf.append(doc)
+        elif problem:
+            print("%-20s could not read: %s" % (doc, problem))
+        if not dry:
+            for i, body in best.items():
+                ps[i]["text"] = body
+                for k in ("excerpt", "tf", "len"):
+                    ps[i].pop(k, None)
+        filled += len(best); left += len(ps) - len(best)
+        print("%-20s %3d of %3d passages" % (doc, len(best), len(ps)))
+    if need_pdf:
+        print("\n%d letters are PDF files and were skipped. Run:  pip install pypdf   then run this again." % len(need_pdf))
+    print("\n%s %d passages; %d stay as excerpts." % ("Would fill" if dry else "Filled", filled, left))
+    if dry or not filled:
+        return
+    save_rows(rows)
+    set_excerpt_kinds(rows)
+    print("Your local copy now holds the text. Serve it with:  python -m http.server 8792")
+    print("This copy is for your own reading. Please do not publish it.")
+
+
+if __name__ == "__main__":
+    main()

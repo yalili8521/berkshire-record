@@ -40,23 +40,42 @@ None of the providers below has been tested with a real key yet; the connection 
 - Your questions, and the passages found for them, go to the service you chose.
 - Some services refuse requests that come straight from a web page. The Test button says so plainly. OpenRouter is the route most likely to work. For a model on your own computer, Ollama needs `OLLAMA_ORIGINS` set to this site's address, LM Studio has a CORS switch in its server settings, and your browser may ask you to let this site reach your local network.
 
-## The whole text, on your own machine
+## Two ways to use it
 
-If you want answers that quote the letters at length, fetch the letters yourself. One script downloads them from berkshirehathaway.com to your computer and fills each passage in your local copy:
+**The website** is the careful version. It opens in a browser, needs nothing installed, and holds no source document: the wiki pages, an index of the letters, and the opening of each passage with a link to the original.
+
+**Your own copy** is the full version, for people who like to run things themselves with their own API key. You clone this repository and run two scripts. They download the source documents from where they are published to your own computer and fit them to the index, so your local copy can quote the letters, the talks, the interviews and the rest at length. The repository itself still holds none of that text.
+
+## Build the full version yourself
+
+You need Python 3.9 or later and one package for the PDF files.
 
 ```
 git clone https://github.com/yalili8521/berkshire-record
 cd berkshire-record
 pip install pypdf
 python fetch_letters.py
+python fetch_sources.py
 python -m http.server 8792
 ```
 
-Then open http://localhost:8792. The script makes about fifty requests, one a second, and checks every passage it fills against the word counts in the index, so a passage is either the right text or left as an excerpt. The 1971 to 1976 letters and the Wesco letters stay as excerpts, because Berkshire does not host them. The filled copy is for your own reading: please do not publish it.
+Then open http://localhost:8792 and connect your AI as on the website.
+
+- `fetch_letters.py` gets the shareholder letters of 1977 to 2024 and the 2025 Thanksgiving letter from berkshirehathaway.com: about fifty requests, one a second.
+- `fetch_sources.py` gets the rest from the third-party copies listed in [SOURCES.md](SOURCES.md): the 1971 to 1976 letters, Charlie Munger's Wesco letters, the Owner's Manual, the Fortune essays, the university talks, the CNBC interviews and the meeting notes. About sixty requests, one a second.
+- Both keep what they download in `.letters-cache/`, so a second run is quick, and both take `--dry-run` to report without changing anything.
+
+How the text is lined up without being shipped: for every passage the repository holds the counts of its words, its length, and either its opening (letters) or a fingerprint of its first forty letters (everything else). A script finds that opening in what you downloaded, cuts the passage, and keeps it only if its words match the counts by 90% or more. A passage that does not match is left out. It is never guessed.
+
+What to expect, from a full run on 2026-12-04: 3,090 of the 3,108 source passages were filled. 3,018 were identical to the originals this project was built from, 57 differed by under 3% in length, and 15 by 3% to 8%, nearly all in the 1971 to 1976 letters. Hosts change and some refuse scripts, so your numbers may differ; the scripts report every document they could not read.
+
+What you build is for your own reading. These documents belong to their authors and publishers (see [NOTICE.md](NOTICE.md)): please do not publish the filled copy.
+
+The Buffett Partnership letters of 1957 to 1970 are not fetched. The copies in circulation carry a request not to post them.
 
 ## Use it from an AI app (MCP)
 
-`mcp/server.py` gives any app that speaks the Model Context Protocol the same search and wiki pages the book uses. It needs Python 3.9 or later and nothing else, and it reads whatever your local copy holds: the index and excerpts as cloned, or the whole text after `fetch_letters.py`.
+`mcp/server.py` gives any app that speaks the Model Context Protocol the same search and wiki pages the book uses. It needs Python 3.9 or later and nothing else, and it reads whatever your local copy holds: the index and excerpts as cloned, or the whole text after the two fetch scripts.
 
 ```
 claude mcp add berkshire-record -- python berkshire-record/mcp/server.py
@@ -66,4 +85,4 @@ Claude Desktop, Cursor and Cherry Studio take the same command in their MCP sett
 
 ## Rights
 
-The shareholder letters are copyright Warren E. Buffett. This repository does not reproduce them: it holds an index, the opening of each passage, and links to the originals. The Wesco letters are Charlie Munger's and are handled the same way. The wiki pages were compiled by an AI model as summaries that quote their sources briefly and name them. The stories and the code were written for this project. If you hold rights in something here and want it changed or removed, open an issue and it will be dealt with promptly.
+The shareholder letters are copyright Warren E. Buffett. This repository does not reproduce them: it holds an index, the opening of each passage, and links to the originals. The Wesco letters are Charlie Munger's and are handled the same way. The wiki pages were compiled by an AI model as summaries that quote their sources briefly and name them. The stories and the code were written for this project. The software is under the MIT licence; the content is not. [NOTICE.md](NOTICE.md) says what is whose. If you hold rights in something here and want it changed or removed, open an issue and it will be dealt with promptly.
