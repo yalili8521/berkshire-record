@@ -20,18 +20,17 @@ About one word in ten of the letters appears here as the openings of passages. Q
 |---|---|---|
 | Search | Type keywords; the page lists the passages it finds | no |
 | Story | Twelve of his own stories retold for a child of eight to ten, with narration | no |
-| Portfolio | What Berkshire held in common stocks at each year end, 1977 to 2021, with each holding's share. List what you own to have it read by his principles | no for his holdings; yes to read yours |
+| Portfolio | What Berkshire held in common stocks at each year end, with each holding's share: 1977 to 2021 from the tables in the letters, 2022 on from Berkshire's Form 13F filings with the SEC, with what changed from one year to the next. List what you own to have it read by his principles | no for his holdings; yes to read yours |
 | Current market | Questions investors are asking this month, put to the record | no (search); yes for a written answer |
 | Ask | A question, answered from the record with notes | yes |
-| Replay | Stand in the year before one of 28 decisions and see only what was known then | yes |
 | Two eras | One question, answered as of two dates | yes |
 | Challenge | State an investment idea and have it tested against the record | yes |
 
-Replay, Two eras and Challenge each open on a page that says what the mode is for and offers questions to try.
+Two eras and Challenge each open on a page that says what the mode is for and offers questions to try.
 
 Reading and searching need no AI at all. Type a question in English keywords and the page searches the record in your browser and lists what it finds: the compiled pages first, which can be read whole, then the passages of the letters. That is a list of passages, not a written answer; for an answer, connect an AI. The contents, the years, the stories and their audio also open without one.
 
-Replay and Two eras leave the wiki pages closed on purpose, so that hindsight cannot leak in. In this copy, where the letters are openings only, that leaves them little to read and their answers will be thin. They work properly once you have fetched the letters (see below).
+Two eras leaves the wiki pages closed on purpose, so that hindsight cannot leak in. In this copy, where the letters are openings only, that leaves it little to read and its answers will be thin. It works properly once you have fetched the letters (see below).
 
 ## Connect your AI
 

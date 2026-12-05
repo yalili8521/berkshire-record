@@ -647,8 +647,6 @@
   .tab-contents { position: absolute; top: -1px; left: 36px; transform: translateY(-100%); background: var(--page); border: 1px solid var(--rule); border-bottom: 0; padding: 8px 14px 7px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--note); }
   .tab-contents:hover, .tab-contents.active { color: var(--brass-ink); }
   .ribbon { position: absolute; top: -12px; left: calc(50% + 12px); width: 22px; height: 84px; background: var(--brass); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); color: var(--foil); font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; writing-mode: vertical-rl; padding-top: 14px; text-align: left; }
-  .ribbon:hover, .ribbon.active { filter: brightness(1.12); }
-  @media (min-width: 701px) { .ribbon { color: transparent; pointer-events: none; } .ribbon.active { filter: none; } }
   /* Fore-edge tabs: the four ways to use the book, cut like index tabs. Each starts under the page edge,
      crosses the board and stands a little proud of it; the lettering runs down the tab like the ribbon's. */
   .edge-tabs { position: absolute; left: calc(100% - 1px); top: 74px; display: flex; flex-direction: column; gap: 6px; }
@@ -663,6 +661,11 @@
   .hold .pc { color: var(--ink); }
   .hold .bar { grid-column: 1 / -1; height: 3px; background: var(--rule); }
   .hold .bar i { display: block; height: 100%; background: var(--brass); }
+  .hold-changes { margin: 18px 0 14px; padding-top: 14px; border-top: 1px solid var(--rule); break-inside: avoid-column; }
+  .hold-changes p { margin: 7px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  .hold-changes p .mono { margin-right: 8px; color: var(--brass-ink); }
+  .hold-changes p.fine { color: var(--note); font-size: 13px; line-height: 1.42; }
+  .sec[data-name="holdings"] a.reveal { display: inline-block; text-decoration: none; }
   .edge-tabs .tabs-note i { font-style: normal; text-orientation: upright; }   /* the arrow stays upright, so it points down at the tabs it covers */
   .ways .needs-ai { margin-top: 14px; color: var(--note); font-family: var(--serif); font-style: italic; font-size: 13.5px; letter-spacing: 0; text-transform: none; }
   .sec > .mono + .intro { margin-top: 6px; }
@@ -729,8 +732,21 @@
   .decades { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
   .decades button { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--note); border: 1px solid var(--rule); padding: 9px 12px; min-height: 36px; }
   .decades button:hover, .decades button.active { color: var(--brass-ink); border-color: var(--brass); }
-  .decades.years { margin-top: 14px; }
-  .decades.years button { font-family: var(--serif); font-size: 15px; letter-spacing: 0; text-transform: none; padding: 7px 11px; font-variant-numeric: tabular-nums; }
+  .sec[data-name^="years:"] .decades:not(.years) { gap: 0 20px; margin: 10px 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .sec[data-name^="years:"] .decades:not(.years) button { border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 9px 0 7px; min-height: 0; }
+  .sec[data-name^="years:"] .decades:not(.years) button.active { font-weight: 600; border-bottom-color: var(--brass); }
+  .decades.years { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 16px 0 0; }
+  .decades.years button { position: relative; height: 40px; min-height: 0; padding: 0 0 4px; border: 1.5px solid transparent; border-radius: 2px; font-family: var(--serif); font-size: 16.5px; letter-spacing: 0; text-transform: none; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .decades.years button:hover { color: var(--brass-ink); border-color: var(--rule); }
+  .decades.years button.active { border-color: var(--brass); background: rgba(154,107,47,0.07); color: var(--ink); font-weight: 600; }
+  .decades.years button.active::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 22px; height: 2px; margin-left: -11px; background: var(--brass); }
+  .year-folio { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  .year-folio .num { font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.01em; margin: 8px 0 10px; font-variant-numeric: tabular-nums; }
+  .year-folio p { margin: 0 0 8px; color: var(--note); font-size: 14.5px; line-height: 1.45; }
+  .year-folio .reveal { margin-top: 4px; }
+  .year-folio .list button { font-size: 15.5px; padding: 8px 0; }
+  .year-detail h3 { margin: 0 0 14px; font-weight: 500; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .year-detail h3::after { content: ""; display: block; width: 32px; height: 1px; margin-top: 10px; background: var(--brass); }
   .colophon { break-before: column; font-size: 16px; line-height: 1.52; color: var(--ink); }
   .colophon h2 { margin-bottom: 10px; break-after: avoid; }
   .colophon + .colophon { break-before: auto; margin-top: 30px; }
@@ -798,7 +814,7 @@
     .head.right:has(#era-ui:not([hidden])) #era-toggle, .head.right:has(#era-ui:not([hidden])) #redteam-toggle, .head.right:has(#era-ui:not([hidden])) #portfolio-toggle, .head.right:has(#era-ui:not([hidden])) #story-toggle { display: none; }
     .slip { left: var(--margin); bottom: 44px; }
     .folio { bottom: 6px; }
-    .ribbon { top: -1px; left: auto; right: 20px; transform: translateY(-100%); width: auto; height: auto; clip-path: none; writing-mode: horizontal-tb; border: 1px solid var(--brass); border-bottom: 0; padding: 8px 12px 7px; font-size: 10.5px; letter-spacing: 0.1em; }
+    .ribbon { display: none; }
     .cover { top: 0; bottom: 0; right: auto; left: 0; width: 100%; }
     .book[data-state="open"] .cover { transform: perspective(1800px) rotateY(-115deg); }
     .cover .face.back { background: var(--verso); }
@@ -856,13 +872,12 @@
       </div>
       <div class="leaves flipper" id="flipper" hidden aria-hidden="true"></div>
       <button type="button" class="tab-contents" id="tab-contents" aria-pressed="false">Contents</button>
-      <button type="button" class="ribbon" id="ribbon" aria-label="Replay a decision">Replay</button>
+      <div class="ribbon" aria-hidden="true"></div>
       <div class="edge-tabs" id="edge-tabs" role="group" aria-label="Ways to read">
         <button type="button" id="tab-ask" aria-pressed="true" class="active">Ask</button>
         <button type="button" id="tab-story" aria-pressed="false">Story</button>
         <button type="button" id="tab-portfolio" aria-pressed="false">Portfolio</button>
         <span class="tabs-note" id="tabs-note" hidden>needs AI <i>&darr;</i></span>
-        <button type="button" id="tab-replay" aria-pressed="false" data-ai="1">Replay</button>
         <button type="button" id="tab-eras" aria-pressed="false" data-ai="1">Two eras</button>
         <button type="button" id="tab-redteam" aria-pressed="false" data-ai="1">Challenge</button>
       </div>
@@ -1025,8 +1040,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   const $ = (id) => document.getElementById(id);
   const book = $("book"), flow = $("flow"), viewport = $("viewport"), thread = $("thread"), section = $("section");
   const q = $("q"), ask = $("ask"), q2 = $("q2"), ask2 = $("ask2"), hint = $("hint"), leaves = $("leaves");
-  const DECISIONS = [{"slug": "1973-washington-post-purchase", "year": 1973, "title": "Washington Post purchase"}, {"slug": "1976-geico-purchase", "year": 1976, "title": "GEICO stake rebuilt after near-bankruptcy"}, {"slug": "1983-nebraska-furniture-mart-purchase", "year": 1983, "title": "Nebraska Furniture Mart purchase"}, {"slug": "1985-capital-cities-abc-purchase", "year": 1985, "title": "Capital Cities/ABC purchase"}, {"slug": "1985-textile-closure", "year": 1985, "title": "Textile business closure"}, {"slug": "1987-salomon-preferred", "year": 1987, "title": "Salomon convertible preferred"}, {"slug": "1988-coca-cola-purchase", "year": 1988, "title": "Coca-Cola purchase"}, {"slug": "1989-usair-preferred", "year": 1989, "title": "USAir preferred purchase"}, {"slug": "1990-wells-fargo-purchase", "year": 1990, "title": "Wells Fargo purchase"}, {"slug": "1993-dexter-shoe-purchase", "year": 1993, "title": "Dexter Shoe purchase"}, {"slug": "1995-geico-full-purchase", "year": 1995, "title": "GEICO full purchase"}, {"slug": "1998-general-re-purchase", "year": 1998, "title": "General Re purchase"}, {"slug": "1998-netjets-purchase", "year": 1998, "title": "NetJets purchase"}, {"slug": "1999-midamerican-energy-purchase", "year": 1999, "title": "MidAmerican Energy purchase"}, {"slug": "2003-clayton-homes-purchase", "year": 2003, "title": "Clayton Homes purchase"}, {"slug": "2008-conocophillips-purchase", "year": 2008, "title": "ConocoPhillips purchase"}, {"slug": "2008-crisis-capital-injections", "year": 2008, "title": "2008 crisis capital injections"}, {"slug": "2008-goldman-sachs-preferred", "year": 2008, "title": "Goldman Sachs preferred with warrants"}, {"slug": "2009-bnsf-acquisition", "year": 2009, "title": "BNSF acquisition"}, {"slug": "2011-bank-of-america-preferred", "year": 2011, "title": "Bank of America preferred and warrants"}, {"slug": "2011-ibm-purchase", "year": 2011, "title": "IBM purchase"}, {"slug": "2013-heinz-purchase", "year": 2013, "title": "Heinz purchase with 3G Capital"}, {"slug": "2015-precision-castparts-purchase", "year": 2015, "title": "Precision Castparts purchase"}, {"slug": "2016-airline-stocks-purchase", "year": 2016, "title": "Airline stocks purchase"}, {"slug": "2016-apple-purchase", "year": 2016, "title": "Apple purchase"}, {"slug": "2019-japanese-trading-houses-purchase", "year": 2019, "title": "Japanese trading houses purchase"}, {"slug": "2020-berkshire-share-repurchases", "year": 2020, "title": "Berkshire share repurchases"}, {"slug": "2025-greg-abel-succession", "year": 2025, "title": "Greg Abel succession"}];
-  const RULES = [{"rn": "I", "t": "Buy businesses, not tickers.", "d": "Would you be glad to own it if the market closed for ten years?"}, {"rn": "II", "t": "Stay inside your circle of competence.", "d": "Its size matters less than knowing where the edge is."}, {"rn": "III", "t": "Insist on a margin of safety.", "d": "Pay well below value so being somewhat wrong does not hurt you."}, {"rn": "IV", "t": "Let Mr. Market serve you.", "d": "Price is what you pay. Value is what you get."}, {"rn": "V", "t": "Value is discounted cash.", "d": "Owner earnings, a range not a decimal, until judgment day."}, {"rn": "VI", "t": "Look for pricing power.", "d": "A moat you must rebuild every year is not a moat."}, {"rn": "VII", "t": "Wonderful business, fair price.", "d": "Time is the friend of the great business and the enemy of the mediocre one."}, {"rn": "VIII", "t": "Integrity, intelligence, energy.", "d": "Without the first, the other two will kill you."}, {"rn": "IX", "t": "Concentrate when you know, index when you don't.", "d": "Most people should own a low-cost S&P 500 fund for decades."}, {"rn": "X", "t": "Wait for the fat pitch.", "d": "Twenty punches on the card. There are no called strikes."}, {"rn": "XI", "t": "Never use leverage.", "d": "It is the one thing that turns a dip into a permanent loss."}, {"rn": "XII", "t": "Ignore forecasts, never bet against America.", "d": "Forecasts describe the forecaster, not the future."}];
+    const RULES = [{"rn": "I", "t": "Buy businesses, not tickers.", "d": "Would you be glad to own it if the market closed for ten years?"}, {"rn": "II", "t": "Stay inside your circle of competence.", "d": "Its size matters less than knowing where the edge is."}, {"rn": "III", "t": "Insist on a margin of safety.", "d": "Pay well below value so being somewhat wrong does not hurt you."}, {"rn": "IV", "t": "Let Mr. Market serve you.", "d": "Price is what you pay. Value is what you get."}, {"rn": "V", "t": "Value is discounted cash.", "d": "Owner earnings, a range not a decimal, until judgment day."}, {"rn": "VI", "t": "Look for pricing power.", "d": "A moat you must rebuild every year is not a moat."}, {"rn": "VII", "t": "Wonderful business, fair price.", "d": "Time is the friend of the great business and the enemy of the mediocre one."}, {"rn": "VIII", "t": "Integrity, intelligence, energy.", "d": "Without the first, the other two will kill you."}, {"rn": "IX", "t": "Concentrate when you know, index when you don't.", "d": "Most people should own a low-cost S&P 500 fund for decades."}, {"rn": "X", "t": "Wait for the fat pitch.", "d": "Twenty punches on the card. There are no called strikes."}, {"rn": "XI", "t": "Never use leverage.", "d": "It is the one thing that turns a dip into a permanent loss."}, {"rn": "XII", "t": "Ignore forecasts, never bet against America.", "d": "Forecasts describe the forecaster, not the future."}];
 
   let sample = null;        // the capability namespace, or null
   let kb = null;            // the voice guide text
@@ -1053,7 +1067,6 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     const sub = document.querySelector(".cover .subtitle");
     if (sub) { sub.textContent = first.charAt(0).toUpperCase() + first.slice(1); sub.append(document.createElement("br"), document.createTextNode("1971 to 2025 · in his words" + (inEdition("munger") ? ", and Munger's" : ""))); }
   }
-  let replay = null;        // {slug, year, title} while a decision is being replayed
   let redteam = false;      // true while the asker's thesis is being red-teamed
   let portfolio = false;    // true while the asker's holdings are being read by his principles
   let story = false;        // true while he is telling one of his own stories for a child
@@ -1123,20 +1136,6 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     { t: "The ovarian lottery", d: "One ball drawn from a barrel of billions.", src: "Talk at Florida, 1998", id: "talk-florida-1998#41" }
   ];
   const DEFAULT_PLACEHOLDER = q.placeholder;
-
-  const INSTRUCTIONS_REPLAY = [
-    "## How to answer",
-    "You have a search tool over the documents described below, limited to the replay's cutoff year. Before answering, search it, in English, two or three times with different keywords (company names, people, years, concepts). Read what comes back and build the answer from it. Write nothing before or between searches; write the whole answer only after the last search.",
-    "Cite every passage you rely on by putting its id in double square brackets right after the sentence it supports, like this: [[letter-1987#12]]. Use only ids the tool returned. Cite at most six passages per answer. Do not list sources at the end; the page renders footnotes from the ids.",
-    "Prefer passages of kind letter, talk, essay and interview, which are his own words. Passages of kind notes are third-party notes of what he said and may be paraphrased; say 'according to notes from that meeting' when you lean on one. Passages of kind munger are Charlie Munger's letters to Wesco shareholders: attribute them to Munger, never to Buffett.",
-    "Quote him directly when the passage is good, a sentence or two at a time, inside quotation marks. Never invent a quote. If the documents through the cutoff have nothing on a question, say so plainly and reason from the principles he had stated by then.",
-    "Write about him in the third person and the past tense: what he wrote, said, bought or decided, and when. Never write as him: no I or we for Buffett or Berkshire outside quotation marks. Do not open with a note that you are an AI; if the asker seems to think they are talking to him, one short sentence at the very end is enough. Reply as plain prose paragraphs separated by blank lines. No markdown, no headers, no bullet points, no numbered lists, no bold. Answer in the language of the latest question, keeping the ids exactly as given. Open with the direct answer, then the reasoning and the passages, then one closing line. Keep it between 150 and 400 words unless the question truly needs more."
-  ].join("\n");
-
-  function replayNote() {
-    const y = replay.year, c = y - 1;
-    return "## Replay\nIt is early " + y + ". The asker wants to think through what the record later calls \"" + replay.title + "\" before it happens. You know only Buffett's documents written through " + c + "; the search tool returns nothing later, and the compiled wiki is switched off. Say nothing that happened after " + c + ": no later purchases, prices, results, companies, people or numbers, even where the voice guide above mentions them, and do not reveal what he eventually did. Reason in the third person from the principles and the record he had by then: what he had written and done so far, and what that points to, citing the documents through " + c + ". If the asker wants a verdict, give the one that record supports, with its conditions, and say what would change it.";
-  }
 
   const INSTRUCTIONS = [
     "## How to answer",
@@ -1426,11 +1425,6 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
         if (Number.isInteger(input.year_from)) opts.yearFrom = input.year_from;
         if (Number.isInteger(input.year_to)) opts.yearTo = input.year_to;
         if (typeof input.kind === "string" && input.kind) opts.kind = input.kind;
-        if (replay) {
-          opts.yearTo = Math.min(replay.year - 1, Number.isInteger(input.year_to) ? input.year_to : Infinity);
-          opts.notKind = "wiki";
-          if (opts.kind === "wiki") delete opts.kind;
-        }
         if (compare) {
           if (!Number.isInteger(input.year_to)) return { results: [], error: "In two-eras mode year_to is required: pass " + compare.a + " for the first answer and " + compare.b + " for the second." };
           opts.yearTo = Math.min(input.year_to, compare.b);
@@ -1467,7 +1461,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
 
 
 
-  // Replay and Two eras ask the model to stand at an earlier date. The voice guide's biography (section 1) and its
+  // Two eras asks the model to stand at an earlier date. The voice guide's biography (section 1) and its
   // list of dated mistakes (section 3) would put later events in front of it, so those two sections are left out there.
   function kbTimeless() {
     return kb.split(/\n(?=## )/).filter((sec) => !/^## (1|3)\. /.test(sec)).join("\n")
@@ -1479,9 +1473,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     return turns.map((m, i) => {
       if (i === 0) {
         const catalog = CORPUS_WIKI + "\n" + (index && index.catalogText ? index.catalogText : "");
-        let head = replay
-          ? kbTimeless() + "\n\n" + CORPUS_NOTE + "\n\n" + replayNote() + "\n\n" + INSTRUCTIONS_REPLAY + THIN_FOR_MODEL
-          : compare
+        let head = compare
           ? kbTimeless() + "\n\n" + CORPUS_NOTE + "\n\n" + compareNote() + "\n\n" + INSTRUCTIONS_COMPARE + THIN_FOR_MODEL
           : kb + "\n\n" + CORPUS_NOTE + "\n\n" + catalog + "\n\n" + (redteam ? INSTRUCTIONS_REDTEAM : portfolio ? INSTRUCTIONS_PORTFOLIO : story ? INSTRUCTIONS_STORY : INSTRUCTIONS);
         if (fallbackPassages) {
@@ -1546,8 +1538,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     }, wait);
   }
   // A copy outside claude.ai with no AI connected is not locked: plain questions are searched in the browser and the
-  // passages are shown (findPassages). The modes that reason (Replay, Two eras, Red-team, Portfolio, Story) still need a model.
-  const needsAi = () => !!(replay || compare || redteam || portfolio || story);
+  // passages are shown (findPassages). The modes that reason (Two eras, Red-team, Portfolio, Story) still need a model.
+  const needsAi = () => !!(compare || redteam || portfolio || story);
   function searchOnlyState() {
     q2.dataset.locked = ""; q2.disabled = false;
     $("cover-hint").textContent = "No AI is connected. Press Enter to search the record and see the passages, or connect your AI for a written answer.";
@@ -1769,16 +1761,14 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   $("connect-ai").addEventListener("click", openAiDialog);
   function showSection(el) {
     section.replaceChildren(el); section.hidden = false; thread.hidden = true;
-    const isContents = el.dataset.name === "contents", isReplay = el.dataset.name === "replay";
+    const isContents = el.dataset.name === "contents";
     $("tab-contents").classList.toggle("active", isContents); $("tab-contents").setAttribute("aria-pressed", String(isContents));
-    $("ribbon").classList.toggle("active", isReplay || !!replay); $("ribbon").setAttribute("aria-pressed", String(isReplay || !!replay));
     if (!controller) setStatus("");
     openBook(); goTo(0);
   }
   function showThread() {
     section.hidden = true; thread.hidden = false;
     $("tab-contents").classList.remove("active"); $("tab-contents").setAttribute("aria-pressed", "false");
-    $("ribbon").classList.toggle("active", !!replay); $("ribbon").setAttribute("aria-pressed", String(!!replay));
     goTo(pageCount() - 1);
   }
   // Steps shown on the waiting spread: real steps only, never an invented count.
@@ -1837,11 +1827,11 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
         }
         return fallbackSearchFor(query);
       };
-      const fallbackSearchFor = (query) => OracleSearch.search(index, query, replay ? { limit: 8, yearTo: replay.year - 1, notKind: "wiki" } : compare ? { limit: 8, yearTo: compare.b, notKind: "wiki" } : { limit: 8 }).map((h) => h.chunk);
+      const fallbackSearchFor = (query) => OracleSearch.search(index, query, compare ? { limit: 8, yearTo: compare.b, notKind: "wiki" } : { limit: 8 }).map((h) => h.chunk);
       const opts = { cache: false, signal: controller.signal, onText: ({ text }) => { onFirstText(); renderAnswer(ab, text, true, turnNo); goTo(page); } };
       if (toolsOk) {
         const st = searchTool(); const run = st.execute; st.execute = async (input) => { noteSearch(); return run(input); };
-        opts.tools = (replay || compare) ? [st] : [st, readWikiTool()];
+        opts.tools = compare ? [st] : [st, readWikiTool()];
       } else fallback = await fallbackSearch();
       let res;
       try {
@@ -1855,11 +1845,6 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       onFirstText();
       const finalText = res.text.trim();
       renderAnswer(ab, finalText + (res.truncated ? "\n\n[The answer was cut short.]" : ""), false, turnNo);
-      if (replay) {
-        const slug = replay.slug, year = replay.year;
-        const b = document.createElement("button"); b.type = "button"; b.className = "reveal";
-        b.textContent = "Reveal the record for " + year; b.addEventListener("click", () => openReader(slug)); ab.append(b);
-      }
       if (story) addReadAloud(ab, finalText);
       history.push({ role: "assistant", content: finalText });
       setStatus("");
@@ -2000,18 +1985,17 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     if (thread.children.length) { const d = document.createElement("div"); d.className = "divider"; d.textContent = label; thread.append(d); }
   }
   function headMode() {
-    $("head-mode").textContent = replay ? "· Cutoff " + (replay.year - 1) + " · " + replay.title : compare ? "· Through " + compare.a + " and through " + compare.b : redteam ? "· Challenge" : portfolio ? "· Portfolio" : story ? "· Story" : "";
-    $("mode-exit").hidden = !(replay || compare || redteam || portfolio || story);
+    $("head-mode").textContent = compare ? "· Through " + compare.a + " and through " + compare.b : redteam ? "· Challenge" : portfolio ? "· Portfolio" : story ? "· Story" : "";
+    $("mode-exit").hidden = !(compare || redteam || portfolio || story);
     $("story-toggle").classList.toggle("active", story); $("story-toggle").setAttribute("aria-pressed", String(story));
     $("redteam-toggle").classList.toggle("active", redteam); $("redteam-toggle").setAttribute("aria-pressed", String(redteam));
     $("portfolio-toggle").classList.toggle("active", portfolio); $("portfolio-toggle").setAttribute("aria-pressed", String(portfolio));
     $("era-toggle").classList.toggle("active", !!compare); $("era-toggle").setAttribute("aria-pressed", String(!!compare));
-    $("ribbon").classList.toggle("active", !!replay); $("ribbon").setAttribute("aria-pressed", String(!!replay));
     if (q2.dataset.locked !== "1") {
-      q2.placeholder = story ? "A story, or a lesson: why patience pays." : redteam ? "What would you buy, why, and at what price?" : portfolio ? "60% index fund, 20% Apple, 10% cash, 10% bitcoin" : replay ? "What did he know by then?" : compare ? "One question, for both dates." : "Why did Buffett buy Coca-Cola and never sell?";
+      q2.placeholder = story ? "A story, or a lesson: why patience pays." : redteam ? "What would you buy, why, and at what price?" : portfolio ? "60% index fund, 20% Apple, 10% cash, 10% bitcoin" : compare ? "One question, for both dates." : "Why did Buffett buy Coca-Cola and never sell?";
       const noAi = !sample && standalone;
       $("slip").querySelector(".lead").textContent = noAi && needsAi()
-        ? (story ? "A new story" : redteam ? "State an idea" : portfolio ? "List what you own" : replay ? "Replay" : "Two eras") + " \u00b7 needs AI"
+        ? (story ? "A new story" : redteam ? "State an idea" : portfolio ? "List what you own" : "Two eras") + " \u00b7 needs AI"
         : story ? "Ask for a story \u00b7 told for a child" : redteam ? "State an idea to challenge" : portfolio ? "List what you own \u00b7 his principles, not advice" : (noAi ? "Search the record" : "Ask the record");
       if (!sample && standalone && !controller) ask2.textContent = needsAi() ? "Connect" : "Search";
     }
@@ -2023,33 +2007,18 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       : story ? "Name a story or a lesson " + where + ", or choose one from the Story shelf. It is told so a child of eight to ten can follow."
       : portfolio ? "List what you own " + where + ", with rough weights. The list is read by his principles, with questions back to you. This is not advice." + aiNote
       : redteam ? "State an investment idea " + where + ": what you would buy, why, and at what price. It is tested against the record, weakest point first." + aiNote
-      : replay ? "Ask about this decision " + where + ". Only documents written before it are used." + aiNote
       : compare ? "Ask one question " + where + ". It is answered as of each of the two years, then what changed." + aiNote
       : noAiNow ? "Type a few keywords " + where + " to search the record, or open Contents to browse it."
       : "Put a question to the record " + where + ", or open Contents to browse the record.";
     const mark = thread.lastElementChild;   // a marker with nothing after it carries the same line, so a fresh mode page is never just a label
     if (mark && mark.classList.contains("divider")) mark.dataset.hint = thread.dataset.empty;
-    q.placeholder = story ? "A story, or a lesson: why patience pays." : redteam ? "What would you buy, why, and at what price?" : portfolio ? "60% index fund, 20% Apple, 10% cash, 10% bitcoin" : replay ? "What did he know by then?" : compare ? "One question, for both dates." : "Why did Buffett buy Coca-Cola and never sell?";
+    q.placeholder = story ? "A story, or a lesson: why patience pays." : redteam ? "What would you buy, why, and at what price?" : portfolio ? "60% index fund, 20% Apple, 10% cash, 10% bitcoin" : compare ? "One question, for both dates." : "Why did Buffett buy Coca-Cola and never sell?";
   }
-  function exitModes() { if (controller) return; const had = replay || compare || redteam || portfolio || story; stopAudio(); replay = null; compare = null; redteam = false; portfolio = false; story = false; $("era-ui").hidden = true; if (had) newContext("Standard edition"); headMode(); setBusy(false); showThread(); }
+  function exitModes() { if (controller) return; const had = compare || redteam || portfolio || story; stopAudio(); compare = null; redteam = false; portfolio = false; story = false; $("era-ui").hidden = true; if (had) newContext("Standard edition"); headMode(); setBusy(false); showThread(); }
   $("mode-exit").addEventListener("click", exitModes);
 
-  function startReplay(d) {
-    if (controller) return;
-    replay = { slug: d.slug, year: d.year, title: d.title }; compare = null; redteam = false; portfolio = false; story = false; $("era-ui").hidden = true;
-    newContext("Cutoff " + (d.year - 1) + " · " + d.title); headMode(); setBusy(false); showSection(replayBrief());
-  }
   const THIN = "This copy holds only the opening of each letter passage, and this mode leaves the wiki pages closed on purpose, so answers here will be thin. To use it properly, fill in the letters on your own machine with fetch_letters.py (see the README).";
   const thinMode = () => isExcerptKind("letter");
-  function replayIndex() {
-    const el = document.createElement("div"); el.className = "sec"; el.dataset.name = "replay";
-    const h = document.createElement("h2"); h.textContent = "Replay a decision"; el.append(h);
-    const p = document.createElement("p"); p.className = "intro"; p.textContent = "Test your judgment against his. Choose a decision he made. The book turns back to the year before it and hides everything written afterwards, so no answer can peek at how things turned out. Ask what he knew, decide what you would have done, then open what really happened."; el.append(p);
-    if (thinMode()) { const w = document.createElement("p"); w.className = "intro"; thinNote(w); el.append(w); }
-    const list = document.createElement("div"); list.className = "list";
-    for (const d of DECISIONS) { const b = document.createElement("button"); b.type = "button"; const y = document.createElement("span"); y.className = "mono"; y.textContent = String(d.year); b.append(y, document.createTextNode(d.title)); if (replay && replay.slug === d.slug) b.classList.add("active"); b.addEventListener("click", () => startReplay(d)); list.append(b); }
-    el.append(list); return el;
-  }
   // Opening pages for the ways of reading that need an AI: what the mode is for, how to use it, and things to try.
   const sectionName = () => !section.hidden && section.firstChild && section.firstChild.dataset ? section.firstChild.dataset.name : "";
   function toSlip(text) { q2.value = text; q2.dataset.tried = "1"; autosizeSlip(); q2.focus(); }
@@ -2079,22 +2048,6 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     if (isThin) thinNote(p);
     el.querySelector(".try-k").before(p);
   }
-  function replayBrief() {
-    const d = replay, before = d.year - 1;
-    const el = introHead("replay-brief", d.title, "Replay \u00b7 it is the end of " + before + ", and you do not know how this ends",
-      "Would you have done it? This decision is dated " + d.year + ". The book now answers only from what he had written by " + before + ", so it cannot tell you how things turned out. First ask what he knew. Then make your own call. Then open what really happened and compare.");
-    tryList(el, "First, ask. Choose a question, or write your own on the slip below.", [
-      { t: "What had he written by " + before + " about businesses like this one?" },
-      { t: "From what he had written so far, what argued for this decision and what argued against it?" },
-      { t: "By the rules he had stated by " + before + ", what would he have wanted to know before deciding?" }
-    ], (it) => toSlip(it.t));
-    const then = document.createElement("p"); then.className = "intro"; then.style.margin = "16px 0 0"; then.append("Made up your mind? ");
-    const reveal = document.createElement("button"); reveal.type = "button"; reveal.className = "reveal"; reveal.textContent = "Reveal what happened";
-    reveal.addEventListener("click", async () => { setStatus("Loading the corpus"); try { await loadIndex((m) => setStatus(m)); setStatus(""); openReader(d.slug); } catch (e) { setStatus("The corpus did not load"); } });
-    then.append(reveal); el.append(then);
-    const again = document.createElement("button"); again.type = "button"; again.className = "reveal"; again.textContent = "Choose another decision"; again.addEventListener("click", () => showSection(replayIndex())); el.append(again);
-    introFoot(el, true); return el;
-  }
   const ERA_TRIES = [
     { t: "What did he think of owning airlines?", a: 2007, b: 2017 },
     { t: "What did he say about investing in technology companies?", a: 1999, b: 2018 },
@@ -2104,7 +2057,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     if (a === b) { setStatus("Choose two different years"); return false; }
     if (a > b) { const t = a; a = b; b = t; }
     eraA.value = String(a); eraB.value = String(b);
-    compare = { a, b }; replay = null; redteam = false; portfolio = false; story = false; $("era-ui").hidden = true;
+    compare = { a, b }; redteam = false; portfolio = false; story = false; $("era-ui").hidden = true;
     newContext("Two eras \u00b7 through " + a + " and through " + b); headMode(); setBusy(false);
     return true;
   }
@@ -2130,12 +2083,11 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     ], (it) => toSlip(it.t));
     introFoot(el, false); return el;
   }
-  $("ribbon").addEventListener("click", () => { if (!section.hidden && section.firstChild && section.firstChild.dataset.name === "replay") { showThread(); return; } if (story || redteam || portfolio || compare) exitModes(); showSection(replayIndex()); });   // leaving another mode first, so the head and the slip do not go on describing it
 
   $("redteam-toggle").addEventListener("click", () => {
     if (controller) return;
     if (redteam && sectionName() === "intro-redteam") { showThread(); q2.focus(); return; }   // a second press goes to the page where the idea is argued
-    if (!redteam) { replay = null; compare = null; portfolio = false; story = false; $("era-ui").hidden = true; redteam = true; newContext("Challenge"); headMode(); setBusy(false); }
+    if (!redteam) { compare = null; portfolio = false; story = false; $("era-ui").hidden = true; redteam = true; newContext("Challenge"); headMode(); setBusy(false); }
     showSection(challengeIntro());
   });
 
@@ -2153,18 +2105,19 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     if (!holdingsData[year]) year = years[years.length - 1];
     const t = holdingsData[year], listed = t.holdings.reduce((a, h) => a + h.market, 0), base = t.total ? t.total.market : listed;
     const el = document.createElement("div"); el.className = "sec"; el.dataset.name = "holdings";
-    const h = document.createElement("h2"); h.textContent = "What he held"; el.append(h);
-    const k = document.createElement("div"); k.className = "mono"; k.textContent = "Berkshire's common stocks at the end of " + year; el.append(k);
+    const h = document.createElement("h2"); h.textContent = t.source === "13F" && year >= 2026 ? "What Berkshire held" : "What he held"; el.append(h);
+    const k = document.createElement("div"); k.className = "mono"; k.textContent = "Berkshire's common stocks at " + (t.label || "the end of " + year); el.append(k);
     const nav = document.createElement("div"); nav.className = "hold-nav";
     const at = years.indexOf(year);
     const step = (label, y) => { const b = document.createElement("button"); b.type = "button"; b.className = "reveal"; b.textContent = label; b.disabled = y === undefined; if (y !== undefined) b.addEventListener("click", () => showSection(holdingsIndex(y))); return b; };
     const sel = document.createElement("select"); sel.setAttribute("aria-label", "Year");
-    for (const y of years) { const o = document.createElement("option"); o.value = String(y); o.textContent = String(y); if (y === year) o.selected = true; sel.append(o); }
+    for (const y of years) { const o = document.createElement("option"); o.value = String(y); o.textContent = holdingsData[y].short || String(y); if (y === year) o.selected = true; sel.append(o); }
     sel.addEventListener("change", () => showSection(holdingsIndex(Number(sel.value))));
-    nav.append(step("\u2190 " + (years[at - 1] || ""), years[at - 1]), sel, step((years[at + 1] || "") + " \u2192", years[at + 1])); el.append(nav);
+    const lab = (y) => y === undefined ? "" : holdingsData[y].short || String(y);
+    nav.append(step("\u2190 " + lab(years[at - 1]), years[at - 1]), sel, step(lab(years[at + 1]) + " \u2192", years[at + 1])); el.append(nav);
     const list = document.createElement("div"); list.className = "list holds";
     const rows = t.holdings.slice().sort((a, b) => b.market - a.market).map((x) => [x.company, x.market]);
-    if (t.others) rows.push(["Smaller holdings, together", t.others.market]);
+    if (t.others) rows.push([t.others.count ? "The other " + t.others.count + " holdings, together" : "Smaller holdings, together", t.others.market]);
     const top = Math.max(...rows.map((x) => x[1]));
     for (const [name, mv] of rows) {
       const row = document.createElement("div"); row.className = "hold";
@@ -2175,11 +2128,23 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
       row.append(nm, pc, val, bar); list.append(row);
     }
     el.append(list);
+    if (t.changes) {   // what moved since the date before: names in and out of the filing, and share counts up or down
+      const ch = t.changes, box = document.createElement("div"); box.className = "hold-changes";
+      const ck = document.createElement("div"); ck.className = "mono"; ck.textContent = "Changes since " + ch.since; box.append(ck);
+      const line = (label, text) => { if (!text) return; const p = document.createElement("p"); const m = document.createElement("span"); m.className = "mono"; m.textContent = label; p.append(m, text); box.append(p); };
+      const moved = (x) => x[0] + " " + (x[1] > 0 ? "+" : "\u2212") + Math.abs(x[1]) + "%";
+      line("Newly listed", ch.new.join(", ")); line("No longer listed", ch.gone.join(", "));
+      line("More shares", ch.more.map(moved).join(", ")); line("Fewer shares", ch.fewer.map(moved).join(", "));
+      for (const n of (t.notes || []).concat("Percentages are changes in the number of shares. A name can enter or leave the list through a merger, a split-off or a change of share class as well as through a purchase or a sale.")) { const p = document.createElement("p"); p.className = "fine"; p.textContent = n; box.append(p); }
+      el.append(box);
+    }
     const note = document.createElement("p"); note.className = "intro";
-    note.textContent = (t.total ? "Percentages are shares of all the common stocks Berkshire held, " + money(base, t.unit) + " at market. "
+    note.textContent = t.source === "13F" ? "Percentages are shares of the US-listed stocks in Berkshire's Form 13F for " + t.label + ", " + money(base, t.unit) + " at market. A 13F lists US-listed shares only: holdings listed abroad, businesses owned outright, bonds and cash are not in it." + (year >= 2026 ? " Warren Buffett stepped down as chief executive at the end of 2025, so this is Berkshire's portfolio under his successor." : "")
+      : (t.total ? "Percentages are shares of all the common stocks Berkshire held, " + money(base, t.unit) + " at market. "
       : "The letter for " + year + " lists only its largest holdings and prints no total, so percentages are shares of those listed, " + money(base, t.unit) + " at market. ")
-      + "Businesses Berkshire owned outright, bonds and cash are not in this table. The letters stop printing it after 2021.";
+      + "Businesses Berkshire owned outright, bonds and cash are not in this table. The letters stop printing it after 2021; the later years here come from Berkshire's filings with the SEC.";
     el.append(note);
+    if (t.source === "13F") { const a = document.createElement("a"); a.className = "reveal"; a.href = t.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open the filing at sec.gov (filed " + t.filed + ")"; el.append(a); return el; }
     const more = document.createElement("button"); more.type = "button"; more.className = "reveal"; more.textContent = "Show the passage in the letter";
     more.addEventListener("click", async () => {
       more.disabled = true; more.textContent = "Loading the corpus";
@@ -2193,7 +2158,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     if (controller) return;
     const showing = !section.hidden && section.firstChild && section.firstChild.dataset.name === "holdings";
     if (portfolio && showing) { showThread(); q2.focus(); return; }     // a second press goes to the page where your own list is read
-    if (!portfolio) { replay = null; compare = null; redteam = false; story = false; $("era-ui").hidden = true; portfolio = true; newContext("Portfolio"); headMode(); setBusy(false); }
+    if (!portfolio) { compare = null; redteam = false; story = false; $("era-ui").hidden = true; portfolio = true; newContext("Portfolio"); headMode(); setBusy(false); }
     loadHoldings().then((ok) => { if (ok) showSection(holdingsIndex()); else { showThread(); q2.focus(); } });
   });
 
@@ -2277,7 +2242,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     el.append(list); return el;
   }
   function setStory(on) {
-    stopAudio(); replay = null; compare = null; redteam = false; portfolio = false; $("era-ui").hidden = true; story = on;
+    stopAudio(); compare = null; redteam = false; portfolio = false; $("era-ui").hidden = true; story = on;
     newContext(on ? "Story" : "Standard edition"); headMode(); setBusy(false);
   }
   $("story-toggle").addEventListener("click", () => {
@@ -2291,27 +2256,21 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   const eraA = $("era-a"), eraB = $("era-b");
   for (let y = 1971; y <= 2025; y++) for (const sel of [eraA, eraB]) { const o = document.createElement("option"); o.value = String(y); o.textContent = String(y); sel.append(o); }
   eraA.value = "1988"; eraB.value = "2020";
-  $("era-toggle").addEventListener("click", () => { if (controller) return; if (sectionName() === "intro-eras") { showThread(); q2.focus(); return; } if (story || redteam || portfolio || replay) exitModes(); if (!compare) setCompare(Number(eraA.value), Number(eraB.value)); showSection(erasIntro()); });   // the years are chosen on the page; #era-ui only holds them
+  $("era-toggle").addEventListener("click", () => { if (controller) return; if (sectionName() === "intro-eras") { showThread(); q2.focus(); return; } if (story || redteam || portfolio) exitModes(); if (!compare) setCompare(Number(eraA.value), Number(eraB.value)); showSection(erasIntro()); });   // the years are chosen on the page; #era-ui only holds them
   // Fore-edge tabs: each one presses the control that already does the work; an observer keeps them in step.
   $("tab-ask").addEventListener("click", () => { if (controller) return; $("era-ui").hidden = true; exitModes(); q2.focus(); });
-  $("tab-replay").addEventListener("click", () => $("ribbon").click());
-  const wide = window.matchMedia("(min-width: 701px)");   // the plain ribbon is out of the tab order and unseen by screen readers; the Replay tab does its work
-  const plainRibbon = () => { $("ribbon").tabIndex = wide.matches ? -1 : 0; $("ribbon").setAttribute("aria-hidden", String(wide.matches)); };
-  plainRibbon(); wide.addEventListener("change", plainRibbon);
   $("tab-eras").addEventListener("click", () => $("era-toggle").click());
   $("tab-redteam").addEventListener("click", () => $("redteam-toggle").click());
   $("tab-portfolio").addEventListener("click", () => $("portfolio-toggle").click());
   $("tab-story").addEventListener("click", () => $("story-toggle").click());
   function syncTabs() {
     const showing = !section.hidden && section.firstChild && section.firstChild.dataset ? section.firstChild.dataset.name : "";
-    const on = showing === "replay" || (!replay && $("ribbon").classList.contains("active")) ? "tab-replay"
-      : showing === "intro-eras" ? "tab-eras"
+    const on = showing === "intro-eras" ? "tab-eras"
       : showing === "stories" ? "tab-story" : showing === "holdings" ? "tab-portfolio"
-      : replay ? "tab-replay" : compare ? "tab-eras" : redteam ? "tab-redteam" : portfolio ? "tab-portfolio" : story ? "tab-story" : "tab-ask";
-    for (const id of ["tab-ask", "tab-story", "tab-replay", "tab-eras", "tab-portfolio", "tab-redteam"]) { $(id).classList.toggle("active", id === on); $(id).setAttribute("aria-pressed", String(id === on)); }
+      : compare ? "tab-eras" : redteam ? "tab-redteam" : portfolio ? "tab-portfolio" : story ? "tab-story" : "tab-ask";
+    for (const id of ["tab-ask", "tab-story", "tab-eras", "tab-portfolio", "tab-redteam"]) { $(id).classList.toggle("active", id === on); $(id).setAttribute("aria-pressed", String(id === on)); }
   }
   new MutationObserver(syncTabs).observe($("head-right"), { attributes: true, subtree: true, attributeFilter: ["class", "hidden"] });
-  new MutationObserver(syncTabs).observe($("ribbon"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(syncTabs).observe(section, { attributes: true, childList: true, attributeFilter: ["hidden"] });
   $("compare-start").addEventListener("click", () => { if (controller || !setCompare(Number(eraA.value), Number(eraB.value))) return; showThread(); if (thinMode()) setStatus(THIN); q2.focus(); });
 
@@ -2348,8 +2307,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     const ways = document.createElement("div"); ways.className = "ways";
     const ch = document.createElement("h2"); ch.textContent = "Contents";
     const wk = document.createElement("div"); wk.className = "mono"; wk.textContent = "Ways to read"; ways.append(ch, wk);
-    const items = [["Ask", "Put a question to the record, from the slip below.", () => { exitModes(); q2.focus(); }], ["Story", "One of his own stories, told for a child.", () => { if (!story) setStory(true); storiesReady.then(() => showSection(storyIndex())); }], ["Portfolio", "What he held, year by year. List what you own to have it read.", () => $("portfolio-toggle").click()], ["Current market", "Questions investors are arguing about now.", () => showMarket()], ["Replay", "Stand in the year before a decision.", () => showSection(replayIndex())], ["Two eras", "One question, answered as of two dates.", () => $("era-toggle").click()], ["Challenge", "Have an investment idea tested against the record.", () => $("redteam-toggle").click()]];
-    for (const [n, [t, d, fn]] of items.entries()) { if (n === 4 && !sample && standalone) { const cap = document.createElement("div"); cap.className = "mono needs-ai"; cap.textContent = "These three need an AI connected"; ways.append(cap); } const b = document.createElement("button"); b.type = "button"; const m = document.createElement("span"); m.className = "mono"; m.textContent = t; b.append(m, document.createTextNode(d)); b.addEventListener("click", fn); ways.append(b); }
+    const items = [["Ask", "Put a question to the record, from the slip below.", () => { exitModes(); q2.focus(); }], ["Story", "One of his own stories, told for a child.", () => { if (!story) setStory(true); storiesReady.then(() => showSection(storyIndex())); }], ["Portfolio", "What he held, year by year. List what you own to have it read.", () => $("portfolio-toggle").click()], ["Current market", "Questions investors are arguing about now.", () => showMarket()], ["Two eras", "One question, answered as of two dates.", () => $("era-toggle").click()], ["Challenge", "Have an investment idea tested against the record.", () => $("redteam-toggle").click()]];
+    for (const [n, [t, d, fn]] of items.entries()) { if (n === 4 && !sample && standalone) { const cap = document.createElement("div"); cap.className = "mono needs-ai"; cap.textContent = "These two need an AI connected"; ways.append(cap); } const b = document.createElement("button"); b.type = "button"; const m = document.createElement("span"); m.className = "mono"; m.textContent = t; b.append(m, document.createTextNode(d)); b.addEventListener("click", fn); ways.append(b); }
     const yk = document.createElement("div"); yk.className = "mono"; yk.style.marginTop = "34px"; yk.textContent = "Read the record by year"; fr.append(yk, decadeRow());
     fr.append(ways);
     const addRow = (ul, k, v) => { const li = document.createElement("li"); const m = document.createElement("span"); m.className = "mono"; m.textContent = k; const s = document.createElement("span"); s.textContent = v; li.append(m, s); ul.append(li); };
@@ -2431,17 +2390,30 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   }
   function decadeIndex(decade, year) {
     const el = document.createElement("div"); el.className = "sec"; el.dataset.name = "years:" + decade;
-    const h = document.createElement("h2"); h.textContent = year ? String(year) : "The " + decade; el.append(h);
+    const h = document.createElement("h2"); h.textContent = "The " + decade; el.append(h);
     el.append(decadeRow(decade));
     const start = Number(decade.slice(0, 4));
     const list = document.createElement("div"); list.className = "decades years";
-    for (let y = Math.max(1971, start); y < start + 10 && y <= 2025; y++) { const b = document.createElement("button"); b.type = "button"; b.textContent = String(y); if (y === year) b.classList.add("active"); b.addEventListener("click", () => showSection(decadeIndex(decade, y))); list.append(b); }
+    for (let y = Math.max(1971, start); y < start + 10 && y <= 2025; y++) { const b = document.createElement("button"); b.type = "button"; b.textContent = String(y); if (y === year) { b.classList.add("active"); b.setAttribute("aria-current", "true"); } b.addEventListener("click", () => showSection(decadeIndex(decade, y))); list.append(b); }
     el.append(list);
+    const folio = document.createElement("div"); folio.className = "year-folio"; el.append(folio);
+    const mono = (text) => { const k = document.createElement("div"); k.className = "mono"; k.textContent = text; return k; };
+    const para = (text) => { const p = document.createElement("p"); p.textContent = text; return p; };
+    const commas = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const tally = (docs) => docs.length ? docs.length + (docs.length === 1 ? " document, " : " documents, ") + commas(docs.reduce((a, x) => a + (x.words || 0), 0)) + " words." : "No documents in this book.";
     if (year) {
       const box = document.createElement("div"); box.className = "frontis year-detail"; el.append(box);
       loadYears().then((ok) => {
         if (!ok) return;
         const d = yearsData[String(year)] || { docs: [], decisions: [] };
+        const num = document.createElement("div"); num.className = "num"; num.textContent = String(year);
+        folio.append(mono("The year you picked"), num, para(tally(d.docs) + " They are listed on the " + (window.matchMedia("(max-width: 700px)").matches ? "next page." : "right-hand page.")));
+        loadHoldings().then((has) => {   // 1977 to 2021 from the letters' own tables, later years from the 13F filings
+          if (!has || !holdingsData[year] || !folio.isConnected) return;
+          const hb = document.createElement("button"); hb.type = "button"; hb.className = "reveal"; hb.textContent = (year >= 2026 ? "What Berkshire held at " : "What he held at ") + (holdingsData[year].label || "the end of " + year); hb.addEventListener("click", () => showSection(holdingsIndex(year)));
+          folio.append(hb); goTo(page);
+        });
+        const yh = document.createElement("h3"); yh.textContent = String(year); box.append(yh);
         const k = document.createElement("div"); k.className = "mono"; k.textContent = d.docs.length ? d.docs.length + (d.docs.length === 1 ? " document from " : " documents from ") + year : "No documents from " + year; box.append(k);
         const docs = document.createElement("div"); docs.className = "list docs";
         for (const doc of d.docs) {
@@ -2467,12 +2439,25 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
         }
         goTo(page);
       });
-    }
+    } else loadYears().then((ok) => {
+      if (!ok) return;
+      const span = []; for (let y = Math.max(1971, start); y < start + 10 && y <= 2025; y++) span.push(y);
+      const docs = span.flatMap((y) => (yearsData[String(y)] || { docs: [] }).docs);
+      const decisions = span.flatMap((y) => ((yearsData[String(y)] || { decisions: [] }).decisions || []).map((dec) => ({ y, title: dec.title })));
+      folio.append(mono("The decade at a glance"), para(tally(docs) + " Pick a year above to open its documents."));
+      if (decisions.length) {
+        const dk = mono("Decisions the record dates to these years"); dk.style.marginTop = "14px"; folio.append(dk);
+        const dl = document.createElement("div"); dl.className = "list";
+        for (const dec of decisions) { const b = document.createElement("button"); b.type = "button"; const m = document.createElement("span"); m.className = "mono"; m.textContent = String(dec.y); b.append(m, document.createTextNode(dec.title)); b.addEventListener("click", () => showSection(decadeIndex(decade, dec.y))); dl.append(b); }
+        folio.append(dl);
+      }
+      goTo(page);
+    });
     return el;
   }
 
   // Small debug surface for the static preview, where asking is off.
-  window.OracleDebug = { holdingsIndex, loadHoldings, findPassages, edition: () => EDITION, corpusNote: () => CORPUS_NOTE, openAiDialog, makeEngine, standalone, showStory, storiesReady, stories: () => storiesData, showMarket, storyIndex, turnTo, page: () => page, loadIndex, openReader, openBook, showSection, showThread, contents, replayIndex, decadeIndex, startReplay, exitModes, renderAnswer, addTurn, goTo, pageCount, land, startLeafing, makeSteps, setStep, buildInput, index: () => index, replay: () => replay, compare: () => compare, redteam: () => redteam };
+  window.OracleDebug = { holdingsIndex, loadHoldings, findPassages, edition: () => EDITION, corpusNote: () => CORPUS_NOTE, openAiDialog, makeEngine, standalone, showStory, storiesReady, stories: () => storiesData, showMarket, storyIndex, turnTo, page: () => page, loadIndex, openReader, openBook, showSection, showThread, contents, decadeIndex, exitModes, renderAnswer, addTurn, goTo, pageCount, land, startLeafing, makeSteps, setStep, buildInput, index: () => index, compare: () => compare, redteam: () => redteam };
 
   const inlineKb = (document.getElementById("kb-inline") || {}).textContent || "";
   const kbReady = fetch("./buffett-distilled.md").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(() => { if (!inlineKb.trim()) throw new Error("no kb"); return inlineKb; });
