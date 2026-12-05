@@ -16,15 +16,16 @@ About one word in ten of the letters appears here as the openings of passages. Q
 
 ## Ways to read
 
-| Mode | What it does |
-|---|---|
-| Ask | A question, answered from the record with notes |
-| Replay | Stand in the year before one of 28 decisions and see only what was known then |
-| Two eras | One question, answered as of two dates |
-| Red-team | Test an investment thesis against the record |
-| Portfolio | List what you own and see how his stated principles read it |
-| Story | Twelve of his own stories retold for a child of eight to ten, with narration |
-| Current market | Questions investors are asking this month, put to the record |
+| Mode | What it does | Needs an AI |
+|---|---|---|
+| Search | Type keywords; the page lists the passages it finds | no |
+| Story | Twelve of his own stories retold for a child of eight to ten, with narration | no |
+| Current market | Questions investors are asking this month, put to the record | no (search); yes for a written answer |
+| Ask | A question, answered from the record with notes | yes |
+| Replay | Stand in the year before one of 28 decisions and see only what was known then | yes |
+| Two eras | One question, answered as of two dates | yes |
+| Portfolio | List what you own and see how his stated principles read it | yes |
+| Challenge | State an investment idea and have it tested against the record | yes |
 
 Reading and searching need no AI at all. Type a question in English keywords and the page searches the record in your browser and lists what it finds: the compiled pages first, which can be read whole, then the passages of the letters. That is a list of passages, not a written answer; for an answer, connect an AI. The contents, the years, the stories and their audio also open without one.
 

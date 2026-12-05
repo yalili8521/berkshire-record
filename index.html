@@ -649,6 +649,8 @@
      crosses the board and stands a little proud of it; the lettering runs down the tab like the ribbon's. */
   .edge-tabs { position: absolute; left: calc(100% - 1px); top: 74px; display: flex; flex-direction: column; gap: 6px; }
   .edge-tabs button { width: 31px; height: 84px; padding: 0 0 0 5px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; background: linear-gradient(90deg, #e9e2d0 0%, var(--page) 34%); border: 1px solid var(--card-edge); border-left: 0; border-radius: 0 8px 8px 0; box-shadow: 3px 3px 6px rgba(28,27,24,0.16), inset 7px 0 7px -7px rgba(28,27,24,0.3); font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--note); transition: width 0.18s, color 0.18s, background-color 0.18s; }
+  .edge-tabs .tabs-note { writing-mode: vertical-rl; padding: 6px 0 2px 10px; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--note); }
+  .ways .needs-ai { margin-top: 12px; color: var(--note); }
   .edge-tabs button:hover { width: 35px; color: var(--brass); }
   .edge-tabs button.active { width: 38px; background: linear-gradient(90deg, #7d5524 0%, var(--brass) 34%); border-color: #7d5524; color: var(--foil); }
   @media (min-width: 701px) { #era-toggle, #redteam-toggle, #portfolio-toggle, #story-toggle { display: none; } }
@@ -807,10 +809,10 @@
       <div class="head right" id="head-right">
         <span id="status"></span>
         <span id="era-ui" hidden><label>Through <select id="era-a" aria-label="Earlier cutoff year"></select></label><label>and <select id="era-b" aria-label="Later cutoff year"></select></label><button type="button" class="link" id="compare-start">Set</button></span>
-        <button type="button" class="link" id="era-toggle">Two eras</button>
-        <button type="button" class="link" id="redteam-toggle">Red-team</button>
-        <button type="button" class="link" id="portfolio-toggle">Portfolio</button>
         <button type="button" class="link" id="story-toggle">Story</button>
+        <button type="button" class="link" id="era-toggle">Two eras</button>
+        <button type="button" class="link" id="portfolio-toggle">Portfolio</button>
+        <button type="button" class="link" id="redteam-toggle">Challenge</button>
         <button type="button" class="link" id="mode-exit" hidden>Exit</button>
       </div>
       <div class="viewport" id="viewport"><div class="flow" id="flow"><div id="thread" data-empty="Put a question to the record on the slip at the foot of the page, or open Contents to browse the record."></div><div id="section" hidden></div></div></div>
@@ -829,11 +831,12 @@
       <button type="button" class="ribbon" id="ribbon" aria-label="Replay a decision">Replay</button>
       <div class="edge-tabs" id="edge-tabs" role="group" aria-label="Ways to read">
         <button type="button" id="tab-ask" aria-pressed="true" class="active">Ask</button>
-        <button type="button" id="tab-portfolio" aria-pressed="false">Portfolio</button>
         <button type="button" id="tab-story" aria-pressed="false">Story</button>
-        <button type="button" id="tab-replay" aria-pressed="false">Replay</button>
-        <button type="button" id="tab-eras" aria-pressed="false">Two eras</button>
-        <button type="button" id="tab-redteam" aria-pressed="false">Red-team</button>
+        <span class="tabs-note" id="tabs-note" hidden>needs AI</span>
+        <button type="button" id="tab-replay" aria-pressed="false" data-ai="1">Replay</button>
+        <button type="button" id="tab-eras" aria-pressed="false" data-ai="1">Two eras</button>
+        <button type="button" id="tab-portfolio" aria-pressed="false" data-ai="1">Portfolio</button>
+        <button type="button" id="tab-redteam" aria-pressed="false" data-ai="1">Challenge</button>
       </div>
     </div>
     <div class="cover" id="cover">
@@ -1523,6 +1526,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     if (busy) { ask2.textContent = "Stop"; ask2.disabled = false; } else { ask2.textContent = "Inquire"; ask2.disabled = !can; }
     q2.disabled = busy || q2.dataset.locked === "1";
     // A copy outside claude.ai with no AI connected yet: both buttons offer to connect one.
+    const tn = $("tabs-note"); if (tn) tn.hidden = !(!sample && standalone);   // the caption above the tabs that need an AI
+    for (const b of document.querySelectorAll("#edge-tabs [data-ai]")) b.title = !sample && standalone ? "Needs an AI connected" : "";
     if (!busy && !sample && standalone) { ask.textContent = "Search"; ask2.textContent = needsAi() ? "Connect" : "Search"; ask.disabled = ask2.disabled = false; } else if (!busy) ask.textContent = "Inquire";
   }
 
@@ -1866,6 +1871,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     }
     goTo(Math.floor(qb.closest(".turn").offsetLeft / spreadStep()));
   }
+  function askOrSearch(text) { if (sample) send(text); else if (standalone) findPassages(text); }
   $("cover-form").addEventListener("submit", (ev) => { ev.preventDefault(); if (sample) send(q.value); else if (standalone && kb) { if (q.value.trim()) findPassages(q.value); else { openBook(); showSection(contents()); } } else { openBook(); showSection(contents()); } });
   q.addEventListener("keydown", (ev) => { if (ev.isComposing || ev.keyCode === 229) return; if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); $("cover-form").requestSubmit(); } });
   q2.addEventListener("keydown", (ev) => {
@@ -1937,7 +1943,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     if (thread.children.length) { const d = document.createElement("div"); d.className = "divider"; d.textContent = label; thread.append(d); }
   }
   function headMode() {
-    $("head-mode").textContent = replay ? "· Cutoff " + (replay.year - 1) + " · " + replay.title : compare ? "· Through " + compare.a + " and through " + compare.b : redteam ? "· Red-team" : portfolio ? "· Portfolio" : story ? "· Story" : "";
+    $("head-mode").textContent = replay ? "· Cutoff " + (replay.year - 1) + " · " + replay.title : compare ? "· Through " + compare.a + " and through " + compare.b : redteam ? "· Challenge" : portfolio ? "· Portfolio" : story ? "· Story" : "";
     $("mode-exit").hidden = !(replay || compare || redteam || portfolio || story);
     $("story-toggle").classList.toggle("active", story); $("story-toggle").setAttribute("aria-pressed", String(story));
     $("redteam-toggle").classList.toggle("active", redteam); $("redteam-toggle").setAttribute("aria-pressed", String(redteam));
@@ -1946,7 +1952,10 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     $("ribbon").classList.toggle("active", !!replay); $("ribbon").setAttribute("aria-pressed", String(!!replay));
     if (q2.dataset.locked !== "1") {
       q2.placeholder = story ? "A story, or a lesson: why patience pays." : redteam ? "State a thesis: what you would buy, why, at what price, and what others miss." : portfolio ? "List what you own and roughly how much: 60% S&P 500 index fund, 20% Apple, 10% cash, 10% bitcoin." : replay ? "Ask what the record so far points to, or whether he should do it." : compare ? "Ask one question. It is answered as of each era, then what changed." : "Why did Buffett buy Coca-Cola and never sell?";
-      $("slip").querySelector(".lead").textContent = story ? "Ask for a story \u00b7 told for a child" : redteam ? "State a thesis" : portfolio ? "List what you own \u00b7 his principles, not advice" : (!sample && standalone ? "Search the record" : "Ask the record");
+      const noAi = !sample && standalone;
+      $("slip").querySelector(".lead").textContent = noAi && needsAi()
+        ? (story ? "Ask for a story" : redteam ? "State an idea" : portfolio ? "List what you own" : replay ? "Replay" : "Two eras") + " \u00b7 needs AI"
+        : story ? "Ask for a story \u00b7 told for a child" : redteam ? "State an idea to challenge" : portfolio ? "List what you own \u00b7 his principles, not advice" : (noAi ? "Search the record" : "Ask the record");
       if (!sample && standalone && !controller) ask2.textContent = needsAi() ? "Connect" : "Search";
     }
     q2.setAttribute("aria-label", story ? "The story you want" : redteam ? "Your thesis" : portfolio ? "Your holdings" : "Your question");
@@ -1980,7 +1989,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   $("redteam-toggle").addEventListener("click", () => {
     if (controller) return;
     const on = !redteam; replay = null; compare = null; portfolio = false; story = false; $("era-ui").hidden = true; redteam = on;
-    newContext(on ? "Red-team" : "Standard edition"); headMode(); setBusy(false); showThread();
+    newContext(on ? "Challenge" : "Standard edition"); headMode(); setBusy(false); showThread();
     if (on) q2.focus();
   });
 
@@ -2144,8 +2153,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     const ways = document.createElement("div"); ways.className = "ways";
     const ch = document.createElement("h2"); ch.textContent = "Contents";
     const wk = document.createElement("div"); wk.className = "mono"; wk.textContent = "Ways to read"; ways.append(ch, wk);
-    const items = [["Ask", "Put a question to the record, from the slip below.", () => { exitModes(); q2.focus(); }], ["Replay", "Stand in the year before a decision.", () => showSection(replayIndex())], ["Two eras", "One question, answered as of two dates.", () => { showThread(); $("era-ui").hidden = false; setBusy(false); eraA.focus(); }], ["Red-team", "Test an investment thesis against the record.", () => $("redteam-toggle").click()], ["Portfolio", "List what you own; he reads it by his principles.", () => { if (!portfolio) $("portfolio-toggle").click(); else showThread(); }], ["Story", "One of his own stories, told for a child.", () => { if (!story) setStory(true); storiesReady.then(() => showSection(storyIndex())); }], ["Current market", "Questions investors are arguing about now.", () => showMarket()]];
-    for (const [t, d, fn] of items) { const b = document.createElement("button"); b.type = "button"; const m = document.createElement("span"); m.className = "mono"; m.textContent = t; b.append(m, document.createTextNode(d)); b.addEventListener("click", fn); ways.append(b); }
+    const items = [["Ask", "Put a question to the record, from the slip below.", () => { exitModes(); q2.focus(); }], ["Story", "One of his own stories, told for a child.", () => { if (!story) setStory(true); storiesReady.then(() => showSection(storyIndex())); }], ["Current market", "Questions investors are arguing about now.", () => showMarket()], ["Replay", "Stand in the year before a decision.", () => showSection(replayIndex())], ["Two eras", "One question, answered as of two dates.", () => { showThread(); $("era-ui").hidden = false; setBusy(false); eraA.focus(); }], ["Portfolio", "List what you own and have it read by his principles.", () => { if (!portfolio) $("portfolio-toggle").click(); else showThread(); }], ["Challenge", "Have an investment idea tested against the record.", () => $("redteam-toggle").click()]];
+    for (const [n, [t, d, fn]] of items.entries()) { if (n === 3 && !sample && standalone) { const cap = document.createElement("div"); cap.className = "mono needs-ai"; cap.textContent = "These four need an AI connected"; ways.append(cap); } const b = document.createElement("button"); b.type = "button"; const m = document.createElement("span"); m.className = "mono"; m.textContent = t; b.append(m, document.createTextNode(d)); b.addEventListener("click", fn); ways.append(b); }
     const yk = document.createElement("div"); yk.className = "mono"; yk.style.marginTop = "14px"; yk.textContent = "Read the record by year"; ways.append(yk, decadeRow());
     fr.append(ways);
     const addRow = (ul, k, v) => { const li = document.createElement("li"); const m = document.createElement("span"); m.className = "mono"; m.textContent = k; const s = document.createElement("span"); s.textContent = v; li.append(m, s); ul.append(li); };
@@ -2201,8 +2210,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     const list = document.createElement("div"); list.className = "list market";
     for (const it of hotData.questions) {
       const row = document.createElement("div"); row.className = "mq";
-      const b = document.createElement("button"); b.type = "button"; b.textContent = it.q; b.disabled = !sample;
-      b.addEventListener("click", () => { if (controller || !sample) return; exitModes(); send(it.q); });
+      const b = document.createElement("button"); b.type = "button"; b.textContent = it.q; b.disabled = !sample && !standalone;
+      b.addEventListener("click", () => { if (controller) return; exitModes(); askOrSearch(it.q); });
       const w = document.createElement("div"); w.className = "why"; w.append(document.createTextNode(it.why + " "));
       if (it.url) { const a = document.createElement("a"); a.href = it.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = it.src; w.append(a); }
       else if (it.src) w.append(document.createTextNode(it.src));
@@ -2252,7 +2261,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
         if (sample) {
           const ak = document.createElement("div"); ak.className = "mono"; ak.style.marginTop = "16px"; ak.textContent = "Ask about the year"; box.append(ak);
           const al = document.createElement("div"); al.className = "list";
-          for (const t of ["What was most on his mind in " + year + ", and why?", "What did he decide in " + year + ", and which of those decisions did he later defend or regret?"]) { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.addEventListener("click", () => { exitModes(); send(t); }); al.append(b); }
+          for (const t of ["What was most on his mind in " + year + ", and why?", "What did he decide in " + year + ", and which of those decisions did he later defend or regret?"]) { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.addEventListener("click", () => { exitModes(); askOrSearch(t); }); al.append(b); }
           box.append(al);
         }
         goTo(page);
