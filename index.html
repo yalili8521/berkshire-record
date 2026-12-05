@@ -113,6 +113,8 @@
   /* Turns in the flow */
   #thread:empty::before { content: attr(data-empty); display: block; font-style: italic; color: var(--note); font-size: 19px; line-height: 1.45; padding-left: 14px; border-left: 2px solid var(--rule); }
   .turn { margin-bottom: 30px; }
+  .divider:last-child { border-bottom: 0; }
+  .divider:last-child::after { content: attr(data-hint); display: block; margin-top: 14px; padding-left: 14px; border-left: 2px solid var(--rule); font-family: "Newsreader", Georgia, serif; font-size: 19px; line-height: 1.45; letter-spacing: 0; text-transform: none; font-style: italic; color: var(--note); }
   .divider { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); margin: 6px 0 26px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); break-after: avoid; }
   .epigraph { font-style: italic; font-size: 19px; line-height: 1.4; color: var(--ink); margin: 0 0 18px; padding-left: 14px; border-left: 2px solid var(--brass); white-space: pre-wrap; overflow-wrap: anywhere; }
   .epigraph .who { display: block; font-family: var(--mono); font-style: normal; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--note); margin-bottom: 4px; }
@@ -1941,6 +1943,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   // ---- Modes: they apply to the next question; the spread keeps earlier turns, the model's context starts afresh ----
   function newContext(label) {
     history = [];
+    const last = thread.lastElementChild;
+    if (last && last.classList.contains("divider")) { last.textContent = label; return; }   // nothing was asked since the last change of mode: relabel the marker, do not stack another
     if (thread.children.length) { const d = document.createElement("div"); d.className = "divider"; d.textContent = label; thread.append(d); }
   }
   function headMode() {
@@ -1962,7 +1966,17 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     q2.setAttribute("aria-label", story ? "The story you want" : redteam ? "Your thesis" : portfolio ? "Your holdings" : "Your question");
     // On the two-page spread the slip is at the foot of the right-hand page, not under this line; on a phone it is below.
     const where = window.matchMedia("(max-width: 700px)").matches ? "in the slip below" : "on the slip at the foot of the right-hand page";
-    thread.dataset.empty = story && !sample && standalone ? "The twelve stories on the Story shelf need no AI: choose one. A story told on request needs an AI connected." : story ? "Name a story or a lesson " + where + ", or choose one from the Story shelf. It is told so a child of eight to ten can follow." : portfolio ? "List what you own " + where + ", with rough weights. The list is read by his principles, with questions back to you. This is not advice." : redteam ? "State a thesis " + where + ": what you would buy, why, and at what price. It is tested against the record." : "Put a question to the record " + where + ", or open Contents to browse the record.";
+    const noAiNow = !sample && standalone, aiNote = noAiNow ? " This needs an AI: press Connect." : "";
+    thread.dataset.empty = story && noAiNow ? "The twelve stories on the Story shelf need no AI: choose one. A story told on request needs an AI connected."
+      : story ? "Name a story or a lesson " + where + ", or choose one from the Story shelf. It is told so a child of eight to ten can follow."
+      : portfolio ? "List what you own " + where + ", with rough weights. The list is read by his principles, with questions back to you. This is not advice." + aiNote
+      : redteam ? "State an investment idea " + where + ": what you would buy, why, and at what price. It is tested against the record, weakest point first." + aiNote
+      : replay ? "Ask about this decision " + where + ". Only documents written before it are used." + aiNote
+      : compare ? "Ask one question " + where + ". It is answered as of each of the two years, then what changed." + aiNote
+      : noAiNow ? "Type a few keywords " + where + " to search the record, or open Contents to browse it."
+      : "Put a question to the record " + where + ", or open Contents to browse the record.";
+    const mark = thread.lastElementChild;   // a marker with nothing after it carries the same line, so a fresh mode page is never just a label
+    if (mark && mark.classList.contains("divider")) mark.dataset.hint = thread.dataset.empty;
     q.placeholder = story ? "A story, or a lesson: why patience pays." : redteam ? "State a thesis: what you would buy, why, at what price, and what others miss." : portfolio ? "List what you own and roughly how much: 60% S&P 500 index fund, 20% Apple, 10% cash, 10% bitcoin." : replay ? "Ask what the record so far points to, or whether he should do it." : compare ? "Ask one question. It is answered as of each era, then what changed." : "Why did Buffett buy Coca-Cola and never sell?";
   }
   function exitModes() { if (controller) return; const had = replay || compare || redteam || portfolio || story; stopAudio(); replay = null; compare = null; redteam = false; portfolio = false; story = false; $("era-ui").hidden = true; if (had) newContext("Standard edition"); headMode(); setBusy(false); showThread(); }
