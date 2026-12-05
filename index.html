@@ -671,6 +671,8 @@
   .list.try button { font-size: 15.5px; line-height: 1.34; padding: 8px 0 8px 1.3em; text-indent: -1.3em; }
   .list.try button::before { content: "\2192\00a0"; color: var(--brass-ink); }
   .list.try button .mono { display: block; margin: 2px 0 0; font-size: 10px; color: var(--note); text-indent: 0; }
+  .sec .intro a { color: var(--brass-ink); text-underline-offset: 3px; }
+  .sec .intro a:hover { color: var(--ink); }
   .sec .intro-note { margin: 16px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13.5px; }
   .era-pick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 10px; margin: 2px 0 6px; font-size: 15px; }
   .era-pick select { font-family: var(--mono); font-size: 12px; padding: 3px 6px; background: transparent; color: var(--ink); border: 1px solid var(--card-edge); border-radius: 2px; }
@@ -887,8 +889,14 @@
 
 <div class="ai-backdrop" id="ai-backdrop" hidden></div>
 <div class="ai-dialog" id="ai-dialog" role="dialog" aria-modal="true" aria-labelledby="ai-title" hidden>
-  <h2 id="ai-title">Connect your own AI</h2>
-  <p>This copy of the book has no AI of its own. Point it at a model you already pay for, or one running on this computer, and it will compose the answers from the passages it finds here. Any service that speaks the OpenAI chat format works. <button type="button" class="reveal" id="ai-agent-jump" style="margin-top:0">No API key? Use your own agent</button></p>
+  <h2 id="ai-title">Use your own AI</h2>
+  <p>This copy of the book has no AI of its own. There are two ways to give it one.</p>
+  <h3 id="ai-agent-head">1. Hand it to your own agent: no API key</h3>
+  <p>If you use an AI agent that can run commands on your computer (Claude Code, Codex, Cursor and the like), paste it the text below. It downloads this book's index and searches it for itself. You then ask your questions there, in your agent's own window: the answers do not appear in this book. A chat window that cannot run commands cannot do this.</p>
+  <textarea id="ai-agent-prompt" readonly spellcheck="false" aria-label="Text to paste to your agent"></textarea>
+  <div class="row" style="margin-top:10px"><button type="button" id="ai-agent-copy">Copy the text</button><button type="button" id="ai-close2">Close</button></div>
+  <h3>2. Or connect a model with an API key</h3>
+  <p>Point the book at a model you already pay for, or one running on this computer, and the answers are composed here, in the book. Any service that speaks the OpenAI chat format works.</p>
   <label for="ai-provider">Provider</label><select id="ai-provider"></select>
   <label for="ai-base">Address</label><input id="ai-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://.../v1">
   <div class="pair"><div><label for="ai-model">Model</label><input id="ai-model" list="ai-models" autocomplete="off" spellcheck="false" placeholder="model name"><datalist id="ai-models"></datalist></div><button type="button" id="ai-list">Find models</button></div>
@@ -897,10 +905,6 @@
   <p style="margin-top:8px">The key is sent only to the address above. Saved, it stays in this browser, where any other page served from <span id="ai-host">this site's address</span> could read it; kept for this tab only, it is gone when the tab closes. Use a key with a spending limit. The questions you ask and the passages found for them are sent to that service.</p>
   <div class="row"><button type="button" id="ai-test">Test</button><button type="button" id="ai-save">Save and use</button><button type="button" id="ai-forget">Forget</button><button type="button" id="ai-close">Close</button></div>
   <div class="status" id="ai-status" role="status"></div>
-  <h3 id="ai-agent-head">No API key? Hand it to your own agent</h3>
-  <p>If you use an AI agent that can run commands on your computer (Claude Code, Codex, Cursor and the like), paste it the text below. It downloads this book's index and searches it for itself. You then ask your questions there, in your agent's own window: the answers do not appear in this book. A chat window that cannot run commands cannot do this.</p>
-  <textarea id="ai-agent-prompt" readonly spellcheck="false" aria-label="Text to paste to your agent"></textarea>
-  <div class="row" style="margin-top:10px"><button type="button" id="ai-agent-copy">Copy the text</button></div>
 </div>
 <div class="reader-backdrop" id="reader-backdrop" hidden></div>
 <aside class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="reader-title">
@@ -1704,7 +1708,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     aiSay(loadAi() ? "Connected: " + cur.model + (aiTabOnly ? ", for this tab only." : ".") : "");
     aiEl("tab").checked = !!loadAi() && aiTabOnly; $("ai-host").textContent = location.host || "this site's address";
     aiOpener = document.activeElement;
-    $("ai-backdrop").hidden = false; $("ai-dialog").hidden = false; sel.focus();
+    $("ai-backdrop").hidden = false; $("ai-dialog").hidden = false; $("ai-dialog").scrollTop = 0; $("ai-agent-copy").focus();
   }
   function closeAiDialog() { $("ai-backdrop").hidden = true; $("ai-dialog").hidden = true; if (aiOpener && aiOpener.focus) aiOpener.focus(); aiOpener = null; }
   aiEl("provider").addEventListener("change", () => {
@@ -1753,7 +1757,7 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     "This copy holds the wiki pages whole and only the opening of each letter passage. Do not run fetch_letters.py or fetch_sources.py unless I ask for the full text: they download the originals to this computer.",
     "Tell me when you are ready, then wait for my question."
   ].join("\n");
-  $("ai-agent-jump").addEventListener("click", () => { $("ai-agent-head").scrollIntoView({ block: "start" }); $("ai-agent-copy").focus({ preventScroll: true }); });
+  $("ai-close2").addEventListener("click", closeAiDialog);
   $("ai-agent-copy").addEventListener("click", async () => {
     const ta = $("ai-agent-prompt"), b = $("ai-agent-copy");
     try { await navigator.clipboard.writeText(ta.value); b.textContent = "Copied"; }
@@ -2040,8 +2044,8 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
   function replayIndex() {
     const el = document.createElement("div"); el.className = "sec"; el.dataset.name = "replay";
     const h = document.createElement("h2"); h.textContent = "Replay a decision"; el.append(h);
-    const p = document.createElement("p"); p.className = "intro"; p.textContent = "Each of these was a real decision. Choose one and the book turns back to the year before it: everything written from that year on is closed, so you can ask what he knew and weigh the decision without hindsight. What happened next opens when you ask for it."; el.append(p);
-    if (thinMode()) { const w = document.createElement("p"); w.className = "intro"; w.textContent = THIN; el.append(w); }
+    const p = document.createElement("p"); p.className = "intro"; p.textContent = "Test your judgment against his. Choose a decision he made. The book turns back to the year before it and hides everything written afterwards, so no answer can peek at how things turned out. Ask what he knew, decide what you would have done, then open what really happened."; el.append(p);
+    if (thinMode()) { const w = document.createElement("p"); w.className = "intro"; thinNote(w); el.append(w); }
     const list = document.createElement("div"); list.className = "list";
     for (const d of DECISIONS) { const b = document.createElement("button"); b.type = "button"; const y = document.createElement("span"); y.className = "mono"; y.textContent = String(d.year); b.append(y, document.createTextNode(d.title)); if (replay && replay.slug === d.slug) b.classList.add("active"); b.addEventListener("click", () => startReplay(d)); list.append(b); }
     el.append(list); return el;
@@ -2063,23 +2067,31 @@ window.addEventListener("unhandledrejection", (e) => { const h = document.getEle
     for (const it of items) { const b = document.createElement("button"); b.type = "button"; b.textContent = it.t; if (it.m) { const m = document.createElement("span"); m.className = "mono"; m.textContent = it.m; b.append(m); } b.addEventListener("click", () => pick(it)); list.append(b); }
     el.append(list);
   }
+  function thinNote(p) {   // why answers are thin in a copy that holds only the openings of the letters, with the way out
+    const a = document.createElement("a"); a.href = REPO + "#build-the-full-version-yourself"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "see the README";
+    p.append("In this copy the answers will be thin: it holds only the opening of each letter passage. To use this fully, build your own copy: ", a, ".");
+  }
   function introFoot(el, thin) {   // one quiet note at the foot of the left page: what is missing for this mode to work fully
     const noAi = !sample && standalone, isThin = thin && thinMode();
     if (!noAi && !isThin) return;
     const p = document.createElement("p"); p.className = "intro intro-note";
     if (noAi) { const b = document.createElement("button"); b.type = "button"; b.className = "reveal"; b.textContent = "Connect your AI"; b.addEventListener("click", openAiDialog); p.append("Needs an AI, and none is connected. ", b, " "); }
-    if (isThin) p.append("In this copy the answers will be thin: it holds only the opening of each letter passage. Build your own copy to use this fully (see the README).");
+    if (isThin) thinNote(p);
     el.querySelector(".try-k").before(p);
   }
   function replayBrief() {
     const d = replay, before = d.year - 1;
-    const el = introHead("replay-brief", d.title, "Replay \u00b7 you stand at the end of " + before,
-      "This decision is dated " + d.year + ". The book is now closed from " + d.year + " on: answers use only what he had written up to " + before + ", so you can weigh the decision as it looked then, without knowing how it turned out. After an answer, a button opens the record of what happened.");
-    tryList(el, "Choose a question, or write your own on the slip below.", [
+    const el = introHead("replay-brief", d.title, "Replay \u00b7 it is the end of " + before + ", and you do not know how this ends",
+      "Would you have done it? This decision is dated " + d.year + ". The book now answers only from what he had written by " + before + ", so it cannot tell you how things turned out. First ask what he knew. Then make your own call. Then open what really happened and compare.");
+    tryList(el, "First, ask. Choose a question, or write your own on the slip below.", [
       { t: "What had he written by " + before + " about businesses like this one?" },
       { t: "From what he had written so far, what argued for this decision and what argued against it?" },
       { t: "By the rules he had stated by " + before + ", what would he have wanted to know before deciding?" }
     ], (it) => toSlip(it.t));
+    const then = document.createElement("p"); then.className = "intro"; then.style.margin = "16px 0 0"; then.append("Made up your mind? ");
+    const reveal = document.createElement("button"); reveal.type = "button"; reveal.className = "reveal"; reveal.textContent = "Reveal what happened";
+    reveal.addEventListener("click", async () => { setStatus("Loading the corpus"); try { await loadIndex((m) => setStatus(m)); setStatus(""); openReader(d.slug); } catch (e) { setStatus("The corpus did not load"); } });
+    then.append(reveal); el.append(then);
     const again = document.createElement("button"); again.type = "button"; again.className = "reveal"; again.textContent = "Choose another decision"; again.addEventListener("click", () => showSection(replayIndex())); el.append(again);
     introFoot(el, true); return el;
   }

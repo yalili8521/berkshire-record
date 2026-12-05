@@ -45,7 +45,7 @@ None of the providers below has been tested with a real key yet; the connection 
 
 ## No API key: hand it to your own agent
 
-If you use an AI agent that can run commands on your computer (Claude Code, Codex, Cursor and the like), you need no key at all. Open **Connect your AI**, press **No API key? Use your own agent**, copy the text and paste it to your agent. It clones this repository and searches it from the command line:
+If you use an AI agent that can run commands on your computer (Claude Code, Codex, Cursor and the like), you need no key at all. Open **Connect your AI**: the first of the two ways there is a text for your own agent. Copy it and paste it to your agent. It clones this repository and searches it from the command line:
 
 ```
 python mcp/server.py --guide
