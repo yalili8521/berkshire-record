@@ -569,7 +569,7 @@
  {
   "doc": "acquisition-criteria",
   "chunks": 6,
-  "words": 1812,
+  "words": 1813,
   "kind": "wiki",
   "page": "concept",
   "year": 1976,
@@ -580,7 +580,7 @@
  {
   "doc": "amortization-vs-depreciation",
   "chunks": 6,
-  "words": 1542,
+  "words": 1543,
   "kind": "wiki",
   "page": "concept",
   "year": 1983,
@@ -613,7 +613,7 @@
  {
   "doc": "beta",
   "chunks": 6,
-  "words": 1541,
+  "words": 1607,
   "kind": "wiki",
   "page": "concept",
   "year": 1987,
@@ -624,7 +624,7 @@
  {
   "doc": "black-scholes",
   "chunks": 6,
-  "words": 1503,
+  "words": 1506,
   "kind": "wiki",
   "page": "concept",
   "year": 2007,
@@ -646,7 +646,7 @@
  {
   "doc": "book-value",
   "chunks": 7,
-  "words": 1822,
+  "words": 1823,
   "kind": "wiki",
   "page": "concept",
   "year": 1972,
@@ -668,7 +668,7 @@
  {
   "doc": "buyer-of-choice",
   "chunks": 6,
-  "words": 1596,
+  "words": 1597,
   "kind": "wiki",
   "page": "concept",
   "year": 1983,
@@ -679,7 +679,7 @@
  {
   "doc": "capital-allocation",
   "chunks": 8,
-  "words": 1931,
+  "words": 1997,
   "kind": "wiki",
   "page": "concept",
   "year": 1978,
@@ -690,7 +690,7 @@
  {
   "doc": "capital-intensity",
   "chunks": 6,
-  "words": 1533,
+  "words": 1539,
   "kind": "wiki",
   "page": "concept",
   "year": 1978,
@@ -712,7 +712,7 @@
  {
   "doc": "circle-of-competence",
   "chunks": 7,
-  "words": 1703,
+  "words": 1708,
   "kind": "wiki",
   "page": "concept",
   "year": 1976,
@@ -723,7 +723,7 @@
  {
   "doc": "combined-ratio",
   "chunks": 6,
-  "words": 1770,
+  "words": 1772,
   "kind": "wiki",
   "page": "concept",
   "year": 1975,
@@ -745,7 +745,7 @@
  {
   "doc": "compound-interest",
   "chunks": 6,
-  "words": 1837,
+  "words": 1838,
   "kind": "wiki",
   "page": "concept",
   "year": 1977,
@@ -756,7 +756,7 @@
  {
   "doc": "concentration",
   "chunks": 6,
-  "words": 1797,
+  "words": 1798,
   "kind": "wiki",
   "page": "concept",
   "year": 1975,
@@ -767,7 +767,7 @@
  {
   "doc": "convertible-preferreds",
   "chunks": 7,
-  "words": 1942,
+  "words": 1943,
   "kind": "wiki",
   "page": "concept",
   "year": 1987,
@@ -778,7 +778,7 @@
  {
   "doc": "corporate-governance",
   "chunks": 7,
-  "words": 1802,
+  "words": 1804,
   "kind": "wiki",
   "page": "concept",
   "year": 1973,
@@ -800,7 +800,7 @@
  {
   "doc": "deferred-taxes",
   "chunks": 6,
-  "words": 1604,
+  "words": 1605,
   "kind": "wiki",
   "page": "concept",
   "year": 1986,
@@ -811,7 +811,7 @@
  {
   "doc": "derivatives",
   "chunks": 6,
-  "words": 1649,
+  "words": 1650,
   "kind": "wiki",
   "page": "concept",
   "year": 1997,
@@ -822,7 +822,7 @@
  {
   "doc": "discounted-cash-flow",
   "chunks": 6,
-  "words": 1503,
+  "words": 1504,
   "kind": "wiki",
   "page": "concept",
   "year": 1989,
@@ -844,7 +844,7 @@
  {
   "doc": "dividend-policy",
   "chunks": 5,
-  "words": 1535,
+  "words": 1540,
   "kind": "wiki",
   "page": "concept",
   "year": 1978,
@@ -855,7 +855,7 @@
  {
   "doc": "earnings-management",
   "chunks": 5,
-  "words": 1497,
+  "words": 1498,
   "kind": "wiki",
   "page": "concept",
   "year": 1979,
@@ -866,7 +866,7 @@
  {
   "doc": "ebitda",
   "chunks": 5,
-  "words": 1371,
+  "words": 1372,
   "kind": "wiki",
   "page": "concept",
   "year": 1986,
@@ -877,7 +877,7 @@
  {
   "doc": "economic-goodwill",
   "chunks": 5,
-  "words": 1501,
+  "words": 1504,
   "kind": "wiki",
   "page": "concept",
   "year": 1979,
@@ -888,7 +888,7 @@
  {
   "doc": "efficient-market-theory",
   "chunks": 7,
-  "words": 1833,
+  "words": 1873,
   "kind": "wiki",
   "page": "concept",
   "year": 1985,
@@ -899,7 +899,7 @@
  {
   "doc": "executive-compensation",
   "chunks": 6,
-  "words": 1618,
+  "words": 1619,
   "kind": "wiki",
   "page": "concept",
   "year": 1985,
@@ -921,7 +921,7 @@
  {
   "doc": "financial-strength",
   "chunks": 5,
-  "words": 1612,
+  "words": 1614,
   "kind": "wiki",
   "page": "concept",
   "year": 1980,
@@ -954,7 +954,7 @@
  {
   "doc": "gaap-and-reporting",
   "chunks": 5,
-  "words": 1542,
+  "words": 1544,
   "kind": "wiki",
   "page": "concept",
   "year": 1982,
@@ -965,7 +965,7 @@
  {
   "doc": "gold",
   "chunks": 6,
-  "words": 1804,
+  "words": 1806,
   "kind": "wiki",
   "page": "concept",
   "year": 1979,
@@ -976,7 +976,7 @@
  {
   "doc": "important-and-knowable",
   "chunks": 5,
-  "words": 1512,
+  "words": 1516,
   "kind": "wiki",
   "page": "concept",
   "year": 1993,
@@ -998,7 +998,7 @@
  {
   "doc": "inflation",
   "chunks": 7,
-  "words": 1863,
+  "words": 1866,
   "kind": "wiki",
   "page": "concept",
   "year": 1973,
@@ -1009,7 +1009,7 @@
  {
   "doc": "institutional-imperative",
   "chunks": 7,
-  "words": 1839,
+  "words": 1841,
   "kind": "wiki",
   "page": "concept",
   "year": 1977,
@@ -1020,7 +1020,7 @@
  {
   "doc": "interest-rates",
   "chunks": 6,
-  "words": 1801,
+  "words": 1804,
   "kind": "wiki",
   "page": "concept",
   "year": 1979,
@@ -1031,7 +1031,7 @@
  {
   "doc": "intrinsic-value",
   "chunks": 7,
-  "words": 1854,
+  "words": 1855,
   "kind": "wiki",
   "page": "concept",
   "year": 1973,
@@ -1042,7 +1042,7 @@
  {
   "doc": "inversion",
   "chunks": 6,
-  "words": 1515,
+  "words": 1518,
   "kind": "wiki",
   "page": "concept",
   "year": 1985,
@@ -1053,7 +1053,7 @@
  {
   "doc": "junk-bonds",
   "chunks": 7,
-  "words": 1854,
+  "words": 1855,
   "kind": "wiki",
   "page": "concept",
   "year": 1984,
@@ -1064,7 +1064,7 @@
  {
   "doc": "leverage",
   "chunks": 6,
-  "words": 1769,
+  "words": 1770,
   "kind": "wiki",
   "page": "concept",
   "year": 1971,
@@ -1075,7 +1075,7 @@
  {
   "doc": "liquidity",
   "chunks": 5,
-  "words": 1524,
+  "words": 1528,
   "kind": "wiki",
   "page": "concept",
   "year": 1980,
@@ -1086,7 +1086,7 @@
  {
   "doc": "look-through-earnings",
   "chunks": 5,
-  "words": 1523,
+  "words": 1524,
   "kind": "wiki",
   "page": "concept",
   "year": 1977,
@@ -1108,7 +1108,7 @@
  {
   "doc": "macro-forecasting",
   "chunks": 6,
-  "words": 1839,
+  "words": 1841,
   "kind": "wiki",
   "page": "concept",
   "year": 1978,
@@ -1119,7 +1119,7 @@
  {
   "doc": "management-autonomy",
   "chunks": 6,
-  "words": 1732,
+  "words": 1734,
   "kind": "wiki",
   "page": "concept",
   "year": 1979,
@@ -1130,7 +1130,7 @@
  {
   "doc": "margin-of-safety",
   "chunks": 5,
-  "words": 1570,
+  "words": 1571,
   "kind": "wiki",
   "page": "concept",
   "year": 1977,
@@ -1141,7 +1141,7 @@
  {
   "doc": "mark-to-market",
   "chunks": 5,
-  "words": 1532,
+  "words": 1533,
   "kind": "wiki",
   "page": "concept",
   "year": 1977,
@@ -1152,7 +1152,7 @@
  {
   "doc": "market-valuation",
   "chunks": 6,
-  "words": 1609,
+  "words": 1612,
   "kind": "wiki",
   "page": "concept",
   "year": 1978,
@@ -1163,7 +1163,7 @@
  {
   "doc": "mathematical-expectation",
   "chunks": 7,
-  "words": 1863,
+  "words": 1866,
   "kind": "wiki",
   "page": "concept",
   "year": 1984,
@@ -1174,7 +1174,7 @@
  {
   "doc": "mistakes-of-commission",
   "chunks": 6,
-  "words": 1756,
+  "words": 1757,
   "kind": "wiki",
   "page": "concept",
   "year": 1983,
@@ -1185,7 +1185,7 @@
  {
   "doc": "mistakes-of-omission",
   "chunks": 5,
-  "words": 1501,
+  "words": 1502,
   "kind": "wiki",
   "page": "concept",
   "year": 1979,
@@ -1196,7 +1196,7 @@
  {
   "doc": "moat",
   "chunks": 6,
-  "words": 1827,
+  "words": 1831,
   "kind": "wiki",
   "page": "concept",
   "year": 1980,
@@ -1207,7 +1207,7 @@
  {
   "doc": "mr-market",
   "chunks": 7,
-  "words": 1867,
+  "words": 1869,
   "kind": "wiki",
   "page": "concept",
   "year": 1974,
@@ -1240,7 +1240,7 @@
  {
   "doc": "opportunity-cost",
   "chunks": 6,
-  "words": 1694,
+  "words": 1697,
   "kind": "wiki",
   "page": "concept",
   "year": 1978,
@@ -1251,7 +1251,7 @@
  {
   "doc": "owner-earnings",
   "chunks": 7,
-  "words": 1781,
+  "words": 1783,
   "kind": "wiki",
   "page": "concept",
   "year": 1986,
@@ -1273,7 +1273,7 @@
  {
   "doc": "owner-orientation",
   "chunks": 6,
-  "words": 1772,
+  "words": 1773,
   "kind": "wiki",
   "page": "concept",
   "year": 1979,
@@ -1284,7 +1284,7 @@
  {
   "doc": "pension-assumptions",
   "chunks": 6,
-  "words": 1503,
+  "words": 1506,
   "kind": "wiki",
   "page": "concept",
   "year": 1978,
@@ -1306,7 +1306,7 @@
  {
   "doc": "philanthropy",
   "chunks": 5,
-  "words": 1531,
+  "words": 1532,
   "kind": "wiki",
   "page": "concept",
   "year": 1993,
@@ -1317,7 +1317,7 @@
  {
   "doc": "pricing-power",
   "chunks": 7,
-  "words": 1735,
+  "words": 1737,
   "kind": "wiki",
   "page": "concept",
   "year": 1978,
@@ -1328,7 +1328,7 @@
  {
   "doc": "private-equity",
   "chunks": 5,
-  "words": 1501,
+  "words": 1502,
   "kind": "wiki",
   "page": "concept",
   "year": 1986,
@@ -1339,7 +1339,7 @@
  {
   "doc": "productivity",
   "chunks": 6,
-  "words": 1808,
+  "words": 1810,
   "kind": "wiki",
   "page": "concept",
   "year": 2006,
@@ -1350,7 +1350,7 @@
  {
   "doc": "regulated-utilities",
   "chunks": 6,
-  "words": 1687,
+  "words": 1689,
   "kind": "wiki",
   "page": "concept",
   "year": 1999,
@@ -1361,7 +1361,7 @@
  {
   "doc": "relative-performance",
   "chunks": 7,
-  "words": 1821,
+  "words": 1826,
   "kind": "wiki",
   "page": "concept",
   "year": 1979,
@@ -1372,7 +1372,7 @@
  {
   "doc": "reputation",
   "chunks": 6,
-  "words": 1497,
+  "words": 1499,
   "kind": "wiki",
   "page": "concept",
   "year": 1980,
@@ -1383,7 +1383,7 @@
  {
   "doc": "retained-earnings",
   "chunks": 5,
-  "words": 1499,
+  "words": 1506,
   "kind": "wiki",
   "page": "concept",
   "year": 1978,
@@ -1405,7 +1405,7 @@
  {
   "doc": "return-on-equity",
   "chunks": 7,
-  "words": 1830,
+  "words": 1831,
   "kind": "wiki",
   "page": "concept",
   "year": 1971,
@@ -1427,7 +1427,7 @@
  {
   "doc": "scuttlebutt",
   "chunks": 5,
-  "words": 1417,
+  "words": 1419,
   "kind": "wiki",
   "page": "concept",
   "year": 1995,
@@ -1438,7 +1438,7 @@
  {
   "doc": "share-of-mind",
   "chunks": 6,
-  "words": 1614,
+  "words": 1617,
   "kind": "wiki",
   "page": "concept",
   "year": 1983,
@@ -1449,7 +1449,7 @@
  {
   "doc": "share-repurchases",
   "chunks": 6,
-  "words": 1784,
+  "words": 1787,
   "kind": "wiki",
   "page": "concept",
   "year": 1972,
@@ -1482,7 +1482,7 @@
  {
   "doc": "size-and-returns",
   "chunks": 5,
-  "words": 1503,
+  "words": 1506,
   "kind": "wiki",
   "page": "concept",
   "year": 1982,
@@ -1493,7 +1493,7 @@
  {
   "doc": "speculation",
   "chunks": 5,
-  "words": 1471,
+  "words": 1473,
   "kind": "wiki",
   "page": "concept",
   "year": 1999,
@@ -1504,7 +1504,7 @@
  {
   "doc": "stock-as-business-ownership",
   "chunks": 6,
-  "words": 1831,
+  "words": 1832,
   "kind": "wiki",
   "page": "concept",
   "year": 1975,
@@ -1515,7 +1515,7 @@
  {
   "doc": "stock-as-currency",
   "chunks": 6,
-  "words": 1486,
+  "words": 1487,
   "kind": "wiki",
   "page": "concept",
   "year": 1978,
@@ -1526,7 +1526,7 @@
  {
   "doc": "stock-options",
   "chunks": 5,
-  "words": 1516,
+  "words": 1559,
   "kind": "wiki",
   "page": "concept",
   "year": 1985,
@@ -1537,7 +1537,7 @@
  {
   "doc": "stock-splits",
   "chunks": 6,
-  "words": 1574,
+  "words": 1575,
   "kind": "wiki",
   "page": "concept",
   "year": 1983,
@@ -1548,7 +1548,7 @@
  {
   "doc": "succession",
   "chunks": 6,
-  "words": 1770,
+  "words": 1775,
   "kind": "wiki",
   "page": "concept",
   "year": 1990,
@@ -1558,14 +1558,14 @@
  },
  {
   "doc": "super-cat-insurance",
-  "chunks": 5,
-  "words": 1496,
+  "chunks": 6,
+  "words": 1582,
   "kind": "wiki",
   "page": "concept",
-  "year": 1989,
+  "year": 1971,
   "title": "Super-cat insurance",
   "url": "",
-  "span": "1989 to 2021"
+  "span": "1971 to 2021"
  },
  {
   "doc": "taxes",
@@ -1581,7 +1581,7 @@
  {
   "doc": "trade-deficit",
   "chunks": 7,
-  "words": 1832,
+  "words": 1836,
   "kind": "wiki",
   "page": "concept",
   "year": 1987,
@@ -1603,7 +1603,7 @@
  {
   "doc": "underwriting-discipline",
   "chunks": 8,
-  "words": 1835,
+  "words": 1837,
   "kind": "wiki",
   "page": "concept",
   "year": 1971,
@@ -1625,7 +1625,7 @@
  {
   "doc": "acme-brick",
   "chunks": 5,
-  "words": 1520,
+  "words": 1521,
   "kind": "wiki",
   "page": "company",
   "year": 2000,
@@ -1636,7 +1636,7 @@
  {
   "doc": "american-express",
   "chunks": 6,
-  "words": 1585,
+  "words": 1664,
   "kind": "wiki",
   "page": "company",
   "year": 1980,
@@ -1724,7 +1724,7 @@
  {
   "doc": "bnsf",
   "chunks": 6,
-  "words": 1594,
+  "words": 1595,
   "kind": "wiki",
   "page": "company",
   "year": 2007,
@@ -1735,7 +1735,7 @@
  {
   "doc": "borsheims",
   "chunks": 5,
-  "words": 1367,
+  "words": 1368,
   "kind": "wiki",
   "page": "company",
   "year": 1988,
@@ -1768,7 +1768,7 @@
  {
   "doc": "business-wire",
   "chunks": 6,
-  "words": 1450,
+  "words": 1452,
   "kind": "wiki",
   "page": "company",
   "year": 2005,
@@ -1790,7 +1790,7 @@
  {
   "doc": "capital-cities-abc",
   "chunks": 6,
-  "words": 1587,
+  "words": 1588,
   "kind": "wiki",
   "page": "company",
   "year": 1977,
@@ -1822,19 +1822,19 @@
  },
  {
   "doc": "coca-cola",
-  "chunks": 6,
-  "words": 1475,
+  "chunks": 7,
+  "words": 1849,
   "kind": "wiki",
   "page": "company",
-  "year": 1988,
+  "year": 1985,
   "title": "Coca-Cola",
   "url": "",
-  "span": "1988 to 2013"
+  "span": "1985 to 2024"
  },
  {
   "doc": "cologne-re",
   "chunks": 5,
-  "words": 1315,
+  "words": 1316,
   "kind": "wiki",
   "page": "company",
   "year": 1998,
@@ -1943,8 +1943,8 @@
  },
  {
   "doc": "fannie-mae",
-  "chunks": 5,
-  "words": 1531,
+  "chunks": 6,
+  "words": 1532,
   "kind": "wiki",
   "page": "company",
   "year": 1991,
@@ -1977,7 +1977,7 @@
  {
   "doc": "firemans-fund",
   "chunks": 5,
-  "words": 1211,
+  "words": 1212,
   "kind": "wiki",
   "page": "company",
   "year": 1985,
@@ -2010,7 +2010,7 @@
  {
   "doc": "freddie-mac",
   "chunks": 7,
-  "words": 1804,
+  "words": 1805,
   "kind": "wiki",
   "page": "company",
   "year": 1988,
@@ -2031,14 +2031,14 @@
  },
  {
   "doc": "geico",
-  "chunks": 5,
-  "words": 1543,
+  "chunks": 6,
+  "words": 1655,
   "kind": "wiki",
   "page": "company",
   "year": 1977,
   "title": "GEICO",
   "url": "",
-  "span": "1977 to 2024"
+  "span": "1976 to 2024"
  },
  {
   "doc": "general-electric",
@@ -2065,7 +2065,7 @@
  {
   "doc": "general-re",
   "chunks": 5,
-  "words": 1494,
+  "words": 1495,
   "kind": "wiki",
   "page": "company",
   "year": 1998,
@@ -2075,8 +2075,8 @@
  },
  {
   "doc": "gillette",
-  "chunks": 5,
-  "words": 1547,
+  "chunks": 6,
+  "words": 1636,
   "kind": "wiki",
   "page": "company",
   "year": 1989,
@@ -2086,14 +2086,14 @@
  },
  {
   "doc": "goldman-sachs",
-  "chunks": 5,
-  "words": 1452,
+  "chunks": 6,
+  "words": 1531,
   "kind": "wiki",
   "page": "company",
   "year": 1998,
   "title": "Goldman Sachs",
   "url": "",
-  "span": "2003 to 2011"
+  "span": "2003 to 2019"
  },
  {
   "doc": "graham-newman",
@@ -2120,7 +2120,7 @@
  {
   "doc": "helzberg-diamond-shops",
   "chunks": 5,
-  "words": 1395,
+  "words": 1396,
   "kind": "wiki",
   "page": "company",
   "year": 1995,
@@ -2131,7 +2131,7 @@
  {
   "doc": "hh-brown",
   "chunks": 6,
-  "words": 1703,
+  "words": 1704,
   "kind": "wiki",
   "page": "company",
   "year": 1991,
@@ -2142,7 +2142,7 @@
  {
   "doc": "hochschild-kohn",
   "chunks": 4,
-  "words": 1220,
+  "words": 1221,
   "kind": "wiki",
   "page": "company",
   "year": 1966,
@@ -2175,7 +2175,7 @@
  {
   "doc": "ibm",
   "chunks": 6,
-  "words": 1522,
+  "words": 1586,
   "kind": "wiki",
   "page": "company",
   "year": 1977,
@@ -2252,7 +2252,7 @@
  {
   "doc": "kraft-heinz",
   "chunks": 8,
-  "words": 2165,
+  "words": 2164,
   "kind": "wiki",
   "page": "company",
   "year": 1982,
@@ -2296,7 +2296,7 @@
  {
   "doc": "mcdonalds",
   "chunks": 5,
-  "words": 1495,
+  "words": 1497,
   "kind": "wiki",
   "page": "company",
   "year": 1991,
@@ -2318,7 +2318,7 @@
  {
   "doc": "microsoft",
   "chunks": 6,
-  "words": 1475,
+  "words": 1479,
   "kind": "wiki",
   "page": "company",
   "year": 1995,
@@ -2340,7 +2340,7 @@
  {
   "doc": "mitek",
   "chunks": 6,
-  "words": 1500,
+  "words": 1502,
   "kind": "wiki",
   "page": "company",
   "year": 2001,
@@ -2351,7 +2351,7 @@
  {
   "doc": "moodys",
   "chunks": 6,
-  "words": 1648,
+  "words": 1649,
   "kind": "wiki",
   "page": "company",
   "year": 2001,
@@ -2373,7 +2373,7 @@
  {
   "doc": "national-indemnity",
   "chunks": 6,
-  "words": 1847,
+  "words": 1848,
   "kind": "wiki",
   "page": "company",
   "year": 1968,
@@ -2395,7 +2395,7 @@
  {
   "doc": "netjets",
   "chunks": 6,
-  "words": 1498,
+  "words": 1499,
   "kind": "wiki",
   "page": "company",
   "year": 1998,
@@ -2483,7 +2483,7 @@
  {
   "doc": "salomon",
   "chunks": 6,
-  "words": 1810,
+  "words": 1811,
   "kind": "wiki",
   "page": "company",
   "year": 1987,
@@ -2505,13 +2505,13 @@
  {
   "doc": "sees-candies",
   "chunks": 5,
-  "words": 1497,
+  "words": 1594,
   "kind": "wiki",
   "page": "company",
   "year": 1977,
   "title": "See's Candies",
   "url": "",
-  "span": "1977 to 2022"
+  "span": "1973 to 2022"
  },
  {
   "doc": "shaw-industries",
@@ -2571,7 +2571,7 @@
  {
   "doc": "usair",
   "chunks": 6,
-  "words": 1553,
+  "words": 1554,
   "kind": "wiki",
   "page": "company",
   "year": 1989,
@@ -2582,7 +2582,7 @@
  {
   "doc": "wal-mart",
   "chunks": 5,
-  "words": 1606,
+  "words": 1607,
   "kind": "wiki",
   "page": "company",
   "year": 1990,
@@ -2592,14 +2592,14 @@
  },
  {
   "doc": "washington-post",
-  "chunks": 5,
-  "words": 1546,
+  "chunks": 6,
+  "words": 1722,
   "kind": "wiki",
   "page": "company",
   "year": 1977,
   "title": "Washington Post",
   "url": "",
-  "span": "1977 to 2014"
+  "span": "1975 to 2014"
  },
  {
   "doc": "wells-fargo",
@@ -2637,7 +2637,7 @@
  {
   "doc": "wppss",
   "chunks": 6,
-  "words": 1524,
+  "words": 1525,
   "kind": "wiki",
   "page": "company",
   "year": 1984,
@@ -2659,7 +2659,7 @@
  {
   "doc": "ajit-jain",
   "chunks": 6,
-  "words": 1522,
+  "words": 1523,
   "kind": "wiki",
   "page": "person",
   "year": 1988,
@@ -2681,7 +2681,7 @@
  {
   "doc": "ben-bernanke",
   "chunks": 6,
-  "words": 1537,
+  "words": 1539,
   "kind": "wiki",
   "page": "person",
   "year": 2007,
@@ -2703,7 +2703,7 @@
  {
   "doc": "benjamin-graham",
   "chunks": 7,
-  "words": 1763,
+  "words": 1764,
   "kind": "wiki",
   "page": "person",
   "year": 1966,
@@ -2725,7 +2725,7 @@
  {
   "doc": "bill-gates",
   "chunks": 6,
-  "words": 1562,
+  "words": 1567,
   "kind": "wiki",
   "page": "person",
   "year": 1998,
@@ -2769,7 +2769,7 @@
  {
   "doc": "brian-moynihan",
   "chunks": 6,
-  "words": 1480,
+  "words": 1481,
   "kind": "wiki",
   "page": "person",
   "year": 2011,
@@ -2813,13 +2813,13 @@
  {
   "doc": "chuck-huggins",
   "chunks": 6,
-  "words": 1518,
+  "words": 1547,
   "kind": "wiki",
   "page": "person",
   "year": 1977,
   "title": "Chuck Huggins",
   "url": "",
-  "span": "1977 to 2007"
+  "span": "1975 to 2007"
  },
  {
   "doc": "dave-sokol",
@@ -2901,7 +2901,7 @@
  {
   "doc": "gene-abegg",
   "chunks": 6,
-  "words": 1792,
+  "words": 1793,
   "kind": "wiki",
   "page": "person",
   "year": 1971,
@@ -2956,7 +2956,7 @@
  {
   "doc": "ike-friedman",
   "chunks": 5,
-  "words": 1446,
+  "words": 1447,
   "kind": "wiki",
   "page": "person",
   "year": 1988,
@@ -2978,7 +2978,7 @@
  {
   "doc": "jack-byrne",
   "chunks": 6,
-  "words": 1475,
+  "words": 1551,
   "kind": "wiki",
   "page": "person",
   "year": 1980,
@@ -2989,7 +2989,7 @@
  {
   "doc": "jack-ringwalt",
   "chunks": 6,
-  "words": 1791,
+  "words": 1792,
   "kind": "wiki",
   "page": "person",
   "year": 1978,
@@ -3022,7 +3022,7 @@
  {
   "doc": "jim-clayton",
   "chunks": 4,
-  "words": 1101,
+  "words": 1099,
   "kind": "wiki",
   "page": "person",
   "year": 2003,
@@ -3055,7 +3055,7 @@
  {
   "doc": "john-maynard-keynes",
   "chunks": 6,
-  "words": 1589,
+  "words": 1590,
   "kind": "wiki",
   "page": "person",
   "year": 1983,
@@ -3066,7 +3066,7 @@
  {
   "doc": "jorge-paulo-lemann",
   "chunks": 5,
-  "words": 1504,
+  "words": 1505,
   "kind": "wiki",
   "page": "person",
   "year": 2012,
@@ -3077,7 +3077,7 @@
  {
   "doc": "katharine-graham",
   "chunks": 5,
-  "words": 1416,
+  "words": 1418,
   "kind": "wiki",
   "page": "person",
   "year": 1985,
@@ -3110,7 +3110,7 @@
  {
   "doc": "leo-goodwin",
   "chunks": 5,
-  "words": 1429,
+  "words": 1430,
   "kind": "wiki",
   "page": "person",
   "year": 2003,
@@ -3198,7 +3198,7 @@
  {
   "doc": "mike-goldberg",
   "chunks": 5,
-  "words": 1470,
+  "words": 1471,
   "kind": "wiki",
   "page": "person",
   "year": 1982,
@@ -3209,7 +3209,7 @@
  {
   "doc": "milt-thornton",
   "chunks": 5,
-  "words": 1517,
+  "words": 1518,
   "kind": "wiki",
   "page": "person",
   "year": 1977,
@@ -3242,7 +3242,7 @@
  {
   "doc": "phil-fisher",
   "chunks": 5,
-  "words": 1382,
+  "words": 1385,
   "kind": "wiki",
   "page": "person",
   "year": 1979,
@@ -3253,7 +3253,7 @@
  {
   "doc": "phil-liesche",
   "chunks": 6,
-  "words": 1792,
+  "words": 1795,
   "kind": "wiki",
   "page": "person",
   "year": 1971,
@@ -3264,7 +3264,7 @@
  {
   "doc": "ralph-schey",
   "chunks": 6,
-  "words": 1574,
+  "words": 1575,
   "kind": "wiki",
   "page": "person",
   "year": 1985,
@@ -3330,7 +3330,7 @@
  {
   "doc": "seth-schofield",
   "chunks": 5,
-  "words": 1368,
+  "words": 1369,
   "kind": "wiki",
   "page": "person",
   "year": 1990,
@@ -3341,13 +3341,13 @@
  {
   "doc": "stan-lipsey",
   "chunks": 5,
-  "words": 1337,
+  "words": 1370,
   "kind": "wiki",
   "page": "person",
   "year": 1982,
   "title": "Stan Lipsey",
   "url": "",
-  "span": "1982 to 2012"
+  "span": "1973 to 2012"
  },
  {
   "doc": "stephen-wolf",
@@ -3374,7 +3374,7 @@
  {
   "doc": "tad-montross",
   "chunks": 6,
-  "words": 1552,
+  "words": 1553,
   "kind": "wiki",
   "page": "person",
   "year": 2000,
@@ -3385,7 +3385,7 @@
  {
   "doc": "ted-weschler",
   "chunks": 6,
-  "words": 1449,
+  "words": 1451,
   "kind": "wiki",
   "page": "person",
   "year": 2011,
@@ -3429,7 +3429,7 @@
  {
   "doc": "walter-schloss",
   "chunks": 8,
-  "words": 1812,
+  "words": 1814,
   "kind": "wiki",
   "page": "person",
   "year": 1984,
@@ -3472,14 +3472,14 @@
  },
  {
   "doc": "1972-sees-candies-purchase",
-  "chunks": 5,
-  "words": 1538,
+  "chunks": 6,
+  "words": 1639,
   "kind": "wiki",
   "page": "decision",
   "year": 1972,
   "title": "See's Candies purchase",
   "url": "",
-  "span": "1977 to 2020"
+  "span": "1973 to 2020"
  },
  {
   "doc": "1973-washington-post-purchase",
@@ -3495,13 +3495,13 @@
  {
   "doc": "1976-geico-purchase",
   "chunks": 6,
-  "words": 1619,
+  "words": 1651,
   "kind": "wiki",
   "page": "decision",
   "year": 1976,
   "title": "GEICO stake rebuilt after near-bankruptcy",
   "url": "",
-  "span": "1977 to 2018"
+  "span": "1976 to 2018"
  },
  {
   "doc": "1983-nebraska-furniture-mart-purchase",
@@ -3527,19 +3527,19 @@
  },
  {
   "doc": "1985-textile-closure",
-  "chunks": 5,
-  "words": 1519,
+  "chunks": 6,
+  "words": 1683,
   "kind": "wiki",
   "page": "decision",
   "year": 1985,
   "title": "Textile business closure",
   "url": "",
-  "span": "1977 to 2022"
+  "span": "1971 to 2022"
  },
  {
   "doc": "1987-salomon-preferred",
-  "chunks": 6,
-  "words": 1663,
+  "chunks": 7,
+  "words": 1811,
   "kind": "wiki",
   "page": "decision",
   "year": 1987,
@@ -3550,18 +3550,18 @@
  {
   "doc": "1988-coca-cola-purchase",
   "chunks": 5,
-  "words": 1630,
+  "words": 1522,
   "kind": "wiki",
   "page": "decision",
   "year": 1988,
   "title": "Coca-Cola purchase",
   "url": "",
-  "span": "1988 to 2013"
+  "span": "1985 to 2023"
  },
  {
   "doc": "1989-usair-preferred",
-  "chunks": 5,
-  "words": 1477,
+  "chunks": 6,
+  "words": 1606,
   "kind": "wiki",
   "page": "decision",
   "year": 1989,
@@ -3594,7 +3594,7 @@
  {
   "doc": "1995-geico-full-purchase",
   "chunks": 5,
-  "words": 1513,
+  "words": 1514,
   "kind": "wiki",
   "page": "decision",
   "year": 1995,
@@ -3671,7 +3671,7 @@
  {
   "doc": "2008-goldman-sachs-preferred",
   "chunks": 8,
-  "words": 2021,
+  "words": 2022,
   "kind": "wiki",
   "page": "decision",
   "year": 2008,
@@ -3682,7 +3682,7 @@
  {
   "doc": "2009-bnsf-acquisition",
   "chunks": 6,
-  "words": 1676,
+  "words": 1678,
   "kind": "wiki",
   "page": "decision",
   "year": 2009,
@@ -3704,7 +3704,7 @@
  {
   "doc": "2011-ibm-purchase",
   "chunks": 5,
-  "words": 1485,
+  "words": 1486,
   "kind": "wiki",
   "page": "decision",
   "year": 2011,
@@ -3770,18 +3770,18 @@
  {
   "doc": "2020-berkshire-share-repurchases",
   "chunks": 5,
-  "words": 1582,
+  "words": 1611,
   "kind": "wiki",
   "page": "decision",
   "year": 2020,
   "title": "Berkshire share repurchases",
   "url": "",
-  "span": "1999 to 2023"
+  "span": "1972 to 2023"
  },
  {
   "doc": "2025-greg-abel-succession",
   "chunks": 5,
-  "words": 1506,
+  "words": 1518,
   "kind": "wiki",
   "page": "decision",
   "year": 2025,
@@ -3792,7 +3792,7 @@
  {
   "doc": "decisions-in-order",
   "chunks": 7,
-  "words": 2034,
+  "words": 2035,
   "kind": "wiki",
   "page": "synthesis",
   "year": 0,
@@ -3803,7 +3803,7 @@
  {
   "doc": "timeline-life-and-decisions",
   "chunks": 10,
-  "words": 2874,
+  "words": 2906,
   "kind": "wiki",
   "page": "synthesis",
   "year": 0,
@@ -3813,8 +3813,8 @@
  },
  {
   "doc": "overview",
-  "chunks": 8,
-  "words": 2223,
+  "chunks": 9,
+  "words": 2376,
   "kind": "wiki",
   "page": "overview",
   "year": 0,
