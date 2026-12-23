@@ -4,8 +4,9 @@ that speaks the Model Context Protocol (Claude Desktop, Claude Code, Cursor, Che
     python server.py            (stdio transport; no packages to install, Python 3.9+)
 
 Tools
-    search_buffett_corpus   full-text search over the public passages (letters, Munger's Wesco letters, compiled
-                            wiki pages and, where the copy holds them, talks, essays, interviews, meeting notes)
+    search_buffett_corpus   search over the public passages (letters, Munger's Wesco letters, compiled wiki pages
+                            and, where the copy holds them, talks, essays, interviews, meeting notes). mode "bm25"
+                            (the default) needs nothing; "dense" and "hybrid" need the vector store (README, rag/)
     read_wiki_page          one compiled wiki page, whole
     buffett_voice_guide     the guide to his principles and manner, and the citing rules the book answers by
 Prompt
@@ -67,11 +68,13 @@ class Index:
         self.avg = total / max(1, self.n)
         self.idf = {t: math.log(1 + (self.n - d + 0.5) / (d + 0.5)) for t, d in df.items()}
         self.by_id = {c["id"]: c for c in chunks}
+        self.pos = {c["id"]: i for i, c in enumerate(chunks)}
         self.by_doc = {}
         for c in chunks:
             self.by_doc.setdefault(c["doc"], []).append(c)
 
-    def search(self, query, limit=6, year_from=None, year_to=None, kind=None):
+    def rank(self, query, year_from=None, year_to=None, kind=None):
+        """Every passage that matches, as (score, position) best first, before the per-document limits of pick()."""
         k1, b = 1.4, 0.75
         scores = {}
         for t in set(tokenize(query)):
@@ -93,6 +96,18 @@ class Index:
             bonus = 1.15 if c.get("kind") in ("letter", "talk", "essay") else 1.05 if c.get("kind") == "timeline" else 1.0
             hits.append((s * bonus, i))
         hits.sort(key=lambda h: -h[0])
+        return hits
+
+    def keep(self, chunk, year_from=None, year_to=None, kind=None):
+        """The same filters rank() applies, for rankings that come from elsewhere (the vector store)."""
+        if year_from is not None and not (isinstance(chunk.get("year"), int) and chunk["year"] >= year_from):
+            return False
+        if year_to is not None and not (isinstance(chunk.get("year"), int) and chunk["year"] <= year_to):
+            return False
+        return not kind or chunk.get("kind") == kind
+
+    def pick(self, hits, limit=6, kind=None):
+        """From a ranking, at most two passages per document and, unless a kind is asked for, at most half wiki."""
         per_doc, out, n_wiki = {}, [], 0
         max_wiki = float("inf") if kind else math.ceil(limit / 2)
         for s, i in hits:
@@ -109,13 +124,20 @@ class Index:
                 break
         return out
 
+    def search(self, query, limit=6, year_from=None, year_to=None, kind=None):
+        return self.pick(self.rank(query, year_from, year_to, kind), limit, kind)
+
+def corpus_file():
+    path = ROOT / "corpus" / "chunks.public.jsonl"
+    if not path.exists():                 # a packaged copy of the book carries the passages under this name
+        path = ROOT / "corpus" / "chunks.jsonl.txt"
+    return path
+
 _index = None
 def index():
     global _index
     if _index is None:
-        path = ROOT / "corpus" / "chunks.public.jsonl"
-        if not path.exists():             # a packaged copy of the book carries the passages under this name
-            path = ROOT / "corpus" / "chunks.jsonl.txt"
+        path = corpus_file()
         with open(path, encoding="utf-8", newline="\n") as f:   # split on \n only: passages hold other line-break characters
             _index = Index([json.loads(line) for line in f if line.strip()])
     return _index
@@ -153,7 +175,8 @@ TOOLS = [
          "query": {"type": "string", "description": "English keywords or a short phrase"},
          "year_from": {"type": "integer", "description": "Optional. Only passages from this year on"},
          "year_to": {"type": "integer", "description": "Optional. Only passages up to this year"},
-         "kind": {"type": "string", "description": "Optional. One of letter, talk, essay, interview, notes, munger, wiki; a copy may hold only some of these"}},
+         "kind": {"type": "string", "description": "Optional. One of letter, talk, essay, interview, notes, munger, wiki; a copy may hold only some of these"},
+         "mode": {"type": "string", "enum": ["bm25", "dense", "hybrid"], "description": "Optional. bm25 (default): keyword search, no setup. dense: embedding search in the pgvector store. hybrid: both, merged by reciprocal rank fusion. dense and hybrid need the vector store built (see README)"}},
          "required": ["query"]}},
     {"name": "read_wiki_page",
      "description": "Return one compiled wiki page whole, as passages with ids. Pages exist for companies, people, ideas, decisions and syntheses (for example 'coca-cola', 'charlie-munger', 'float', '1988-coca-cola-purchase', 'decisions-in-order', 'overview'). Compiled by a model from the documents: cite for sequence and numbers, never quote as his words.",
@@ -170,8 +193,21 @@ def call_tool(name, args):
         if not q.strip():
             return {"results": [], "note": "empty query"}
         yf, yt, kind = args.get("year_from"), args.get("year_to"), args.get("kind")
-        hits = idx.search(q, 6, yf if isinstance(yf, int) else None, yt if isinstance(yt, int) else None, kind if isinstance(kind, str) and kind else None)
-        return {"results": [passage(c, s) for s, c in hits]}
+        yf, yt = (yf if isinstance(yf, int) else None), (yt if isinstance(yt, int) else None)
+        kind = kind if isinstance(kind, str) and kind else None
+        mode = args.get("mode") or "bm25"
+        if mode == "bm25":
+            hits = idx.search(q, 6, yf, yt, kind)
+            return {"results": [passage(c, s) for s, c in hits]}
+        if mode not in ("dense", "hybrid"):
+            return {"error": "mode must be bm25, dense or hybrid"}
+        try:
+            sys.path.insert(0, str(ROOT))
+            from rag import retrieve      # imported only here, so bm25 needs no packages
+            ranked = retrieve.ranked(idx, corpus_file(), q, mode, year_from=yf, year_to=yt, kind=kind)
+        except Exception as e:            # the packages, the store or a stale build: say which, and that bm25 still works
+            return {"error": "%s search is not available: %s. Build the vector store (README, Vector search) or use mode bm25." % (mode, e)}
+        return {"mode": mode, "results": [passage(c, s) for s, c in idx.pick(ranked, 6, kind)]}
     if name == "read_wiki_page":
         slug = re.sub(r"^\[\[|\]\]$", "", str(args.get("slug", "")).strip().lower())
         cs = idx.by_doc.get(slug)
@@ -239,6 +275,7 @@ def cli(argv):
     ap.add_argument("--kind", help="with --search: letter, munger or wiki (and talk, essay, interview, notes where the copy holds them)")
     ap.add_argument("--year-from", type=int, help="with --search: only passages from this year on")
     ap.add_argument("--year-to", type=int, help="with --search: only passages up to this year")
+    ap.add_argument("--mode", choices=["bm25", "dense", "hybrid"], default="bm25", help="with --search: bm25 (default), or dense / hybrid once the vector store is built")
     ap.add_argument("--page", metavar="SLUG", help="print one wiki page whole, for example coca-cola")
     ap.add_argument("--guide", action="store_true", help="print the guide and the rules for answering")
     a = ap.parse_args(argv)
@@ -248,7 +285,7 @@ def cli(argv):
     elif a.page:
         print(json.dumps(call_tool("read_wiki_page", {"slug": a.page}), ensure_ascii=False, indent=1))
     elif a.search:
-        print(json.dumps(call_tool("search_buffett_corpus", {"query": a.search, "kind": a.kind, "year_from": a.year_from, "year_to": a.year_to}), ensure_ascii=False, indent=1))
+        print(json.dumps(call_tool("search_buffett_corpus", {"query": a.search, "kind": a.kind, "year_from": a.year_from, "year_to": a.year_to, "mode": a.mode}), ensure_ascii=False, indent=1))
     else:
         ap.print_help()
 

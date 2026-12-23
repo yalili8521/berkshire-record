@@ -1,2 +1,6 @@
 .letters-cache/
 __pycache__/
+.venv/
+.pgdata/
+pg/node_modules/
+eval/runs/
