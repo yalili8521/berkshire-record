@@ -139,7 +139,9 @@ Building takes a few minutes on a laptop CPU. To use the letters in full, run `f
 
 [`eval/`](eval/README.md) measures BM25, dense and hybrid retrieval on 100 questions, each labeled with the letter passage that answers it. The labels come from the record (the wiki's quotations, checked word for word against the passage they cite), the questions were written blind to the corpus and to every retriever, and the metrics and pass bars were committed before the first scored run.
 
-Results are in [eval/README.md](eval/README.md#results).
+In short, with the letters in full: hybrid and BM25 are level at the top of the list (MRR@10 0.417 and 0.416), hybrid reaches further down (the answer passage in its top 100 for 93 questions against 86), and dense search alone trails (MRR@10 0.325). Neither dense nor hybrid passed the bar for beating BM25, and the HNSW index at its default search breadth missed the 95% bar for matching an exact scan (92.1%; 99.1% at the breadth the rankings use). The first run had a bug that made dense search scan the table instead of using the index; it was fixed and both runs are reported. Full results: [eval/README.md](eval/README.md#results).
+
+The website keeps the keyword index: it runs in the browser with no server, and on these questions vector search did not beat it.
 
 ## Rights
 

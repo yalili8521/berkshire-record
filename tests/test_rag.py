@@ -73,9 +73,8 @@ if live:
     store.search(c, probe, 100, kind="letter")      # leaves the session settings of an index search in place
     plan = " ".join(r[0] for r in c.run("EXPLAIN SELECT id FROM %s WHERE kind = 'letter' ORDER BY embedding <=> CAST('%s' AS vector) LIMIT 100" % (store.TABLE, store.vec(probe))))
     check("a filtered top-100 query uses the HNSW index", "%s_hnsw" % store.TABLE in plan)
-    tuples = c.run("SELECT reltuples FROM pg_class WHERE relname = :t", t=store.TABLE)[0][0]
-    rows = c.run("SELECT count(*) FROM %s" % store.TABLE)[0][0]
-    check("table statistics are current", tuples == rows, "planner thinks %s rows, table has %s" % (tuples, rows))
+    stats = c.run("SELECT count(*) FROM pg_stats WHERE tablename = :t AND attname IN ('kind', 'year')", t=store.TABLE)[0][0]
+    check("column statistics exist for the filters (ANALYZE ran)", stats == 2, "%s of 2 columns" % stats)
     c.close()
 
 print("all passed" if not fails else "FAILED: " + ", ".join(fails))

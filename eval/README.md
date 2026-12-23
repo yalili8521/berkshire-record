@@ -63,3 +63,45 @@ python eval/run_eval.py
 ```
 
 `make_pool.py` rebuilds `candidates.jsonl` from scratch (same seed, same 100) in a filled copy.
+
+## Results
+
+Added after the runs, on 2026-12-23. Two runs were scored; the second is the one that counts.
+
+**Run 1 had a bug.** After loading, PostgreSQL had no column statistics, estimated that 17 letter rows matched `kind = letter`, and answered every letters-only dense query with an exact scan instead of the HNSW index. So run 1's dense ranking was an exact nearest-neighbour search, and bar P4 compared an exact scan with an exact scan (overlap 1.000), which tested nothing. The fix (commit e61981d): the build runs `ANALYZE` after creating the index, and an index search switches the table scan off and uses pgvector's iterative scan so a filtered query still returns all its rows. A test now checks that a filtered top-100 query's plan uses the index. Nothing else changed between the runs: same questions, model, embeddings, K, depth and `ef_search`. Run 1 is kept in `results-*-run1.json`.
+
+### Run 2, filled corpus (primary)
+
+Letters only, 100 questions, `results-filled.json`:
+
+| System | recall@1 | recall@5 | recall@10 | recall@100 | MRR@10 | letter hit@5 | all kinds hit@5 | median ms |
+|---|---|---|---|---|---|---|---|---|
+| bm25 | 0.33 | 0.54 | 0.64 | 0.86 | 0.416 | 0.67 | 0.60 | 7.5 |
+| dense | 0.23 | 0.47 | 0.56 | 0.84 | 0.325 | 0.56 | 0.55 | 28.8 |
+| hybrid | 0.30 | 0.58 | 0.69 | 0.93 | 0.417 | 0.68 | 0.69 | 36.9 |
+
+Paired bootstrap, 95% intervals:
+
+| Difference | MRR@10 | recall@10 |
+|---|---|---|
+| hybrid minus bm25 | +0.001 (−0.064 to +0.064) | +0.05 (−0.03 to +0.14) |
+| dense minus bm25 | −0.091 (−0.186 to +0.002) | −0.08 (−0.19 to +0.04) |
+
+| Bar | Result |
+|---|---|
+| P1 every system returns 10 or more letter passages for every question | **Pass** |
+| P2 hybrid beats bm25 on MRR@10 | **Miss**: the two are level (0.417 and 0.416) |
+| P3 dense beats bm25 on MRR@10 | **Miss**: dense is lower (0.325) |
+| P4 HNSW top 10 overlaps an exact scan by 0.95 or more | **Miss**: 0.921 |
+
+### Run 2, as cloned
+
+Letters only, `results-as-cloned.json`. As expected, dense search over the openings alone is far behind: MRR@10 bm25 0.415, dense 0.201, hybrid 0.301; recall@10 0.64, 0.32, 0.52. Hybrid is worse than bm25 here (MRR@10 −0.114, interval −0.206 to −0.022). HNSW against exact top 10: 0.723. Without the letters' text, use bm25.
+
+### What the numbers say
+
+- On these questions the keyword index is hard to beat. The questions name companies, people and years, and in both corpus states BM25 counts every word of every letter passage. A small general-purpose embedding model (33 million parameters) does not find the exact passage as often.
+- Hybrid does not change the top of the list, but it reaches further down: the labeled passage is in its top 100 for 93 questions against 86 for bm25, and in its top 10 for 12 questions where bm25 missed it, against 7 the other way. These counts are descriptive; no bar was set on them, so they are not tested claims.
+- Over all kinds, where the wiki passage that quotes the letter also counts, hybrid finds a correct passage in the top 5 for 69 questions, bm25 for 60. Also descriptive.
+- The HNSW index at the setting P4 used (`ef_search` 40, the setting a 10-result query got) found 92.1% of an exact scan's top 10. Not pre-registered, measured after the miss (`hnsw_ef_sweep.py`, `hnsw-ef-sweep.json`): 96.5% at `ef_search` 100, 99.1% at 200 (the setting of the depth-100 rankings scored above), 99.9% at 400.
+- Every query is fast at this size: median 7.5 ms bm25, 28.8 ms dense (most of it embedding the question on the CPU), 36.9 ms hybrid.
