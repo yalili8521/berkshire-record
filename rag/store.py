@@ -61,6 +61,9 @@ def insert(conn, rows, batch=100):
 
 def index(conn):
     conn.run("CREATE INDEX %s_hnsw ON %s USING hnsw (embedding vector_cosine_ops)" % (TABLE, TABLE))
+    # Without statistics the planner guesses a filtered query matches a handful of rows and scans the table instead
+    # of using the index (found in the first evaluation run, see eval/README.md).
+    conn.run("ANALYZE %s" % TABLE)
 
 
 def set_info(conn, info):
@@ -84,14 +87,21 @@ def where(year_from=None, year_to=None, kind=None):
 
 
 def search(conn, query_vec, k=100, year_from=None, year_to=None, kind=None, exact=False):
-    """Nearest passages by cosine distance, as (similarity, id). exact=True scans every row instead of the HNSW
-    index; the evaluation uses it to measure what the approximate index loses."""
+    """Nearest passages by cosine distance, as (similarity, id).
+
+    Default: through the HNSW index. The table scan is switched off for the query, so the planner cannot quietly
+    fall back to an exact scan, and pgvector's iterative scan keeps reading the index until a filtered query has
+    its k rows (plain HNSW filters after the search and can come back short). exact=True scans every row instead;
+    the evaluation uses it to measure what the approximate index loses."""
     w, params = where(year_from, year_to, kind)
     if exact:
         conn.run("SET enable_indexscan = off")
+        conn.run("SET enable_seqscan = on")
     else:
         conn.run("SET enable_indexscan = on")
+        conn.run("SET enable_seqscan = off")
         conn.run("SET hnsw.ef_search = %d" % max(40, min(1000, 2 * k)))
+        conn.run("SET hnsw.iterative_scan = strict_order")
     params["q"] = vec(query_vec)
     rows = conn.run("SELECT id, 1 - (embedding <=> CAST(:q AS vector)) FROM %s%s ORDER BY embedding <=> CAST(:q AS vector) LIMIT %d"
                     % (TABLE, w, int(k)), **params)

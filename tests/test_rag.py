@@ -48,10 +48,12 @@ check("unknown mode refused", "error" in r, r.get("error", ""))
 r = call({"query": "float"})
 check("bm25 response unchanged", set(r) == {"results"} and len(r["results"]) == 6)
 
-# end to end, only when the store is reachable and was built from this corpus file
+# end to end, only when the store is reachable and was built from this corpus file. The local PGlite server takes
+# one client at a time, so this connection is closed before each MCP server run and opened again after.
 try:
     c = store.connect()
     retrieve.check_fresh(c, server.corpus_file())
+    c.close()
     live = True
 except Exception as e:
     live = False
@@ -63,11 +65,18 @@ if live:
         check(mode + " via MCP", r.get("mode") == mode and len(ids) == 6, ", ".join(ids) or r.get("error", ""))
         r = call({"query": "Mr. Market parable", "mode": mode, "kind": "letter", "year_to": 1990})
         check(mode + " filters", r.get("results") and all(x["kind"] == "letter" and x["year"] <= 1990 for x in r["results"]))
-    hnsw = [pid for _, pid in store.search(c, [1.0] + [0.0] * 383, 10)]
-    exact = [pid for _, pid in store.search(c, [1.0] + [0.0] * 383, 10, exact=True)]
-    check("index and exact scan both answer", len(hnsw) == 10 and len(exact) == 10)
-    plan = "\n".join(r[0] for r in c.run("EXPLAIN SELECT id FROM %s ORDER BY embedding <=> CAST('%s' AS vector) LIMIT 10" % (store.TABLE, store.vec([1.0] + [0.0] * 383))))
-    check("query plan uses the HNSW index", "hnsw" in plan.lower(), plan.splitlines()[1].strip() if len(plan.splitlines()) > 1 else plan)
+    c = store.connect()
+    probe = [1.0] + [0.0] * 383
+    hnsw = [pid for _, pid in store.search(c, probe, 100, kind="letter")]
+    exact = [pid for _, pid in store.search(c, probe, 100, kind="letter", exact=True)]
+    check("filtered index search returns all 100 rows", len(hnsw) == 100 and len(exact) == 100, "%d and %d" % (len(hnsw), len(exact)))
+    store.search(c, probe, 100, kind="letter")      # leaves the session settings of an index search in place
+    plan = " ".join(r[0] for r in c.run("EXPLAIN SELECT id FROM %s WHERE kind = 'letter' ORDER BY embedding <=> CAST('%s' AS vector) LIMIT 100" % (store.TABLE, store.vec(probe))))
+    check("a filtered top-100 query uses the HNSW index", "%s_hnsw" % store.TABLE in plan)
+    tuples = c.run("SELECT reltuples FROM pg_class WHERE relname = :t", t=store.TABLE)[0][0]
+    rows = c.run("SELECT count(*) FROM %s" % store.TABLE)[0][0]
+    check("table statistics are current", tuples == rows, "planner thinks %s rows, table has %s" % (tuples, rows))
+    c.close()
 
 print("all passed" if not fails else "FAILED: " + ", ".join(fails))
 sys.exit(1 if fails else 0)

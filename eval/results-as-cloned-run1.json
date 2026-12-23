@@ -1,0 +1,4978 @@
+{
+ "corpus_state": "as-cloned",
+ "corpus_file": "chunks.jsonl.txt",
+ "corpus_sha256": "e61645eabceea8e8f5aeb2866329bcb986a4599d34e5879db14cd1951736498c",
+ "model": "BAAI/bge-small-en-v1.5",
+ "questions": 100,
+ "depth": 100,
+ "rrf_k": 60,
+ "summary": {
+  "bm25": {
+   "recall@1": 0.33,
+   "recall@5": 0.53,
+   "recall@10": 0.64,
+   "recall@100": 0.86,
+   "mrr@10": 0.415,
+   "letter_hit@5": 0.67,
+   "all_kinds_hit@5": 0.6,
+   "median_ms": 7.2
+  },
+  "dense": {
+   "recall@1": 0.15,
+   "recall@5": 0.27,
+   "recall@10": 0.32,
+   "recall@100": 0.47,
+   "mrr@10": 0.201,
+   "letter_hit@5": 0.46,
+   "all_kinds_hit@5": 0.53,
+   "median_ms": 28.5
+  },
+  "hybrid": {
+   "recall@1": 0.2,
+   "recall@5": 0.4,
+   "recall@10": 0.51,
+   "recall@100": 0.85,
+   "mrr@10": 0.295,
+   "letter_hit@5": 0.61,
+   "all_kinds_hit@5": 0.67,
+   "median_ms": 37.2
+  }
+ },
+ "paired_bootstrap": {
+  "dense - bm25": {
+   "mrr@10 diff": -0.214,
+   "mrr@10 95% interval": [
+    -0.3188,
+    -0.1086
+   ],
+   "recall@10 diff": -0.32,
+   "recall@10 95% interval": [
+    -0.44,
+    -0.2
+   ]
+  },
+  "hybrid - bm25": {
+   "mrr@10 diff": -0.12,
+   "mrr@10 95% interval": [
+    -0.2139,
+    -0.0277
+   ],
+   "recall@10 diff": -0.13,
+   "recall@10 95% interval": [
+    -0.24,
+    -0.02
+   ]
+  }
+ },
+ "hnsw_exact_overlap@10": 1.0,
+ "min_letter_passages_returned": 100,
+ "pass_bars": {
+  "P1 every question gets 10 or more letter passages from every system": true,
+  "P2 hybrid beats BM25 on MRR@10 (interval above zero)": false,
+  "P3 dense beats BM25 on MRR@10 (interval above zero)": false,
+  "P4 HNSW top 10 matches an exact scan, mean overlap 0.95 or more": true
+ },
+ "run_at": "2026-12-23T13:45:57",
+ "per_question": [
+  {
+   "qid": "q001",
+   "gold": "letter-1977#4",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 6,
+    "rr10": 0.16666666666666666,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1979#9",
+     "letter-1982#13",
+     "letter-1978#5",
+     "letter-1980#17",
+     "letter-1990#45"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1993#14",
+     "letter-1986#9",
+     "letter-1987#2",
+     "letter-2006#27",
+     "letter-1997#13"
+    ]
+   },
+   "hybrid": {
+    "rank": 15,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1997#12",
+     "letter-2009#26",
+     "letter-2019#21",
+     "letter-1979#18",
+     "letter-1979#9"
+    ]
+   }
+  },
+  {
+   "qid": "q002",
+   "gold": "letter-1978#10",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 12,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1977#1",
+     "letter-1978#4",
+     "letter-1984#36",
+     "letter-2023#19",
+     "letter-1982#13"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1987#8",
+     "letter-1995#13",
+     "letter-2002#14",
+     "letter-1978#3",
+     "letter-1980#7"
+    ]
+   },
+   "hybrid": {
+    "rank": 30,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1985#1",
+     "letter-1977#1",
+     "letter-2000#25",
+     "letter-1995#13",
+     "letter-1994#16"
+    ]
+   }
+  },
+  {
+   "qid": "q003",
+   "gold": "letter-1978#5",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1978#5",
+     "letter-1980#17",
+     "letter-1977#4",
+     "letter-1979#8",
+     "letter-1982#13"
+    ]
+   },
+   "dense": {
+    "rank": 11,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1978#3",
+     "letter-2001#24",
+     "letter-1977#3",
+     "letter-1977#2",
+     "letter-1987#15"
+    ]
+   },
+   "hybrid": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1977#2",
+     "letter-1978#5",
+     "letter-1993#14",
+     "letter-2009#7",
+     "letter-1979#9"
+    ]
+   }
+  },
+  {
+   "qid": "q004",
+   "gold": "letter-1979#19",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2015#44",
+     "letter-1988#2",
+     "letter-1988#17",
+     "letter-2012#37",
+     "letter-2004#7"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1998#8",
+     "letter-2005#21",
+     "letter-2009#20",
+     "letter-2014#61",
+     "letter-1993#14"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2012#41",
+     "letter-2014#61",
+     "letter-2009#20",
+     "letter-2016#46",
+     "letter-1989#31"
+    ]
+   }
+  },
+  {
+   "qid": "q005",
+   "gold": "letter-1979#3",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1987#12",
+     "letter-1979#3",
+     "letter-1993#19",
+     "letter-1984#36",
+     "letter-1993#20"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2001#21",
+     "letter-1996#13",
+     "letter-2004#14",
+     "letter-1983#31",
+     "letter-1979#14"
+    ]
+   },
+   "hybrid": {
+    "rank": 13,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1980#5",
+     "letter-1979#14",
+     "letter-2014#9",
+     "letter-1988#14",
+     "letter-1997#4"
+    ]
+   }
+  },
+  {
+   "qid": "q006",
+   "gold": "letter-1980#10",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1996#23",
+     "letter-1987#26",
+     "letter-2001#25",
+     "letter-1994#20",
+     "letter-1996#13"
+    ]
+   },
+   "dense": {
+    "rank": 15,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1998#6",
+     "letter-2024#4",
+     "letter-2002#2",
+     "letter-1987#30",
+     "letter-2024#3"
+    ]
+   },
+   "hybrid": {
+    "rank": 45,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1984#17",
+     "letter-2003#20",
+     "letter-1983#5",
+     "letter-1980#12",
+     "letter-1983#20"
+    ]
+   }
+  },
+  {
+   "qid": "q007",
+   "gold": "letter-1980#19",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1980#19",
+     "letter-2002#5",
+     "letter-2019#8",
+     "letter-2016#10",
+     "letter-2007#20"
+    ]
+   },
+   "dense": {
+    "rank": 97,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2014#54",
+     "letter-2014#39",
+     "letter-1980#3",
+     "letter-1980#7",
+     "letter-1989#29"
+    ]
+   },
+   "hybrid": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1980#0",
+     "letter-1980#7",
+     "letter-1983#28",
+     "letter-1980#19",
+     "letter-2009#17"
+    ]
+   }
+  },
+  {
+   "qid": "q008",
+   "gold": "letter-1980#2",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2019#4",
+     "letter-1994#14",
+     "letter-1989#6",
+     "letter-1989#2",
+     "letter-2020#1"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2006#25",
+     "letter-1992#1",
+     "letter-2004#24",
+     "letter-2019#5",
+     "letter-2017#14"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1989#2",
+     "letter-2017#14",
+     "letter-1980#7",
+     "letter-1993#7",
+     "letter-2000#1"
+    ]
+   }
+  },
+  {
+   "qid": "q009",
+   "gold": "letter-1980#21",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 16,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1977#8",
+     "letter-1978#11",
+     "letter-1978#12",
+     "letter-1979#15",
+     "letter-1980#20"
+    ]
+   },
+   "dense": {
+    "rank": 19,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1979#15",
+     "letter-2005#5",
+     "letter-1993#29",
+     "letter-1997#21",
+     "letter-2005#13"
+    ]
+   },
+   "hybrid": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1979#15",
+     "letter-1978#12",
+     "letter-1980#21",
+     "letter-1971#2",
+     "letter-1986#24"
+    ]
+   }
+  },
+  {
+   "qid": "q010",
+   "gold": "letter-1981#8",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1981#8",
+     "letter-1984#29",
+     "letter-1989#22",
+     "letter-1987#26",
+     "letter-2006#33"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1981#8",
+     "letter-1988#14",
+     "letter-1998#21",
+     "letter-1986#25",
+     "letter-2013#26"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1981#8",
+     "letter-1989#28",
+     "letter-1987#26",
+     "letter-1984#30",
+     "letter-1981#5"
+    ]
+   }
+  },
+  {
+   "qid": "q011",
+   "gold": "letter-1982#17",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1982#17",
+     "letter-2008#6",
+     "letter-2015#6",
+     "letter-1994#8",
+     "letter-1988#27"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1992#19",
+     "letter-2003#8",
+     "letter-2006#9",
+     "letter-2007#26",
+     "letter-2014#49"
+    ]
+   },
+   "hybrid": {
+    "rank": 12,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1992#19",
+     "letter-1986#34",
+     "letter-1999#21",
+     "letter-2008#6",
+     "letter-2006#28"
+    ]
+   }
+  },
+  {
+   "qid": "q012",
+   "gold": "letter-1982#9",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 80,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2002#22",
+     "letter-1990#34",
+     "letter-1991#14",
+     "letter-2000#31",
+     "letter-1990#13"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2016#23",
+     "letter-1999#7",
+     "letter-1978#6",
+     "letter-1996#12",
+     "letter-2001#16"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2002#22",
+     "letter-1974#0",
+     "letter-1979#10",
+     "letter-2000#31",
+     "letter-1986#29"
+    ]
+   }
+  },
+  {
+   "qid": "q013",
+   "gold": "letter-1983#27",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1983#29",
+     "letter-2010#1",
+     "letter-1983#27",
+     "letter-1983#26",
+     "letter-2014#22"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1983#32",
+     "letter-1983#29",
+     "letter-2012#10",
+     "letter-2013#14",
+     "letter-2013#11"
+    ]
+   },
+   "hybrid": {
+    "rank": 22,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1983#29",
+     "letter-1983#32",
+     "letter-1983#26",
+     "letter-2012#10",
+     "letter-2011#13"
+    ]
+   }
+  },
+  {
+   "qid": "q014",
+   "gold": "letter-1983#31",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1999#20",
+     "letter-1984#28",
+     "letter-2007#9",
+     "letter-1983#31",
+     "letter-2003#25"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1983#31",
+     "letter-2007#9",
+     "letter-1980#20",
+     "letter-2015#28",
+     "letter-1999#9"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1983#31",
+     "letter-2007#9",
+     "letter-1999#20",
+     "letter-1980#20",
+     "letter-1980#5"
+    ]
+   }
+  },
+  {
+   "qid": "q015",
+   "gold": "letter-1983#5",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1983#5",
+     "letter-1983#4",
+     "letter-1983#3",
+     "letter-1986#7",
+     "letter-1992#26"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1983#4",
+     "letter-1990#8",
+     "letter-2003#37",
+     "letter-2006#40",
+     "letter-2000#37"
+    ]
+   },
+   "hybrid": {
+    "rank": 31,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1983#4",
+     "letter-1984#6",
+     "letter-1988#8",
+     "letter-1990#8",
+     "letter-2009#16"
+    ]
+   }
+  },
+  {
+   "qid": "q016",
+   "gold": "letter-1984#0",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2000#23",
+     "letter-1982#4",
+     "letter-2011#17",
+     "letter-1983#0",
+     "letter-2006#35"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2006#27",
+     "letter-1989#25",
+     "letter-2024#3",
+     "letter-2017#12",
+     "letter-1992#8"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2006#35",
+     "letter-2014#53",
+     "letter-1988#1",
+     "letter-2006#27",
+     "letter-2000#23"
+    ]
+   }
+  },
+  {
+   "qid": "q017",
+   "gold": "letter-1984#27",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1983#29",
+     "letter-1999#27",
+     "letter-2012#8",
+     "letter-1981#6",
+     "letter-1974#6"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2013#26",
+     "letter-2019#14",
+     "letter-1988#13",
+     "letter-1983#31",
+     "letter-1994#18"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1981#6",
+     "letter-1988#13",
+     "letter-1985#21",
+     "letter-2014#53",
+     "letter-1980#5"
+    ]
+   }
+  },
+  {
+   "qid": "q018",
+   "gold": "letter-1984#29",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2008#31",
+     "letter-2012#34",
+     "letter-1992#28",
+     "letter-2006#35",
+     "letter-1982#14"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1993#14",
+     "letter-2014#29",
+     "letter-2014#60",
+     "letter-2003#12",
+     "letter-1985#15"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1985#15",
+     "letter-1992#23",
+     "letter-2006#35",
+     "letter-1982#14",
+     "letter-1986#1"
+    ]
+   }
+  },
+  {
+   "qid": "q019",
+   "gold": "letter-1985#17",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 21,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1999#29",
+     "letter-1992#24",
+     "letter-1985#16",
+     "letter-1998#20",
+     "letter-1985#15"
+    ]
+   },
+   "dense": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2024#11",
+     "letter-2014#67",
+     "letter-1987#17",
+     "letter-1985#17",
+     "letter-1981#18"
+    ]
+   },
+   "hybrid": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1992#24",
+     "letter-1985#17",
+     "letter-1997#22",
+     "letter-1985#16",
+     "letter-2007#28"
+    ]
+   }
+  },
+  {
+   "qid": "q020",
+   "gold": "letter-1985#38",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 71,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1991#26",
+     "letter-1988#33",
+     "letter-2016#39",
+     "letter-1990#34",
+     "letter-1987#35"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1989#41",
+     "letter-2013#38",
+     "letter-1984#36",
+     "letter-2012#22",
+     "letter-2017#24"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1990#34",
+     "letter-1984#36",
+     "letter-1989#41",
+     "letter-2013#38",
+     "letter-2017#24"
+    ]
+   }
+  },
+  {
+   "qid": "q021",
+   "gold": "letter-1985#8",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1978#4",
+     "letter-1985#8",
+     "letter-1977#1",
+     "letter-1976#0",
+     "letter-1972#0"
+    ]
+   },
+   "dense": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1976#1",
+     "letter-1985#8",
+     "letter-1978#4",
+     "letter-1981#11",
+     "letter-1983#7"
+    ]
+   },
+   "hybrid": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1978#4",
+     "letter-1985#8",
+     "letter-1976#1",
+     "letter-1985#10",
+     "letter-1985#11"
+    ]
+   }
+  },
+  {
+   "qid": "q022",
+   "gold": "letter-1986#12",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 6,
+    "rr10": 0.16666666666666666,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2022#10",
+     "letter-1986#11",
+     "letter-1988#1",
+     "letter-1992#28",
+     "letter-2015#37"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1986#12",
+     "letter-1986#3",
+     "letter-1986#11",
+     "letter-1987#13",
+     "letter-2013#26"
+    ]
+   },
+   "hybrid": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1986#11",
+     "letter-1986#12",
+     "letter-1986#3",
+     "letter-1997#4",
+     "letter-1989#30"
+    ]
+   }
+  },
+  {
+   "qid": "q023",
+   "gold": "letter-1986#13",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 10,
+    "rr10": 0.1,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1995#30",
+     "letter-1985#34",
+     "letter-1985#32",
+     "letter-1995#21",
+     "letter-1991#8"
+    ]
+   },
+   "dense": {
+    "rank": 44,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1987#34",
+     "letter-2014#67",
+     "letter-1985#33",
+     "letter-2021#5",
+     "letter-1989#9"
+    ]
+   },
+   "hybrid": {
+    "rank": 6,
+    "rr10": 0.16666666666666666,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1995#30",
+     "letter-1985#33",
+     "letter-1987#34",
+     "letter-2003#8",
+     "letter-2000#14"
+    ]
+   }
+  },
+  {
+   "qid": "q024",
+   "gold": "letter-1987#18",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1987#19",
+     "letter-1987#18",
+     "letter-1993#18",
+     "letter-1998#22",
+     "letter-2000#23"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1993#18",
+     "letter-1982#4",
+     "letter-1993#16",
+     "letter-1987#19",
+     "letter-1994#8"
+    ]
+   },
+   "hybrid": {
+    "rank": 9,
+    "rr10": 0.1111111111111111,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1993#18",
+     "letter-1987#19",
+     "letter-1982#4",
+     "letter-1989#25",
+     "letter-1987#26"
+    ]
+   }
+  },
+  {
+   "qid": "q025",
+   "gold": "letter-1987#2",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1987#2",
+     "letter-1988#9",
+     "letter-1990#2",
+     "letter-1986#0",
+     "letter-1989#12"
+    ]
+   },
+   "dense": {
+    "rank": 39,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1998#8",
+     "letter-2014#29",
+     "letter-1986#21",
+     "letter-1991#2",
+     "letter-1997#3"
+    ]
+   },
+   "hybrid": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1988#9",
+     "letter-1987#2",
+     "letter-1984#31",
+     "letter-1987#8",
+     "letter-1991#2"
+    ]
+   }
+  },
+  {
+   "qid": "q026",
+   "gold": "letter-1987#30",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 70,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1989#24",
+     "letter-1987#29",
+     "letter-1986#1",
+     "letter-1988#19",
+     "letter-1994#6"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1987#30",
+     "letter-1971#2",
+     "letter-2000#6",
+     "letter-2008#27",
+     "letter-2023#18"
+    ]
+   },
+   "hybrid": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1983#26",
+     "letter-2000#7",
+     "letter-2014#65",
+     "letter-1987#30",
+     "letter-2014#67"
+    ]
+   }
+  },
+  {
+   "qid": "q027",
+   "gold": "letter-1988#8",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 6,
+    "rr10": 0.16666666666666666,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1992#26",
+     "letter-1988#7",
+     "thanksgiving-2025#6",
+     "letter-1985#19",
+     "letter-1986#7"
+    ]
+   },
+   "dense": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1984#7",
+     "letter-2020#11",
+     "letter-1988#8",
+     "letter-1986#8",
+     "letter-1992#27"
+    ]
+   },
+   "hybrid": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1992#26",
+     "letter-1988#8",
+     "letter-2020#11",
+     "letter-1984#7",
+     "letter-1987#6"
+    ]
+   }
+  },
+  {
+   "qid": "q028",
+   "gold": "letter-1989#12",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2012#28",
+     "thanksgiving-2025#2",
+     "letter-1989#12",
+     "letter-1973#5",
+     "letter-1987#2"
+    ]
+   },
+   "dense": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2012#28",
+     "letter-1989#12",
+     "letter-2020#13",
+     "letter-1978#12",
+     "letter-2000#6"
+    ]
+   },
+   "hybrid": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2012#28",
+     "letter-1989#12",
+     "letter-2020#13",
+     "letter-1999#6",
+     "letter-1992#15"
+    ]
+   }
+  },
+  {
+   "qid": "q029",
+   "gold": "letter-1989#23",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 26,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1980#10",
+     "letter-2002#25",
+     "letter-2021#14",
+     "letter-1990#31",
+     "letter-2013#27"
+    ]
+   },
+   "dense": {
+    "rank": 21,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2005#23",
+     "letter-1999#27",
+     "letter-1990#28",
+     "letter-1992#14",
+     "letter-1999#26"
+    ]
+   },
+   "hybrid": {
+    "rank": 6,
+    "rr10": 0.16666666666666666,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1999#27",
+     "letter-2004#24",
+     "letter-1999#26",
+     "letter-2002#25",
+     "letter-2014#60"
+    ]
+   }
+  },
+  {
+   "qid": "q030",
+   "gold": "letter-1989#34",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2014#40",
+     "letter-2014#38",
+     "letter-1989#34",
+     "letter-2014#43",
+     "letter-2021#15"
+    ]
+   },
+   "dense": {
+    "rank": 58,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2012#31",
+     "letter-1996#17",
+     "letter-2008#24",
+     "letter-2017#13",
+     "letter-1999#27"
+    ]
+   },
+   "hybrid": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1985#17",
+     "letter-1989#34",
+     "letter-1989#41",
+     "letter-2014#40",
+     "letter-2012#31"
+    ]
+   }
+  },
+  {
+   "qid": "q031",
+   "gold": "letter-1989#35",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2002#21",
+     "letter-2008#18",
+     "letter-1989#38",
+     "letter-1977#7",
+     "letter-1999#31"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1989#9",
+     "letter-2014#67",
+     "letter-1989#25",
+     "letter-1982#11",
+     "letter-1989#30"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2014#67",
+     "letter-1980#11",
+     "letter-1989#9",
+     "letter-1981#2",
+     "letter-1989#18"
+    ]
+   }
+  },
+  {
+   "qid": "q032",
+   "gold": "letter-1989#37",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1993#21",
+     "letter-1998#23",
+     "letter-1992#27",
+     "letter-2011#29",
+     "letter-2014#53"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2010#35",
+     "letter-1984#30",
+     "letter-2014#67",
+     "letter-1985#10",
+     "letter-1988#6"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2014#67",
+     "letter-2010#35",
+     "letter-1996#13",
+     "letter-1993#16",
+     "letter-2005#31"
+    ]
+   }
+  },
+  {
+   "qid": "q033",
+   "gold": "letter-1989#5",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1989#5",
+     "letter-2005#34",
+     "letter-1980#8",
+     "letter-2018#9",
+     "letter-1989#40"
+    ]
+   },
+   "dense": {
+    "rank": 18,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1986#1",
+     "letter-2024#3",
+     "letter-2023#0",
+     "letter-1989#9",
+     "letter-1999#16"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1989#5",
+     "letter-1989#9",
+     "letter-1988#1",
+     "letter-2024#3",
+     "letter-1990#26"
+    ]
+   }
+  },
+  {
+   "qid": "q034",
+   "gold": "letter-1989#7",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1990#7",
+     "letter-1989#7",
+     "letter-1996#6",
+     "letter-2014#44",
+     "letter-1996#32"
+    ]
+   },
+   "dense": {
+    "rank": 42,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1990#34",
+     "letter-2007#18",
+     "letter-1998#31",
+     "letter-1993#31",
+     "letter-1986#9"
+    ]
+   },
+   "hybrid": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1996#6",
+     "letter-2007#18",
+     "letter-1993#31",
+     "letter-1989#7",
+     "letter-2016#46"
+    ]
+   }
+  },
+  {
+   "qid": "q035",
+   "gold": "letter-1990#20",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 5,
+    "rr10": 0.2,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1984#15",
+     "letter-1983#18",
+     "letter-1990#14",
+     "letter-1986#15",
+     "letter-1990#20"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1987#15",
+     "letter-1982#14",
+     "letter-1996#12",
+     "letter-1983#18",
+     "letter-2001#13"
+    ]
+   },
+   "hybrid": {
+    "rank": 17,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1983#18",
+     "letter-1990#14",
+     "letter-1982#14",
+     "letter-1987#15",
+     "letter-1991#17"
+    ]
+   }
+  },
+  {
+   "qid": "q036",
+   "gold": "letter-1993#18",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1993#18",
+     "letter-1983#1",
+     "letter-1987#19",
+     "letter-2019#6",
+     "letter-1997#28"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2013#31",
+     "letter-1993#20",
+     "letter-2024#3",
+     "letter-2016#7",
+     "letter-2003#15"
+    ]
+   },
+   "hybrid": {
+    "rank": 11,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1993#20",
+     "letter-1987#19",
+     "letter-1979#16",
+     "letter-2013#31",
+     "letter-1998#32"
+    ]
+   }
+  },
+  {
+   "qid": "q037",
+   "gold": "letter-1995#10",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1995#10",
+     "letter-1995#9",
+     "letter-1994#20",
+     "letter-2000#19",
+     "letter-1999#13"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1995#10",
+     "letter-1987#30",
+     "letter-1983#10",
+     "letter-2024#4",
+     "letter-2000#20"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1995#10",
+     "letter-1995#9",
+     "letter-1984#2",
+     "letter-2001#30",
+     "letter-2018#16"
+    ]
+   }
+  },
+  {
+   "qid": "q038",
+   "gold": "letter-1995#14",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1995#14",
+     "letter-2013#9",
+     "letter-1998#15",
+     "letter-1998#5",
+     "letter-2002#9"
+    ]
+   },
+   "dense": {
+    "rank": 5,
+    "rr10": 0.2,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1984#17",
+     "letter-1984#2",
+     "letter-1983#10",
+     "letter-2018#16",
+     "letter-1995#14"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1995#14",
+     "letter-2002#9",
+     "letter-2000#2",
+     "letter-2004#7",
+     "letter-1999#8"
+    ]
+   }
+  },
+  {
+   "qid": "q039",
+   "gold": "letter-1995#9",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 41,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1991#7",
+     "letter-1988#16",
+     "letter-1978#9",
+     "letter-1986#28",
+     "letter-1991#8"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1985#30",
+     "letter-1988#1",
+     "letter-1999#19",
+     "letter-2007#9",
+     "letter-2004#29"
+    ]
+   },
+   "hybrid": {
+    "rank": 81,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1991#7",
+     "letter-1982#8",
+     "letter-1988#0",
+     "letter-1985#30",
+     "letter-1981#5"
+    ]
+   }
+  },
+  {
+   "qid": "q040",
+   "gold": "letter-1996#14",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2007#24",
+     "letter-1999#9",
+     "letter-1990#21",
+     "letter-2015#2",
+     "letter-2014#66"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2013#14",
+     "letter-2024#4",
+     "letter-1998#6",
+     "letter-1989#37",
+     "letter-1982#5"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1980#12",
+     "letter-1998#6",
+     "letter-1996#15",
+     "letter-2024#4",
+     "letter-2003#12"
+    ]
+   }
+  },
+  {
+   "qid": "q041",
+   "gold": "letter-1996#15",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1995#10",
+     "letter-1999#13",
+     "letter-1996#15",
+     "letter-1995#11",
+     "letter-2012#12"
+    ]
+   },
+   "dense": {
+    "rank": 52,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2002#2",
+     "letter-1983#20",
+     "letter-1987#30",
+     "letter-2024#3",
+     "letter-1997#13"
+    ]
+   },
+   "hybrid": {
+    "rank": 8,
+    "rr10": 0.125,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1995#10",
+     "letter-1985#28",
+     "letter-2002#2",
+     "letter-1998#5",
+     "letter-1995#11"
+    ]
+   }
+  },
+  {
+   "qid": "q042",
+   "gold": "letter-1996#20",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 31,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1996#24",
+     "letter-1984#31",
+     "letter-1997#20",
+     "letter-1995#3",
+     "letter-1993#11"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1984#28",
+     "letter-2014#67",
+     "letter-1987#17",
+     "letter-2006#19",
+     "letter-1984#27"
+    ]
+   },
+   "hybrid": {
+    "rank": 66,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2006#19",
+     "letter-1987#17",
+     "letter-1987#26",
+     "letter-2006#17",
+     "letter-2017#19"
+    ]
+   }
+  },
+  {
+   "qid": "q043",
+   "gold": "letter-1997#4",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1997#4",
+     "letter-1973#2",
+     "letter-2008#33",
+     "letter-1987#11",
+     "letter-1993#18"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2013#26",
+     "letter-1992#15",
+     "letter-1985#2",
+     "letter-1988#13",
+     "letter-2017#20"
+    ]
+   },
+   "hybrid": {
+    "rank": 11,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1999#8",
+     "letter-1985#21",
+     "letter-1988#13",
+     "letter-1981#6",
+     "letter-2018#20"
+    ]
+   }
+  },
+  {
+   "qid": "q044",
+   "gold": "letter-1998#2",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1998#2",
+     "letter-1992#1",
+     "letter-2009#2",
+     "letter-2004#7",
+     "letter-1998#3"
+    ]
+   },
+   "dense": {
+    "rank": 5,
+    "rr10": 0.2,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1989#9",
+     "letter-1998#1",
+     "letter-1998#21",
+     "letter-2019#11",
+     "letter-1998#2"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1998#2",
+     "letter-1998#1",
+     "letter-1998#18",
+     "letter-1998#12",
+     "letter-1997#0"
+    ]
+   }
+  },
+  {
+   "qid": "q045",
+   "gold": "letter-1999#18",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 6,
+    "rr10": 0.16666666666666666,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2011#24",
+     "letter-1984#7",
+     "letter-1990#8",
+     "letter-1983#5",
+     "letter-1989#10"
+    ]
+   },
+   "dense": {
+    "rank": 6,
+    "rr10": 0.16666666666666666,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1990#8",
+     "letter-1983#4",
+     "letter-2009#16",
+     "letter-1999#17",
+     "letter-1984#9"
+    ]
+   },
+   "hybrid": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1990#8",
+     "letter-1999#18",
+     "letter-2009#16",
+     "letter-1999#17",
+     "letter-1983#4"
+    ]
+   }
+  },
+  {
+   "qid": "q046",
+   "gold": "letter-1999#29",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2022#5",
+     "letter-2016#8",
+     "letter-1999#29",
+     "letter-2011#8",
+     "letter-1984#5"
+    ]
+   },
+   "dense": {
+    "rank": 7,
+    "rr10": 0.14285714285714285,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2012#31",
+     "letter-2009#9",
+     "letter-2021#10",
+     "letter-2011#4",
+     "letter-2013#7"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1999#29",
+     "letter-2012#31",
+     "letter-2011#8",
+     "letter-2011#9",
+     "letter-1984#5"
+    ]
+   }
+  },
+  {
+   "qid": "q047",
+   "gold": "letter-2000#10",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 20,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1989#40",
+     "letter-1987#18",
+     "letter-1996#4",
+     "letter-1983#2",
+     "letter-1979#18"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1982#16",
+     "letter-1983#5",
+     "letter-2007#27",
+     "letter-2014#7",
+     "letter-2021#10"
+    ]
+   },
+   "hybrid": {
+    "rank": 47,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1982#16",
+     "letter-2001#4",
+     "letter-1979#18",
+     "letter-2014#7",
+     "letter-2020#16"
+    ]
+   }
+  },
+  {
+   "qid": "q048",
+   "gold": "letter-2000#17",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 70,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1985#30",
+     "letter-1985#31",
+     "letter-1998#19",
+     "letter-2020#12",
+     "letter-1992#5"
+    ]
+   },
+   "dense": {
+    "rank": 10,
+    "rr10": 0.1,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1985#30",
+     "letter-2009#27",
+     "letter-1992#1",
+     "letter-2002#28",
+     "letter-1986#13"
+    ]
+   },
+   "hybrid": {
+    "rank": 7,
+    "rr10": 0.14285714285714285,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1985#30",
+     "letter-1992#5",
+     "letter-2003#5",
+     "letter-2009#27",
+     "letter-1979#9"
+    ]
+   }
+  },
+  {
+   "qid": "q049",
+   "gold": "letter-2000#9",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2000#9",
+     "letter-2000#8",
+     "letter-2006#6",
+     "letter-2000#7",
+     "letter-1998#10"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1994#5",
+     "letter-2007#6",
+     "letter-1992#1",
+     "letter-2001#6",
+     "letter-2000#7"
+    ]
+   },
+   "hybrid": {
+    "rank": 8,
+    "rr10": 0.125,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2000#7",
+     "letter-2007#6",
+     "letter-2000#6",
+     "letter-1986#11",
+     "letter-2005#5"
+    ]
+   }
+  },
+  {
+   "qid": "q050",
+   "gold": "letter-2002#10",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#11",
+     "letter-2001#15",
+     "letter-2007#14",
+     "letter-2002#10",
+     "letter-2003#18"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1998#12",
+     "letter-2007#14",
+     "letter-2011#15",
+     "letter-2012#12",
+     "letter-2000#16"
+    ]
+   },
+   "hybrid": {
+    "rank": 22,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2007#14",
+     "letter-2001#15",
+     "letter-1998#12",
+     "letter-2002#11",
+     "letter-2016#14"
+    ]
+   }
+  },
+  {
+   "qid": "q051",
+   "gold": "letter-2002#12",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2007#14",
+     "letter-2001#15",
+     "letter-2002#11",
+     "letter-1975#1",
+     "letter-2008#11"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2014#65",
+     "letter-2014#45",
+     "letter-1986#4",
+     "letter-2024#3",
+     "letter-1992#3"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1992#3",
+     "letter-2016#35",
+     "letter-2014#67",
+     "letter-2022#4",
+     "letter-2014#60"
+    ]
+   }
+  },
+  {
+   "qid": "q052",
+   "gold": "letter-2002#7",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2002#7",
+     "letter-2002#8",
+     "letter-2017#6",
+     "letter-2002#6",
+     "letter-2009#12"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2002#8",
+     "letter-2013#23",
+     "letter-2004#5",
+     "letter-2008#7",
+     "letter-1986#13"
+    ]
+   },
+   "hybrid": {
+    "rank": 13,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2002#8",
+     "letter-2017#6",
+     "letter-2012#16",
+     "letter-2004#5",
+     "letter-1986#13"
+    ]
+   }
+  },
+  {
+   "qid": "q053",
+   "gold": "letter-2003#10",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2003#10",
+     "letter-1984#36",
+     "letter-2009#2",
+     "letter-2006#13",
+     "letter-2006#3"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2009#26",
+     "letter-2006#32",
+     "letter-2005#25",
+     "letter-2014#29",
+     "letter-2015#4"
+    ]
+   },
+   "hybrid": {
+    "rank": 12,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2006#32",
+     "letter-1998#17",
+     "letter-2005#25",
+     "letter-2014#5",
+     "letter-2014#58"
+    ]
+   }
+  },
+  {
+   "qid": "q054",
+   "gold": "letter-2003#6",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2003#6",
+     "letter-2006#22",
+     "letter-2017#5",
+     "letter-2015#42",
+     "letter-1998#27"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2009#20",
+     "letter-1993#7",
+     "letter-2013#26",
+     "letter-2014#11",
+     "letter-2013#22"
+    ]
+   },
+   "hybrid": {
+    "rank": 13,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2009#20",
+     "letter-1998#27",
+     "letter-2005#13",
+     "letter-2004#33",
+     "letter-2003#27"
+    ]
+   }
+  },
+  {
+   "qid": "q055",
+   "gold": "letter-2005#34",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 52,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2014#64",
+     "letter-2004#37",
+     "letter-2002#33",
+     "letter-2010#42",
+     "letter-2002#36"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2014#58",
+     "letter-1988#17",
+     "letter-1993#24",
+     "letter-2004#36",
+     "letter-1994#12"
+    ]
+   },
+   "hybrid": {
+    "rank": 97,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2004#36",
+     "letter-2002#31",
+     "letter-2002#33",
+     "letter-2002#32",
+     "letter-1993#23"
+    ]
+   }
+  },
+  {
+   "qid": "q056",
+   "gold": "letter-2006#19",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2006#19",
+     "letter-1990#29",
+     "letter-1996#27",
+     "letter-1983#13",
+     "letter-1993#19"
+    ]
+   },
+   "dense": {
+    "rank": 11,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2003#4",
+     "letter-1979#16",
+     "letter-1990#11",
+     "letter-2012#28",
+     "letter-1986#4"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2006#19",
+     "letter-1989#11",
+     "letter-1996#27",
+     "letter-1995#20",
+     "letter-2002#37"
+    ]
+   }
+  },
+  {
+   "qid": "q057",
+   "gold": "letter-2006#5",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2006#5",
+     "letter-2006#6",
+     "letter-2007#18",
+     "letter-2011#22",
+     "letter-2007#19"
+    ]
+   },
+   "dense": {
+    "rank": 9,
+    "rr10": 0.1111111111111111,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2006#6",
+     "letter-2008#14",
+     "letter-2023#0",
+     "letter-2015#4",
+     "letter-2010#20"
+    ]
+   },
+   "hybrid": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2006#6",
+     "letter-2006#5",
+     "letter-2007#18",
+     "letter-2008#14",
+     "letter-2023#0"
+    ]
+   }
+  },
+  {
+   "qid": "q058",
+   "gold": "letter-2007#26",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2007#26",
+     "letter-2004#26",
+     "letter-2007#24",
+     "letter-1985#30",
+     "letter-2006#24"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2007#26",
+     "letter-1986#20",
+     "letter-2024#13",
+     "letter-2013#26",
+     "letter-1980#14"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2007#26",
+     "letter-2017#18",
+     "letter-1986#20",
+     "letter-2008#24",
+     "letter-2016#31"
+    ]
+   }
+  },
+  {
+   "qid": "q059",
+   "gold": "letter-2007#5",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2007#5",
+     "letter-1988#21",
+     "letter-1988#22",
+     "letter-1988#25",
+     "letter-2010#19"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2007#5",
+     "letter-2003#38",
+     "letter-2023#1",
+     "letter-2005#10",
+     "letter-1983#26"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2007#5",
+     "letter-1988#22",
+     "letter-1989#33",
+     "letter-1971#2",
+     "letter-2002#33"
+    ]
+   }
+  },
+  {
+   "qid": "q060",
+   "gold": "letter-2008#11",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#11",
+     "letter-2001#15",
+     "letter-2007#14",
+     "letter-2003#18",
+     "letter-2004#15"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2012#12",
+     "letter-1998#12",
+     "letter-2016#14",
+     "letter-2000#16",
+     "letter-2007#14"
+    ]
+   },
+   "hybrid": {
+    "rank": 11,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2007#14",
+     "letter-1998#12",
+     "letter-2001#15",
+     "letter-1998#19",
+     "letter-2011#15"
+    ]
+   }
+  },
+  {
+   "qid": "q061",
+   "gold": "letter-2008#14",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#14",
+     "letter-2011#22",
+     "letter-2006#5",
+     "letter-2007#18",
+     "letter-2009#16"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#14",
+     "letter-2024#3",
+     "letter-1971#2",
+     "letter-1996#27",
+     "letter-1995#8"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#14",
+     "letter-2014#44",
+     "letter-2024#3",
+     "letter-2014#65",
+     "letter-1990#43"
+    ]
+   }
+  },
+  {
+   "qid": "q062",
+   "gold": "letter-2008#2",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 6,
+    "rr10": 0.16666666666666666,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#17",
+     "letter-1972#4",
+     "letter-2022#7",
+     "letter-2023#8",
+     "letter-2017#8"
+    ]
+   },
+   "dense": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2008#25",
+     "letter-2008#2",
+     "letter-2008#27",
+     "letter-2002#23",
+     "letter-1980#14"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#2",
+     "letter-2008#25",
+     "letter-2023#8",
+     "letter-2022#7",
+     "letter-2010#36"
+    ]
+   }
+  },
+  {
+   "qid": "q063",
+   "gold": "letter-2008#36",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#36",
+     "letter-2009#21",
+     "letter-2015#25",
+     "letter-2005#11",
+     "letter-2021#7"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#36",
+     "letter-2006#6",
+     "letter-2024#16",
+     "letter-2020#6",
+     "letter-2000#6"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#36",
+     "letter-2020#8",
+     "letter-2020#6",
+     "letter-2001#25",
+     "letter-2005#5"
+    ]
+   }
+  },
+  {
+   "qid": "q064",
+   "gold": "letter-2008#5",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#24",
+     "letter-2014#67",
+     "letter-2008#23",
+     "letter-2008#5",
+     "letter-2014#27"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2002#22",
+     "letter-2011#20",
+     "letter-2008#15",
+     "letter-1986#18",
+     "letter-1999#7"
+    ]
+   },
+   "hybrid": {
+    "rank": 14,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#24",
+     "letter-2002#22",
+     "letter-2009#27",
+     "letter-1984#20",
+     "letter-1991#20"
+    ]
+   }
+  },
+  {
+   "qid": "q065",
+   "gold": "letter-2009#10",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2009#10",
+     "letter-1998#13",
+     "letter-1996#0",
+     "letter-1999#9",
+     "letter-1998#12"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2006#25",
+     "letter-2014#7",
+     "letter-2010#20",
+     "letter-1988#12",
+     "letter-2002#7"
+    ]
+   },
+   "hybrid": {
+    "rank": 9,
+    "rr10": 0.1111111111111111,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1998#19",
+     "letter-1988#11",
+     "letter-1998#12",
+     "letter-1999#9",
+     "letter-1978#0"
+    ]
+   }
+  },
+  {
+   "qid": "q066",
+   "gold": "letter-2009#5",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2014#68",
+     "letter-2014#50",
+     "letter-2009#5",
+     "letter-2016#41",
+     "letter-2019#13"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2002#33",
+     "letter-2014#51",
+     "letter-2010#12",
+     "letter-2007#9",
+     "letter-1993#14"
+    ]
+   },
+   "hybrid": {
+    "rank": 12,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2008#27",
+     "letter-2014#51",
+     "letter-2014#69",
+     "letter-2014#65",
+     "letter-2017#20"
+    ]
+   }
+  },
+  {
+   "qid": "q067",
+   "gold": "letter-2010#22",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 13,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2018#19",
+     "letter-2013#16",
+     "letter-2012#15",
+     "letter-2009#14",
+     "letter-2013#17"
+    ]
+   },
+   "dense": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2009#12",
+     "letter-2020#18",
+     "letter-2005#12",
+     "letter-2010#22",
+     "thanksgiving-2025#3"
+    ]
+   },
+   "hybrid": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2013#16",
+     "letter-2010#22",
+     "letter-2005#12",
+     "letter-2011#18",
+     "letter-2010#2"
+    ]
+   }
+  },
+  {
+   "qid": "q068",
+   "gold": "letter-2010#36",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2010#36",
+     "letter-2012#33",
+     "letter-1991#1",
+     "letter-2023#2",
+     "letter-2000#39"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1985#13",
+     "letter-1984#30",
+     "letter-1987#13",
+     "letter-2000#39",
+     "letter-1995#25"
+    ]
+   },
+   "hybrid": {
+    "rank": 10,
+    "rr10": 0.1,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2000#39",
+     "letter-1984#30",
+     "letter-1985#13",
+     "letter-2002#20",
+     "letter-2000#22"
+    ]
+   }
+  },
+  {
+   "qid": "q069",
+   "gold": "letter-2011#10",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2011#10",
+     "letter-2011#9",
+     "letter-2013#6",
+     "letter-2015#8",
+     "letter-2011#7"
+    ]
+   },
+   "dense": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2023#11",
+     "letter-1987#6",
+     "letter-2015#37",
+     "letter-2011#10",
+     "letter-2014#62"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2011#10",
+     "letter-2015#8",
+     "letter-2012#5",
+     "letter-2012#34",
+     "letter-1991#19"
+    ]
+   }
+  },
+  {
+   "qid": "q070",
+   "gold": "letter-2011#22",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2011#22",
+     "letter-2003#7",
+     "letter-2011#7",
+     "letter-2009#15",
+     "letter-2016#31"
+    ]
+   },
+   "dense": {
+    "rank": 46,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2011#32",
+     "letter-2010#19",
+     "letter-2010#20",
+     "letter-2007#19",
+     "letter-1986#27"
+    ]
+   },
+   "hybrid": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2010#19",
+     "letter-2010#20",
+     "letter-2011#23",
+     "letter-2011#22",
+     "letter-2011#19"
+    ]
+   }
+  },
+  {
+   "qid": "q071",
+   "gold": "letter-2011#23",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2011#23",
+     "letter-2009#16",
+     "letter-2007#6",
+     "letter-2010#19",
+     "letter-1997#27"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2007#6",
+     "letter-2012#19",
+     "letter-2016#27",
+     "letter-2024#3",
+     "letter-2008#5"
+    ]
+   },
+   "hybrid": {
+    "rank": 10,
+    "rr10": 0.1,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2007#6",
+     "letter-2012#19",
+     "letter-2016#27",
+     "thanksgiving-2025#9",
+     "letter-2014#5"
+    ]
+   }
+  },
+  {
+   "qid": "q072",
+   "gold": "letter-2011#29",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2008#28",
+     "letter-2009#23",
+     "letter-2012#22",
+     "letter-2011#29",
+     "letter-2014#55"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2011#29",
+     "letter-2014#51",
+     "letter-2014#54",
+     "letter-2008#27",
+     "letter-1984#3"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2011#29",
+     "letter-2008#27",
+     "letter-2012#23",
+     "letter-1997#4",
+     "letter-2008#31"
+    ]
+   }
+  },
+  {
+   "qid": "q073",
+   "gold": "letter-2011#33",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2011#33",
+     "letter-2011#34",
+     "letter-2011#32",
+     "letter-1999#27",
+     "letter-1989#22"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1996#27",
+     "letter-1982#11",
+     "letter-2016#7",
+     "letter-2016#39",
+     "letter-1979#18"
+    ]
+   },
+   "hybrid": {
+    "rank": 8,
+    "rr10": 0.125,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2023#1",
+     "letter-2011#34",
+     "letter-2011#32",
+     "letter-1983#5",
+     "letter-2016#36"
+    ]
+   }
+  },
+  {
+   "qid": "q074",
+   "gold": "letter-2012#18",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 90,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2014#27",
+     "letter-2021#13",
+     "letter-1996#22",
+     "letter-2007#25",
+     "letter-1996#6"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2023#0",
+     "letter-2007#4",
+     "letter-1986#1",
+     "letter-1988#1",
+     "letter-2024#3"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2024#3",
+     "letter-1988#1",
+     "letter-2014#27",
+     "letter-2023#0",
+     "letter-2021#13"
+    ]
+   }
+  },
+  {
+   "qid": "q075",
+   "gold": "letter-2012#19",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 12,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1994#4",
+     "letter-2011#25",
+     "letter-2013#1",
+     "letter-1986#0",
+     "letter-2014#24"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2012#19",
+     "letter-1983#6",
+     "letter-1979#2",
+     "letter-1988#1",
+     "letter-2004#29"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2012#19",
+     "letter-2011#25",
+     "letter-1986#0",
+     "letter-1989#0",
+     "letter-1988#0"
+    ]
+   }
+  },
+  {
+   "qid": "q076",
+   "gold": "letter-2012#21",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2002#19",
+     "letter-2003#26",
+     "letter-2012#21",
+     "letter-2014#5",
+     "letter-2011#23"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2001#29",
+     "letter-2006#6",
+     "letter-2009#21",
+     "letter-1971#2",
+     "letter-1993#14"
+    ]
+   },
+   "hybrid": {
+    "rank": 17,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2009#21",
+     "letter-2001#29",
+     "letter-2002#19",
+     "letter-2001#25",
+     "letter-2009#20"
+    ]
+   }
+  },
+  {
+   "qid": "q077",
+   "gold": "letter-2012#24",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 8,
+    "rr10": 0.125,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2006#18",
+     "letter-1984#13",
+     "letter-1995#20",
+     "letter-2006#17",
+     "letter-2012#25"
+    ]
+   },
+   "dense": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2006#19",
+     "letter-2012#24",
+     "letter-2000#33",
+     "letter-1988#9",
+     "letter-1989#11"
+    ]
+   },
+   "hybrid": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2006#18",
+     "letter-2006#19",
+     "letter-2012#24",
+     "letter-1995#20",
+     "letter-1987#7"
+    ]
+   }
+  },
+  {
+   "qid": "q078",
+   "gold": "letter-2012#28",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1985#20",
+     "letter-2012#28",
+     "letter-1990#10",
+     "thanksgiving-2025#2",
+     "letter-1984#13"
+    ]
+   },
+   "dense": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1989#12",
+     "letter-2012#28",
+     "letter-1989#13",
+     "letter-1986#9",
+     "letter-1983#5"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2012#28",
+     "letter-1989#12",
+     "letter-1989#13",
+     "letter-1978#12",
+     "letter-1987#2"
+    ]
+   }
+  },
+  {
+   "qid": "q079",
+   "gold": "letter-2012#34",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 50,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1984#28",
+     "letter-1984#36",
+     "letter-1981#9",
+     "letter-1990#29",
+     "letter-1991#19"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1993#14",
+     "letter-2012#31",
+     "letter-2012#33",
+     "letter-1993#16",
+     "letter-1980#7"
+    ]
+   },
+   "hybrid": {
+    "rank": 97,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2012#33",
+     "letter-1984#28",
+     "letter-2004#14",
+     "letter-1989#41",
+     "letter-2014#62"
+    ]
+   }
+  },
+  {
+   "qid": "q080",
+   "gold": "letter-2012#37",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2014#61",
+     "letter-2015#44",
+     "letter-2012#37",
+     "letter-2019#5",
+     "letter-1983#12"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2009#12",
+     "letter-2008#14",
+     "letter-1993#14",
+     "letter-2009#20",
+     "letter-2014#5"
+    ]
+   },
+   "hybrid": {
+    "rank": 17,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2014#61",
+     "thanksgiving-2025#3",
+     "letter-2003#12",
+     "letter-2019#21",
+     "letter-1993#22"
+    ]
+   }
+  },
+  {
+   "qid": "q081",
+   "gold": "letter-2013#24",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 9,
+    "rr10": 0.1111111111111111,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2016#28",
+     "letter-2011#28",
+     "letter-2021#7",
+     "letter-2011#3",
+     "letter-1987#29"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1992#1",
+     "letter-1999#0",
+     "letter-1998#0",
+     "letter-1989#25",
+     "letter-2010#22"
+    ]
+   },
+   "hybrid": {
+    "rank": 24,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2011#28",
+     "letter-1992#1",
+     "letter-2021#7",
+     "letter-2011#3",
+     "letter-1987#23"
+    ]
+   }
+  },
+  {
+   "qid": "q082",
+   "gold": "letter-2014#18",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 10,
+    "rr10": 0.1,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2007#15",
+     "letter-2019#11",
+     "letter-2006#20",
+     "letter-2009#11",
+     "letter-2005#11"
+    ]
+   },
+   "dense": {
+    "rank": 10,
+    "rr10": 0.1,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2019#11",
+     "letter-2013#16",
+     "letter-2015#21",
+     "letter-2020#6",
+     "letter-2017#8"
+    ]
+   },
+   "hybrid": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2019#11",
+     "letter-2013#16",
+     "letter-2014#18",
+     "letter-2014#68",
+     "letter-2015#21"
+    ]
+   }
+  },
+  {
+   "qid": "q083",
+   "gold": "letter-2014#55",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2001#18",
+     "letter-2019#8",
+     "letter-1989#41",
+     "letter-2016#10",
+     "letter-2016#29"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2014#55",
+     "letter-1993#16",
+     "letter-1993#14",
+     "letter-1993#7",
+     "letter-1992#1"
+    ]
+   },
+   "hybrid": {
+    "rank": 9,
+    "rr10": 0.1111111111111111,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1993#7",
+     "letter-2014#63",
+     "letter-1997#20",
+     "letter-2009#26",
+     "letter-1993#18"
+    ]
+   }
+  },
+  {
+   "qid": "q084",
+   "gold": "letter-2014#61",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2004#37",
+     "letter-2008#19",
+     "letter-1990#37",
+     "letter-2012#31",
+     "letter-2005#27"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2012#31",
+     "letter-1999#30",
+     "letter-2012#29",
+     "letter-2005#15",
+     "letter-2003#12"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2012#31",
+     "letter-2012#29",
+     "letter-1984#28",
+     "letter-1983#11",
+     "letter-1985#10"
+    ]
+   }
+  },
+  {
+   "qid": "q085",
+   "gold": "letter-2015#23",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 11,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2014#21",
+     "letter-2015#22",
+     "letter-2012#17",
+     "letter-1983#32",
+     "letter-2013#19"
+    ]
+   },
+   "dense": {
+    "rank": 2,
+    "rr10": 0.5,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1986#28",
+     "letter-2015#23",
+     "letter-1992#15",
+     "letter-2013#20",
+     "letter-2013#26"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2015#23",
+     "letter-2013#20",
+     "letter-2002#15",
+     "letter-1986#28",
+     "letter-1999#3"
+    ]
+   }
+  },
+  {
+   "qid": "q086",
+   "gold": "letter-2015#25",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2015#25",
+     "letter-2010#26",
+     "letter-2006#22",
+     "letter-2003#7",
+     "letter-2005#13"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2005#13",
+     "letter-2009#20",
+     "letter-2003#27",
+     "letter-2004#18",
+     "letter-2008#16"
+    ]
+   },
+   "hybrid": {
+    "rank": 20,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2005#13",
+     "letter-2003#27",
+     "letter-2013#23",
+     "letter-2003#7",
+     "letter-2003#5"
+    ]
+   }
+  },
+  {
+   "qid": "q087",
+   "gold": "letter-2015#35",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2015#35",
+     "letter-1987#2",
+     "letter-2014#44",
+     "letter-1984#11",
+     "letter-2010#44"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2003#12",
+     "letter-1983#31",
+     "letter-1999#22",
+     "letter-1992#17",
+     "letter-1987#8"
+    ]
+   },
+   "hybrid": {
+    "rank": 11,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1983#31",
+     "letter-2016#7",
+     "letter-1980#5",
+     "letter-1997#6",
+     "letter-2013#29"
+    ]
+   }
+  },
+  {
+   "qid": "q088",
+   "gold": "letter-2016#26",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2016#26",
+     "letter-2009#16",
+     "letter-2014#24",
+     "letter-2007#5",
+     "letter-2015#29"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2016#27",
+     "letter-2012#19",
+     "letter-2016#20",
+     "letter-2008#5",
+     "letter-2014#25"
+    ]
+   },
+   "hybrid": {
+    "rank": 14,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2016#27",
+     "letter-2008#5",
+     "letter-2015#29",
+     "letter-2016#20",
+     "letter-2012#19"
+    ]
+   }
+  },
+  {
+   "qid": "q089",
+   "gold": "letter-2016#3",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 27,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1998#20",
+     "letter-2002#11",
+     "letter-1998#19",
+     "letter-2013#13",
+     "letter-2010#42"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2012#12",
+     "letter-2000#16",
+     "letter-1998#12",
+     "letter-2007#14",
+     "letter-1998#19"
+    ]
+   },
+   "hybrid": {
+    "rank": 53,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1998#19",
+     "letter-2007#14",
+     "letter-1998#12",
+     "letter-1998#18",
+     "letter-1998#14"
+    ]
+   }
+  },
+  {
+   "qid": "q090",
+   "gold": "letter-2016#42",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2015#44",
+     "letter-2014#32",
+     "letter-2013#35",
+     "letter-2016#42",
+     "letter-2011#37"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2007#18",
+     "letter-2016#40",
+     "letter-1999#34",
+     "letter-2014#65",
+     "letter-1999#30"
+    ]
+   },
+   "hybrid": {
+    "rank": 21,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2004#42",
+     "letter-2007#10",
+     "letter-2005#36",
+     "letter-2021#15",
+     "letter-2017#12"
+    ]
+   }
+  },
+  {
+   "qid": "q091",
+   "gold": "letter-2018#15",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 12,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1986#28",
+     "letter-1989#2",
+     "letter-1992#21",
+     "letter-1976#3",
+     "letter-2016#4"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2018#15",
+     "letter-1994#17",
+     "letter-2000#21",
+     "letter-1988#5",
+     "letter-1980#7"
+    ]
+   },
+   "hybrid": {
+    "rank": 3,
+    "rr10": 0.3333333333333333,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1989#2",
+     "letter-1988#5",
+     "letter-2018#15",
+     "letter-1976#3",
+     "letter-1986#28"
+    ]
+   }
+  },
+  {
+   "qid": "q092",
+   "gold": "letter-2018#7",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2015#6",
+     "letter-2020#7",
+     "letter-2019#12",
+     "letter-2018#17",
+     "letter-2013#3"
+    ]
+   },
+   "dense": {
+    "rank": 68,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2014#5",
+     "letter-2024#3",
+     "letter-1997#11",
+     "letter-2022#2",
+     "letter-1986#18"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2023#1",
+     "letter-2000#17",
+     "letter-2005#15",
+     "letter-1989#37",
+     "letter-2015#6"
+    ]
+   }
+  },
+  {
+   "qid": "q093",
+   "gold": "letter-2019#15",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2002#38",
+     "letter-2002#23",
+     "letter-2013#31",
+     "letter-2018#18",
+     "letter-2000#39"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2014#67",
+     "letter-2014#65",
+     "letter-2017#19",
+     "letter-2011#30",
+     "letter-2013#29"
+    ]
+   },
+   "hybrid": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2014#65",
+     "letter-2013#29",
+     "letter-1998#21",
+     "letter-1999#19",
+     "letter-2019#2"
+    ]
+   }
+  },
+  {
+   "qid": "q094",
+   "gold": "letter-2019#3",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 6,
+    "rr10": 0.16666666666666666,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1991#1",
+     "letter-2023#18",
+     "letter-1984#31",
+     "letter-1981#8",
+     "letter-1999#24"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2007#27",
+     "letter-2011#2",
+     "letter-2015#27",
+     "letter-2015#28",
+     "letter-1983#2"
+    ]
+   },
+   "hybrid": {
+    "rank": 19,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1993#7",
+     "letter-1985#15",
+     "letter-2020#14",
+     "letter-2003#27",
+     "letter-2009#7"
+    ]
+   }
+  },
+  {
+   "qid": "q095",
+   "gold": "letter-2019#7",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2019#7",
+     "letter-1972#2",
+     "letter-1976#2",
+     "letter-2000#19",
+     "letter-1975#2"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2019#7",
+     "letter-2006#5",
+     "letter-2015#24",
+     "letter-2020#8",
+     "letter-2024#1"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2019#7",
+     "letter-2006#5",
+     "letter-1974#3",
+     "letter-1976#2",
+     "letter-2005#15"
+    ]
+   }
+  },
+  {
+   "qid": "q096",
+   "gold": "letter-2023#1",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 12,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2021#14",
+     "letter-1979#16",
+     "letter-1985#33",
+     "letter-2010#27",
+     "letter-1983#22"
+    ]
+   },
+   "dense": {
+    "rank": 66,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2001#25",
+     "letter-2012#28",
+     "letter-1985#27",
+     "letter-2014#62",
+     "letter-1997#14"
+    ]
+   },
+   "hybrid": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1979#17",
+     "letter-1980#21",
+     "letter-1988#30",
+     "letter-2023#1",
+     "letter-2016#23"
+    ]
+   }
+  },
+  {
+   "qid": "q097",
+   "gold": "letter-2023#17",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 43,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2021#6",
+     "letter-2020#20",
+     "letter-2002#8",
+     "letter-2014#68",
+     "letter-2017#26"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "thanksgiving-2025#8",
+     "letter-2005#12",
+     "letter-2009#12",
+     "letter-2016#14",
+     "letter-1993#14"
+    ]
+   },
+   "hybrid": {
+    "rank": 81,
+    "rr10": 0.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2005#12",
+     "thanksgiving-2025#8",
+     "letter-2009#12",
+     "letter-2023#11",
+     "letter-2015#46"
+    ]
+   }
+  },
+  {
+   "qid": "q098",
+   "gold": "letter-2023#5",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 33,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1994#0",
+     "letter-2006#1",
+     "letter-2010#32",
+     "letter-1986#36",
+     "letter-1991#0"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-1980#7",
+     "letter-2011#4",
+     "letter-2011#2",
+     "letter-1994#17",
+     "letter-1997#6"
+    ]
+   },
+   "hybrid": {
+    "rank": 69,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": false,
+    "top5": [
+     "letter-2012#31",
+     "letter-2014#67",
+     "letter-2014#12",
+     "letter-1986#28",
+     "letter-2018#11"
+    ]
+   }
+  },
+  {
+   "qid": "q099",
+   "gold": "letter-2024#4",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 4,
+    "rr10": 0.25,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1985#5",
+     "letter-1978#2",
+     "letter-1979#0",
+     "letter-2024#4",
+     "letter-1984#0"
+    ]
+   },
+   "dense": {
+    "rank": null,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1973#0",
+     "letter-1983#2",
+     "letter-1979#1",
+     "letter-1994#2",
+     "letter-1989#9"
+    ]
+   },
+   "hybrid": {
+    "rank": 24,
+    "rr10": 0.0,
+    "doc_hit5": false,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-1979#1",
+     "letter-1994#2",
+     "letter-1993#7",
+     "letter-1978#2",
+     "letter-2018#2"
+    ]
+   }
+  },
+  {
+   "qid": "q100",
+   "gold": "thanksgiving-2025#8",
+   "returned": {
+    "bm25": 100,
+    "dense": 100,
+    "hybrid": 100
+   },
+   "hnsw_exact_overlap10": 1.0,
+   "bm25": {
+    "rank": 6,
+    "rr10": 0.16666666666666666,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "letter-2017#26",
+     "letter-2023#11",
+     "thanksgiving-2025#0",
+     "letter-2020#20",
+     "letter-2008#6"
+    ]
+   },
+   "dense": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": true,
+    "top5": [
+     "thanksgiving-2025#8",
+     "letter-1993#14",
+     "letter-2019#19",
+     "letter-2024#3",
+     "letter-2014#58"
+    ]
+   },
+   "hybrid": {
+    "rank": 1,
+    "rr10": 1.0,
+    "doc_hit5": true,
+    "all_kinds_hit5": false,
+    "top5": [
+     "thanksgiving-2025#8",
+     "letter-2023#11",
+     "letter-2009#12",
+     "letter-2005#12",
+     "letter-2019#21"
+    ]
+   }
+  }
+ ]
+}
