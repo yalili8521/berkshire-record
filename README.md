@@ -97,7 +97,49 @@ The Buffett Partnership letters of 1957 to 1970 are not fetched. The copies in c
 claude mcp add berkshire-record -- python berkshire-record/mcp/server.py
 ```
 
-Claude Desktop, Cursor and Cherry Studio take the same command in their MCP settings. Tools: `search_buffett_corpus`, `read_wiki_page`, `buffett_voice_guide`. Prompt: `answer_from_the_record`.
+Claude Desktop, Cursor and Cherry Studio take the same command in their MCP settings. Tools: `search_buffett_corpus`, `read_wiki_page`, `buffett_voice_guide`. Prompt: `answer_from_the_record`. The search uses the keyword index by default; with the vector store built (below), it also takes `mode: "dense"` or `mode: "hybrid"`.
+
+## Vector search (dense and hybrid retrieval)
+
+The website searches with a keyword index (BM25) in the browser and needs no server. A local copy can also search by meaning: every passage is embedded with an open model and stored in PostgreSQL with pgvector, and the MCP server's search takes a `mode`:
+
+| mode | How it ranks | Needs |
+|---|---|---|
+| `bm25` (default) | Keyword index, the same one the website uses | Nothing |
+| `dense` | Nearest passages to the question's embedding, HNSW index on cosine distance | The vector store |
+| `hybrid` | Both rankings merged by reciprocal rank fusion (K = 60) | The vector store |
+
+Design:
+
+- **Embeddings**: `BAAI/bge-small-en-v1.5` (384 dimensions) through fastembed, which runs it with ONNX on the CPU. No API key; the weights download once from Hugging Face. Passages are embedded as their title and text, cut at the model's 512 tokens; questions get the model's retrieval instruction.
+- **Store**: one PostgreSQL table with a `vector(384)` column and an HNSW index (`vector_cosine_ops`). Filters (kind, years) run in SQL. Any PostgreSQL with pgvector works: set `BERKSHIRE_RECORD_DB=postgresql://...`. For a machine without PostgreSQL, `pg/` runs one locally with nothing to install system-wide: PGlite is PostgreSQL compiled to WebAssembly, with pgvector built for it, and it speaks the ordinary PostgreSQL protocol, so the Python side is the same as against any other server.
+- **Freshness**: the store records the hash of the corpus file it was built from, and a search refuses to run against vectors from another state of the corpus (for example vectors built before `fetch_letters.py`).
+- **What is embedded**: whatever your copy holds. As cloned, a letter passage is only its opening, so dense search over the letters is weak; after `fetch_letters.py` the letters are embedded in full. The vectors stay on your machine and are not part of this repository.
+
+Build it (Python 3.10 or later and Node 20 or later; Windows commands, the same on a Mac with `.venv/bin/python`):
+
+```
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-rag.txt
+npm install --prefix pg
+npm start --prefix pg
+```
+
+Leave that running, and in a second terminal:
+
+```
+.venv\Scripts\python -m rag.build_vectors
+.venv\Scripts\python mcp/server.py --search "why did he buy a candy company" --mode hybrid
+.venv\Scripts\python tests/test_rag.py
+```
+
+Building takes a few minutes on a laptop CPU. To use the letters in full, run `fetch_letters.py` first (see above), then build.
+
+### How well it retrieves
+
+[`eval/`](eval/README.md) measures BM25, dense and hybrid retrieval on 100 questions, each labeled with the letter passage that answers it. The labels come from the record (the wiki's quotations, checked word for word against the passage they cite), the questions were written blind to the corpus and to every retriever, and the metrics and pass bars were committed before the first scored run.
+
+Results are in [eval/README.md](eval/README.md#results).
 
 ## Rights
 
